@@ -15,7 +15,7 @@ import urllib.request
 from urllib.parse import unquote, urldefrag
 
 ROOT = Path(__file__).resolve().parents[1]
-SOURCES = [ROOT/'README.md', ROOT/'README-sim-v5.md', *sorted((ROOT/'docs').glob('*.md'))]
+SOURCES = [ROOT/'README.md', *sorted((ROOT/'docs').rglob('*.md'))]
 LINK = re.compile(r'(?<!\!)\[[^\]]*\]\(([^)\s]+)\)|(?<=\])\(\s*(<[^>]+>)\s*\)')
 FENCE = re.compile(r'^```.*?^```', re.S | re.M)
 

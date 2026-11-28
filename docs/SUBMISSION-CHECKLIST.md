@@ -1,7 +1,7 @@
 # Submission and club checklist (Prithvi's part)
 
-Prithvi owns the club rules, time-keeping in rehearsal and the submission (see [README Step 3](../README.md#step-3--prepare)).
-This page turns that into things to ask, check and tick. Fill in the blanks as answers arrive. Do not guess any of them.
+Prithvi owns the club rules, time-keeping in rehearsal and the submission (see [the dates](TEAM-TASKS.md#dates)).
+This page holds the rules, the rubric and the checks before submitting.
 
 ## 1. The rules (from the club email, Nov 28, and Devpost)
 

@@ -9,7 +9,7 @@ If you are new, read this page, then run `python3 -m tools.demo` from the cloned
 Open the printed Slides URL. The launcher uses Python's standard library. The console can run the Wolfe comparison when SUMO and its generated inputs are available.
 It also prints links to the PDF, video and the two synthetic-road engineer cards. Press N in the slides for speaker notes.
 Start with the [revised slide deck](../dashboard/signal-learner/index.html).
-See the [demo walkthrough](DEMO.md) and the [team plan](../README.md#game-plan-read-this-do-these-in-order).
+See the [demo walkthrough](DEMO.md) and the [team plan](TEAM-TASKS.md).
 Plain-English version: [docs/WHAT-WE-BUILT.md](WHAT-WE-BUILT.md).
 
 VTA said on Nov 2 that we may use its counts and
@@ -99,7 +99,7 @@ Saarth holds these email threads. Send any new question through Saarth, so the c
 
 ## How we got here
 
-1. **Stevens Creek simulation (Oct 21-30).** We tuned one set of timing plans once. It scored 40.7% better than a textbook plan, but only in simulation, and not against city timing. It felt like a one-time result anyone could produce. Saved at tag `sim-v5-final`; details in [README-sim-v5.md](../README-sim-v5.md).
+1. **Stevens Creek simulation (Oct 21-30).** We tuned one set of timing plans once. It scored 40.7% better than a textbook plan, but only in simulation, and not against city timing. It felt like a one-time result anyone could produce. Saved at tag `sim-v5-final`; details in [README-sim-v5.md](history/README-sim-v5.md).
 2. **Signal Advisor (Oct 31).** Software that picks from a few fixed plans. It works in simulation, but it cannot learn a new road. **An independent review failed it:** it was fit on more data than its written rules allow. Do not present its results unless it is refit and retested on new seeds. Code: `src/signal_lab/advisor.py`, `closed_loop.py`.
 3. **Signal Learner (Nov 1).** The current project.
 

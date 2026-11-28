@@ -29,7 +29,7 @@ python -m tools.learner build-world --road wolfe
 
 | Command | Expect |
 |---|---|
-| `python smoke_test.py` | Ends with `Fixed timer: average wait 6.9 s` and `AI (PPO): average wait 0.5 s`. Lines saying `Retrying in 1 seconds` are harmless. |
+| `python tools/smoke_test.py` | Ends with `Fixed timer: average wait 6.9 s` and `AI (PPO): average wait 0.5 s`. Lines saying `Retrying in 1 seconds` are harmless. |
 | `python -m unittest discover -s tests` | `OK` after about a minute. |
 | `python3 -m tools.demo` | Prints local links for the slides, the engineer console, the video and the PDF. Ctrl-C stops it. |
 
