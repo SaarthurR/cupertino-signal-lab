@@ -1,7 +1,7 @@
 # Signal Learner
 
 **Software that learns how traffic moves on a road, then suggests better traffic-light timing to a city engineer.**
-Built in simulation by Saarth, Advaita and Prithvi for the Monta Vista AI Club hackathon (submissions due Mon Nov 30, 2026).
+Built in simulation by Saarth, Advaita and Prithvi for the Monta Vista AI Club hackathon (Artificiathon 2026: submissions due Fri Dec 4, 2026 on Devpost).
 
 > Traffic counts and timing in `data/processed/vta_*` are from the Santa Clara Valley Transportation
 > Authority (VTA), *2024 CMP Monitoring and Conformance Report*, shared with us by VTA, which approved their use in our
@@ -57,15 +57,11 @@ If one of us is away on the day, the other two cover their part. That is why Ste
 ### Step 3 · Prepare
 | To do | Who | By |
 |---|---|---|
-| Read the organizers’ submission email when it arrives; ask the club leads about format, pitch length, Q&A, rubric, Wi-Fi and AI-use disclosure | Prithvi | When the email arrives |
-| Finish Step 1 and Step 2 | All 3 | Nov 27 |
-| Put your speaker notes in your own words; fill in “Who did what” (B9) with one thing each of us built | All 3 | Nov 28 |
-| Set up the presentation laptop (below) and run the demo with Wi-Fi **off** | Saarth | Nov 28 |
-| Record a backup screen recording of the 45-second demo | Advaita | Nov 28 |
-| Timed rehearsal twice on the real laptop, plus one where the demo “breaks” and we switch to the 60-second version | All 3 | Nov 29 |
-| Freeze the version we present; no changes after this | Saarth | Nov 29 |
-| Submit, then check a judge can open every link | Prithvi | Mon Nov 30 |
-| If we are finalists (picked Dec 5): rehearse again before the presentation (about Dec 11, date not final) | All 3 | Dec 10 |
+| Submit on Devpost: video, one-page report ([docs/report/REPORT.pdf](docs/report/REPORT.pdf)), this repo link. Rules: [SUBMISSION-CHECKLIST.md](docs/SUBMISSION-CHECKLIST.md) | Prithvi | Fri Dec 4 |
+| Expository video: problem, how the model works, the demo, results | Saarth | Wed Dec 2 |
+| Put your speaker notes in your own words; fill in “Who did what” (B9) with one thing each of us built | All 3 | Dec 1 |
+| Freeze the version we submit; no changes after this | Saarth | Thu Dec 3 |
+| If we are finalists (picked Dec 5): a 2–3 min slideshow on Zoom for city judges, then 1–2 min of questions (Dec 9, date not final). Lead with community impact | All 3 | Dec 8 |
 
 ### Step 4 · On the day
 Laptop charged. Chrome open on the slide deck (`python3 -m tools.demo`). Wi-Fi off. PDF and backup video on the desktop.

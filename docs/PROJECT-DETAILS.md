@@ -2,7 +2,7 @@
 
 The team start page is the [README](../README.md). This page keeps every detail of the study.
 
-**Monta Vista AI Club hackathon project.** Submissions are due Mon Nov 30, 2026; finalists are picked Dec 5 and present about Dec 11 (date not final). Organizers will email the submission format.
+**Monta Vista AI Club hackathon project.** Artificiathon 2026 (Devpost). Submissions are due Fri Dec 4, 2026; finalists are picked Dec 5 and present on Zoom to city judges about Dec 9 (date not final).
 The club leads said pre-built code is allowed.
 
 If you are new, read this page, then run `python3 -m tools.demo` from the cloned repo.

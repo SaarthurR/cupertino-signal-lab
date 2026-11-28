@@ -1,4 +1,4 @@
-# Team tasks: Nov 27–29, 2026
+# Team tasks: Nov 28 – Dec 4, 2026
 
 **Read this first.** It is written for you and for any AI agent you use. Give your agent this whole file.
 
@@ -14,7 +14,7 @@ Your job is to make them a real, good presentation that a judge understands in o
 |---|---|---|
 | **Advaita** | **The slide deck**: `dashboard/signal-learner/index.html` (talk slides 1–7, the backup slides B1–B9, the 60-second slide). | Every slide reads clearly in 5 seconds. The 7 talk slides flow as one story. It looks like a real product launch, not a school template. |
 | **Prithvi** | **The engineer console** (the live demo): `dashboard/console/` (`index.html`, `console.js`, `console.css`, `sim.js`, `charts.js`). | Someone who never saw it understands each screen of the Wolfe Road path (1 The problem → 2 The fix → 3 The proof → Approve) in 5 seconds. The 45-second demo works with no confusion. |
-| **Saarth** | Reviews and merges your PRs. Presents the demo. Freezes the final version on Nov 29. | |
+| **Saarth** | Reviews and merges your PRs. Presents the demo. Makes the video. Freezes the final version on Dec 3. | |
 
 When you finish your part, review the other person's part once, as a judge would.
 
@@ -74,12 +74,12 @@ For each slide or screen, ask:
 
 | What | Who | By |
 |---|---|---|
-| Approve PR #13 | Advaita or Prithvi | Nov 27 |
-| Deck PR | Advaita | Nov 28 |
-| Console PR | Prithvi | Nov 28 |
-| Fill in "Who did what" (backup slide B9): one thing each of us built | All 3 | Nov 28 |
-| Timed rehearsal twice, plus one where the demo "breaks" | All 3 | Nov 29 |
-| Freeze: no changes after this | Saarth | Nov 29 |
-| Submit | Prithvi | Mon Nov 30 |
+| Deck PR (#14) | Advaita | Nov 30 |
+| Console PR | Prithvi | Nov 30 |
+| Fill in "Who did what" (backup slide B9): one thing each of us built | All 3 | Dec 1 |
+| Expository video | Saarth | Dec 2 |
+| Freeze: no changes after this | Saarth | Dec 3 |
+| Submit on Devpost | Prithvi | Fri Dec 4 |
+| If finalists: Zoom talk for city judges (2–3 min + 1–2 min questions) | All 3 | ~Dec 9 |
 
 Speaking parts, rehearsal and the submission steps are in the [README game plan](../README.md#game-plan-read-this-do-these-in-order) and [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.md).
