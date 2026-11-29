@@ -21,3 +21,16 @@ worlds/*/routes.rou.xml
 reports/learner/*/copy.rou.xml
 roads/wolfe/old_timing.add.xml
 roads/deanza/old_timing.add.xml
+
+# Explainer video: renders and raw recordings stay out of git
+video/out/
+video/raw/
+video/build/
+video/**/*.mp4
+video/hf/assets/
+video/hf/index.html
+video/hf/.hyperframes/
+video/hf/renders/
+video/hf/snapshots/
+video/scratch/
+video/hf/node_modules/
