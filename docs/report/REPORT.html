@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal Learner: one-page report</title>
+<style>
+  @page { size: Letter; margin: 0.4in 0.5in; }
+  body { font: 9pt/1.3 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #111; margin: 0; }
+  h1 { font-size: 16pt; margin: 0 0 2px; }
+  .sub { color: #555; margin: 0 0 8px; font-size: 9pt; }
+  h2 { font-size: 10.5pt; margin: 6px 0 2px; border-bottom: 1px solid #ccc; padding-bottom: 1px; }
+  p, ul, ol { margin: 2px 0 4px; }
+  ul, ol { padding-left: 16px; }
+  li { margin: 1px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 4px 0; font-size: 9pt; }
+  th, td { border: 1px solid #ccc; padding: 2px 5px; text-align: left; }
+  th { background: #f2f2f2; }
+  .note { color: #555; font-size: 8.6pt; }
+</style>
+</head>
+<body>
+<h1>Signal Learner</h1>
+<p class="sub">Saarth Ranka, Advaita Gupta, Prithvi Balasubramanian · Monta Vista High School · Artificiathon 2026 ·
+Code: github.com/SaarthurR/cupertino-signal-lab</p>
+
+<h2>The problem</h2>
+<p>Every evening, Stevens Creek Blvd backs up toward Glenbrook. Cupertino's traffic team told us by email (Nov 1, 2026) that
+Stevens Creek runs time-of-day plans: the clock picks the plan. Traffic changes as new buildings and jobs arrive, but a plan
+stays the same until an engineer retimes it, and retiming takes real work. The City's own retiming project for Stevens Creek and De Anza
+(RFP PW-2026-853) shows this need is real. <b>Our user is a city traffic engineer</b> who has to decide when a road needs new
+timing and what that timing should be.</p>
+
+<h2>What we built</h2>
+<p>Software that learns a road by watching its sensors, then gives the engineer one card with a better timing plan.
+It only recommends. The engineer approves or rejects every change, and it never controls a real light.</p>
+<ol>
+  <li><b>Watch:</b> read the road's detector counts for 3 evening rush hours while the old timing runs.</li>
+  <li><b>Learn:</b> estimate the traffic pattern (cars per movement, every 15 minutes) and build a practice copy of the road in SUMO, an open traffic simulator.</li>
+  <li><b>Practice:</b> Optuna (a model-based search, TPE) tries 150 timing plans on the copy, inside safe limits: phase order, clearance and minimum greens never change.</li>
+  <li><b>Recommend:</b> one card with old timing, new timing, the reason and the expected effect, shown in an engineer console.</li>
+</ol>
+
+<h2>Data and preprocessing</h2>
+<ul>
+  <li><b>Road maps:</b> OpenStreetMap, converted to SUMO networks, with each signal matched to its real intersection.</li>
+  <li><b>Traffic counts:</b> VTA 2024 15-minute turn counts (IDAX, Oct 9, 2024) and VTA timing reports for De Anza and Stelling,
+  sent to us by VTA (credit: <i>VTA, 2024 CMP Monitoring and Conformance Report</i>). Older 2018 counts fill the other Stevens Creek intersections.
+  We checked all 198 count cells against the source sheets: 0 copy errors.</li>
+  <li><b>Test roads:</b> Wolfe Rd and De Anza Blvd use made-up (seeded) traffic, because real counts only cover two intersections.
+  The learner never sees the true traffic, only the simulated sensor feed.</li>
+</ul>
+
+<h2>Why this AI approach</h2>
+<p>We chose pattern learning plus Optuna search over a neural network on purpose. Reinforcement learning needs hundreds of
+simulated runs per road, and we found no live city signal using it. Search inside fixed limits gives a plan an engineer can read,
+and every try is saved, so every step can be checked.</p>
+
+<h2>Evaluation and results</h2>
+<p>We wrote the test rules and saved them in git before the test. The two test roads were kept hidden until the end. One try each, no do-overs.
+<b>Metric:</b> average delay per trip, where every trip that never finishes counts as 900 s. Lower is better. It is a score, not a stopwatch time.</p>
+<table>
+  <tr><th>Test road (never practiced on)</th><th>Old timing</th><th>Signal Learner</th><th>Result</th></tr>
+  <tr><td>Wolfe Rd, 20 test evenings</td><td>870.5 s</td><td>643.1 s</td><td><b>−26% delay score, lower on all 20.</b> Unfinished trips per evening 968 → 217.</td></tr>
+  <tr><td>De Anza Blvd</td><td>270 s</td><td>270 s</td><td>It said "keep the old timing". The plan it turned down was 6.4% worse.</td></tr>
+</table>
+<p>A textbook retiming with perfect counts scored 846 s on Wolfe; the learner beat it.</p>
+
+<h2>Limits</h2>
+<ul>
+  <li>All results are simulated. The "old timing" is a stand-in we built, not Cupertino's real timing.</li>
+  <li>Wolfe's worst-origin delay score rose about 203 s, so the average gain does not show every driver is better off.</li>
+  <li>On De Anza the practice copy was badly wrong because of one shared lane. Two test roads is a small test.</li>
+</ul>
+
+<h2>Community impact and how Cupertino could use it</h2>
+<p>Signal Learner sits beside the City's system and only reads from it. Step 1: read sensor counts and controller logs
+from a data export. Step 2: the engineer compares our card with their own plan and enters any change by hand. This is
+how Google's Project Green Light works with cities today. Next step: test it on the City's real timing and counts.</p>
+<p class="note">Built with Python, SUMO, Optuna and libsumo. AI coding tools helped write code; the team chose the problem, the data, the tests and the claims.</p>
+</body>
+</html>
