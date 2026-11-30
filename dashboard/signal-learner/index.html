@@ -319,6 +319,96 @@ html.render .notes-panel { display: none; }
     .bars .bar { transform: none !important; }
     .bars .v { opacity: 1 !important; }
 }
+
+/* ---------- Color and interaction. Green and red still only mean better and worse. ---------- */
+:root { --violet: #6246c9; --violet-soft: #efebfc; --teal: #007c85; --teal-soft: #e3f4f5; --amber: #b25e00; --amber-soft: #fdf0dc; }
+
+/* A color band on the top edge of every slide */
+.slide::before { content: ""; position: absolute; left: 0; top: 0; width: 100%; height: 14px; background: linear-gradient(90deg, var(--blue), var(--violet) 50%, var(--teal)); }
+
+/* 1 problem */
+.s1 .quote { border-left: 10px solid var(--blue); }
+
+/* 2 title */
+.s2 { background: linear-gradient(160deg, #eef4ff 0%, #fff 42%, #fff 70%, #effaf1 100%); }
+.s2 .name { background: linear-gradient(90deg, var(--blue), var(--violet)); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; }
+.s2 .team b { color: var(--violet); }
+
+/* 3 how it works: one color per step */
+.trio .panel:nth-child(1) { --c: var(--blue); --bg: var(--blue-soft); }
+.trio .panel:nth-child(2) { --c: var(--violet); --bg: var(--violet-soft); }
+.trio .panel:nth-child(3) { --c: var(--teal); --bg: var(--teal-soft); }
+.trio .panel { background: var(--bg); box-shadow: inset 0 8px 0 var(--c); cursor: pointer; transition: transform .35s var(--ease), box-shadow .35s var(--ease), opacity .35s var(--ease); }
+.trio h3 i { display: inline-grid; place-items: center; width: 52px; height: 52px; border-radius: 50%; background: var(--c); color: #fff; font-size: 28px; vertical-align: middle; margin-right: 16px; }
+.trio h3 span { color: var(--c); margin-top: 8px; }
+.trio figure { background: rgba(255, 255, 255, .7); }
+.trio .panel:hover { transform: translateY(-10px); box-shadow: inset 0 8px 0 var(--c), 0 24px 48px -20px rgba(0, 0, 0, .3); }
+.trio.picking .panel:not(.picked) { opacity: .4; }
+.trio .panel.picked { transform: translateY(-14px) scale(1.02); box-shadow: inset 0 8px 0 var(--c), 0 0 0 4px var(--c), 0 28px 56px -20px rgba(0, 0, 0, .35); }
+
+/* 4 console callouts */
+.leads path { stroke: var(--blue); stroke-width: 3; }
+.co { padding: 12px 16px; border-radius: 14px; margin-left: -16px; transition: background .25s; }
+.co:hover { background: var(--blue-soft); }
+.co b { color: var(--blue); }
+
+/* 5 result */
+.bars { background: linear-gradient(160deg, var(--blue-soft), var(--green-soft)); cursor: pointer; }
+.bars .bar { background: linear-gradient(90deg, #8e8e93, #b6b6bc); transition-property: transform, filter; }
+.bars .r.new .bar { background: linear-gradient(90deg, #1d7a34, #34c759); }
+.bars .r:hover .bar { filter: brightness(1.1) saturate(1.2); }
+.bars .hint { margin-top: 48px; font-size: 20px; color: var(--muted); }
+.big { background: linear-gradient(120deg, #1d7a34, #00a3a3); -webkit-background-clip: text; background-clip: text; color: transparent; width: fit-content; padding: 0 .08em .04em 0; }
+
+/* 6 limits */
+.s6 .copy { background: linear-gradient(180deg, #fff 0%, var(--amber-soft) 100%); }
+.s6 h2 span { color: var(--amber); }
+.s6 .rows > * { position: relative; padding-left: 36px; }
+.s6 .rows > *::before { content: ""; position: absolute; left: 4px; top: 30px; width: 14px; height: 14px; border-radius: 50%; background: var(--amber); }
+.s6 .rows > b::before { background: var(--red); }
+
+/* 7 close */
+.s7 { background: linear-gradient(135deg, #0a3d91 0%, #4b2fae 55%, #00707a 100%); }
+.s7 h1, .s7 .team b { color: #fff; }
+.s7 .sub, .s7 .team { color: rgba(255, 255, 255, .86); }
+.s7::after { color: rgba(255, 255, 255, .7); }
+
+/* Backup */
+.s-end .index a { border-left: 8px solid var(--blue); transition: transform .25s var(--ease), box-shadow .25s; }
+.s-end .index a:nth-child(3n+2) { border-left-color: var(--violet); }
+.s-end .index a:nth-child(3n) { border-left-color: var(--teal); }
+.index a:hover { transform: translateY(-5px); box-shadow: 0 16px 32px -16px rgba(0, 0, 0, .3); }
+.cols .card { transition: transform .3s var(--ease), box-shadow .3s var(--ease); }
+.cols .card:hover { transform: translateY(-8px); box-shadow: 0 24px 44px -22px rgba(0, 0, 0, .32); }
+.b9 .card:nth-child(1) { background: var(--violet-soft); } .b9 .card:nth-child(1) .role { color: var(--violet); }
+.b9 .card:nth-child(2) { background: var(--teal-soft); } .b9 .card:nth-child(2) .role { color: var(--teal); }
+.b9 .card:nth-child(3) { background: var(--blue-soft); }
+
+/* Entrances: pieces rise in one after another when a slide opens */
+@keyframes rise { from { opacity: 0; translate: 0 28px; } }
+.reset .bars .bar, .reset .bars .v { transition: none !important; }
+.slide.active .trio > *, .slide.active .cols > *, .slide.active .rows > *, .slide.active .index > a, .slide.active .co { animation: rise .6s var(--ease) backwards; }
+.slide.active :is(.trio, .cols, .rows, .index) > :nth-child(2), .slide.active .co ~ .co { animation-delay: .12s; }
+.slide.active :is(.trio, .cols, .rows, .index) > :nth-child(3), .slide.active .co ~ .co ~ .co { animation-delay: .24s; }
+.slide.active :is(.cols, .index) > :nth-child(n+4) { animation-delay: .34s; }
+
+/* On-screen controls: progress segments and arrows. Fade out when the mouse is still. */
+.hud { position: fixed; left: 50%; bottom: 10px; translate: -50% 0; z-index: 9; display: flex; align-items: center; gap: 10px; padding: 8px 12px; border-radius: 999px;
+    background: rgba(29, 29, 31, .82); transition: opacity .4s; }
+.hud.idle { opacity: 0; pointer-events: none; }
+.hud:focus-within { opacity: 1; pointer-events: auto; }
+.hud button { border: 0; cursor: pointer; font: inherit; }
+.hud .arrow { width: 28px; height: 28px; border-radius: 50%; background: rgba(255, 255, 255, .16); color: #fff; font-size: 16px; }
+.hud .seg { width: 14px; height: 6px; border-radius: 3px; background: rgba(255, 255, 255, .3); transition: width .3s var(--ease), background .3s; }
+.hud .seg.backup { width: 8px; }
+.hud .seg.on { width: 30px; background: linear-gradient(90deg, #4aa3ff, #5ee6c5); }
+.hud button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+@media (max-width: 640px) { .hud .seg { display: none; } }
+
+html.render .hud, html.render .bars .hint { display: none; }
+@media print { .big, .s2 .name { background: none; color: var(--green); -webkit-background-clip: border-box; background-clip: border-box; } .s2 .name { color: var(--blue); }
+    .hud { display: none !important; } .bars .hint { visibility: hidden; } .slide * { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .hud { transition: none; } .trio .panel, .cols .card { transition: none !important; } }
 </style>
 </head>
 <body>
@@ -428,6 +518,7 @@ Saarth?
             <h3>Seconds of delay per trip<span>average of 20 test evenings</span></h3>
             <div class="r"><div class="name">Current timing</div><div class="track"><div class="bar" style="width: 520px"></div><span class="v">870<small>s</small></span></div></div>
             <div class="r new"><div class="name">Signal Learner</div><div class="track"><div class="bar" style="width: 384px"></div><span class="v">643<small>s</small></span></div></div>
+            <p class="hint">Click to replay</p>
         </div>
     </div>
     <aside class="notes">Saarth, 18 s
@@ -783,6 +874,7 @@ function show(i) {
     document.getElementById('notesText').textContent = rest.join('\n').trim();
     document.getElementById('notesPos').textContent = `Slide ${i + 1} of ${slides.length}`;
     history.replaceState(null, '', location.pathname + location.search + '#' + (i + 1));
+    mark();
 }
 
 setInterval(() => {
@@ -812,7 +904,42 @@ document.addEventListener('touchend', (e) => {
 // The console needs the launcher; opened as a file (or rendered for the PDF), slide 4 stays a screenshot and Right goes on to slide 5.
 if (location.protocol === 'file:' || still) demo.classList.add('fallback');
 
+
 if (still) slides.forEach((s) => s.hasAttribute('data-countup') && s.classList.add('played'));
+// ---------- Interaction ----------
+const hud = document.createElement('nav');
+hud.className = 'hud idle';
+hud.setAttribute('aria-label', 'Slide controls');
+const make = (cls, label, text, fn) => {
+    const b = document.createElement('button');
+    b.type = 'button'; b.className = cls; b.textContent = text; b.title = label; b.setAttribute('aria-label', label);
+    b.addEventListener('click', () => { fn(); stage.focus(); });
+    hud.appendChild(b); return b;
+};
+make('arrow', 'Previous slide', '‹', () => show(cur - 1));
+const segs = slides.map((s, i) => make('seg' + (s.hasAttribute('data-backup') ? ' backup' : ''), `Slide ${i + 1}`, '', () => show(i)));
+make('arrow', 'Next slide', '›', () => show(cur + 1));
+document.body.appendChild(hud);
+const mark = () => segs.forEach((b, i) => b.classList.toggle('on', i === cur));
+let idle = 0;
+addEventListener('mousemove', () => { hud.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => hud.classList.add('idle'), 2500); });
+
+// Slide 3: click a step to spotlight it; click it again to clear.
+document.querySelectorAll('.trio').forEach((trio) => trio.addEventListener('click', (e) => {
+    const card = e.target.closest('.panel'); if (!card) return;
+    const was = card.classList.contains('picked');
+    trio.querySelectorAll('.panel').forEach((c) => c.classList.remove('picked'));
+    card.classList.toggle('picked', !was);
+    trio.classList.toggle('picking', !was);
+}));
+
+// Slide 5: click the chart to play the result again.
+document.querySelector('.bars').addEventListener('click', () => {
+    const s = slides[cur];
+    s.classList.add('reset'); s.classList.remove('played'); void s.offsetWidth;
+    s.classList.remove('reset'); void s.offsetWidth; countUp(s);
+});
+
 const fromHash = () => show((parseInt(location.hash.slice(1), 10) || 1) - 1);
 addEventListener('hashchange', fromHash);
 fromHash();
