@@ -405,6 +405,27 @@ html.render .notes-panel { display: none; }
 .hud button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
 @media (max-width: 640px) { .hud .seg { display: none; } }
 
+/* Judge vote on slide 6 */
+.vote { position: absolute; inset: 14px 0 0; z-index: 3; display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; padding: 0 160px;
+    background: linear-gradient(160deg, #eef4ff, #fff 45%, var(--amber-soft)); }
+.s6.revealed .vote { display: none; }
+.vote .who { font-size: 32px; font-weight: 600; color: var(--blue); }
+.s6 .vote h2 { font-size: 60px; line-height: 1.2; max-width: 1500px; margin-top: 28px; }
+.vote .ask { font-size: 44px; font-weight: 600; margin-top: 48px; }
+.choices { display: flex; gap: 40px; margin-top: 44px; }
+.vote button { font-family: var(--sans); cursor: pointer; border: 0; transition: transform .25s var(--ease), box-shadow .25s; }
+.choices button { display: flex; flex-direction: column; align-items: center; gap: 14px; width: 520px; padding: 36px; border-radius: var(--r); font-size: 38px; font-weight: 600; color: #fff; background: var(--violet); }
+.choices button[data-vote="keep"] { background: var(--teal); }
+.choices kbd { font-family: var(--sans); font-size: 20px; padding: 4px 14px; border-radius: 8px; background: rgba(255, 255, 255, .22); }
+.choices b { font-size: 88px; line-height: 1; }
+.vote button:hover { transform: translateY(-6px); box-shadow: 0 22px 40px -20px rgba(0, 0, 0, .4); }
+.vote button:active { transform: scale(.97); }
+.vote button:focus-visible { outline: 4px solid var(--blue); outline-offset: 4px; }
+.vote .reveal { margin-top: 52px; padding: 22px 44px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 28px; font-weight: 600; }
+.vote .how { font-size: 20px; color: var(--muted); margin-top: 24px; }
+.verdict { position: absolute; left: 96px; right: 96px; bottom: 28px; text-align: center; font-size: 26px; font-weight: 600; color: var(--teal); padding: 0 140px; }
+html.render .vote, html.render .verdict { display: none; }
+@media print { .vote, .verdict { display: none !important; } }
 html.render .hud, html.render .bars .hint { display: none; }
 @media print { .big, .s2 .name { background: none; color: var(--green); -webkit-background-clip: border-box; background-clip: border-box; } .s2 .name { color: var(--blue); }
     .hud { display: none !important; } .bars .hint { visibility: hidden; } .slide * { animation: none !important; } }
@@ -533,6 +554,18 @@ Prithvi?
 </section>
 
 <section class="slide t s6" data-label="6 / 7">
+    <div class="vote">
+        <p class="who">Judges, you are the city engineer</p>
+        <h2>On De Anza, the best new plan promised 11.2% less delay in practice. It also jammed in 4 of 10 practice runs.</h2>
+        <p class="ask">Would you use it?</p>
+        <div class="choices">
+            <button type="button" data-vote="use"><kbd>1</kbd>Use the new plan<b>0</b></button>
+            <button type="button" data-vote="keep"><kbd>2</kbd>Keep the old timing<b>0</b></button>
+        </div>
+        <button type="button" class="reveal">Show what our tool did</button>
+        <p class="how">Click once for each judge. R starts the vote again.</p>
+    </div>
+    <p class="verdict" aria-live="polite"></p>
     <div class="panel">
         <div class="shot"><div class="win"><header>Signal Learner</header><img src="img/console_deanza.png" alt="Engineer console, De Anza Boulevard, step 2: the best new timing jammed in 4 of 10 practice runs, so the timing stays as it is at all 4 lights."></div></div>
         <div class="copy">
@@ -544,8 +577,9 @@ Prithvi?
             </div>
         </div>
     </div>
-    <aside class="notes">Prithvi, 20 s
+    <aside class="notes">Prithvi, 20 s plus the vote
 
+Ask the judges first: would you use this plan? Click once per answer, then press Right to show ours.
 On De Anza, the best new plan failed a jam check, so the tool kept the old timing. A later check showed that was right.
 Limits: our test traffic was simulated. On Wolfe, the worst-off starting point got about 203 seconds slower.
 It's not ready for real lights.
@@ -568,7 +602,7 @@ Happy to take questions.
 <!-- ================================================================ BACKUP, questions only -->
 <section class="slide s-end" data-label="">
     <h1>End of talk</h1>
-    <p class="sub">Slides after this are backup, for questions only</p>
+    <p class="sub">Judges, pick a question. Each one opens a backup slide.</p>
     <nav class="index" aria-label="Backup slides">
         <a href="#9"><span>B1</span>Where each number comes from</a>
         <a href="#10"><span>B2</span>Real counts for practice, made-up traffic for the test</a>
@@ -863,6 +897,7 @@ function countUp(slide) {
 function show(i) {
     i = Math.max(0, Math.min(i, slides.length - 1));
     if (i === cur) return;
+    if (!still && cur >= 0 && i === cur + 1 && slides[cur].classList.contains('s6') && !slides[cur].classList.contains('revealed')) return reveal();
     if (i === cur + 1 && slides[cur] === demo && !demo.classList.contains('fallback')) return void (location.href = demo.querySelector('.open').href);
     if (cur >= 0 && !started) started = Date.now();
     cur = i;
@@ -938,6 +973,28 @@ document.querySelector('.bars').addEventListener('click', () => {
     const s = slides[cur];
     s.classList.add('reset'); s.classList.remove('played'); void s.offsetWidth;
     s.classList.remove('reset'); void s.offsetWidth; countUp(s);
+});
+
+// Slide 6: judges vote, then the answer is shown. Counts live only on this screen.
+const poll = document.querySelector('.s6'), tally = { use: 0, keep: 0 };
+const paint = () => poll.querySelectorAll('[data-vote]').forEach((b) => { b.querySelector('b').textContent = tally[b.dataset.vote]; });
+const cast = (k) => { tally[k] += 1; paint(); };
+function reveal() {
+    poll.classList.add('revealed');
+    const total = tally.use + tally.keep;
+    poll.querySelector('.verdict').textContent = (total ? `Judges: ${tally.keep} of ${total} would keep the old timing, as our tool did. ` : 'Our tool kept the old timing. ')
+        + 'A later check found the new plan 6.4% worse, on 13 of 20 evenings.';
+}
+function restart() {
+    tally.use = tally.keep = 0; paint();
+    poll.classList.remove('revealed'); poll.querySelector('.verdict').textContent = '';
+}
+poll.querySelectorAll('[data-vote]').forEach((b) => b.addEventListener('click', () => cast(b.dataset.vote)));
+poll.querySelector('.reveal').addEventListener('click', () => { reveal(); stage.focus(); });
+document.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey || slides[cur] !== poll) return;
+    if (e.key === 'r' || e.key === 'R') restart();
+    else if (!poll.classList.contains('revealed') && (e.key === '1' || e.key === '2')) cast(e.key === '1' ? 'use' : 'keep');
 });
 
 const fromHash = () => show((parseInt(location.hash.slice(1), 10) || 1) - 1);
