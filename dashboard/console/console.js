@@ -533,7 +533,7 @@ function problemScreen(d) {
     <p class="eng-links"><a href="#/${d.road}">Road details: signals, 15-minute charts, time-space diagram ›</a></p>`;
   return pathPage(d, 'problem', stuck ? `In the evening rush, the current timing on ${street} leaves cars stuck in line.` : `In the evening rush, every car on ${street} gets through with the current timing.`,
     `<div class="grid g-step">
-      <div class="col">${hero(`${fmt(h.oldMean)}<small>s</small>`, `${term('score', 'average delay per trip')} with the ${term('current', 'current timing')}`, `Average of ${h.n} ${term('heldout', 'test evenings')}`)}
+      <div class="col">${hero(`${fmt(h.oldMean)}<small> seconds</small>`, `${term('score', 'average delay per trip')} with the ${term('current', 'current timing')}`, `Average of ${h.n} ${term('heldout', 'test evenings')}`)}
         ${stat(fmt(h.unfOld), stuck ? `${term('unfinished', 'cars never got through')} on an average test evening` : `cars left stuck on any of the ${h.n} test evenings`)}</div>
       ${panel(`${n} traffic lights, evening rush ${esc(window_(d))}`, road)}
     </div>
@@ -556,11 +556,11 @@ function roundsPanel(d) {
     const side = /ramp/i.test(s.signal) ? 'the ramp' : 'the side street';
     const gain = change && top && top.g >= 0.05 ? `<b>+${f1(top.g)} s</b> green for ${onRoad(top.p.serves) ? esc(d.info.street) : side}` : '<span class="na">No change</span>';
     return `<li><span class="badge">${i + 1}</span><a class="nm" href="${go(d.road, `signal/${i + 1}`, { p: 'timing' })}">${esc(s.signal)}</a>
-      <div class="rbs"><span class="k">Now</span>${roundBar(d, old, s.old.cycle_s, scale, 'Current')}${change ? `<span class="k">Ours</span>${roundBar(d, neu, s.new.cycle_s, scale, 'New')}` : ''}</div>
+      <div class="rbs"><span class="k">Current</span>${roundBar(d, old, s.old.cycle_s, scale, 'Current')}${change ? `<span class="k">Ours</span>${roundBar(d, neu, s.new.cycle_s, scale, 'New')}` : ''}</div>
       <span class="gain">${gain}</span></li>`;
   }).join('');
   const legend = `<div class="legend"><span><i class="sw g-road"></i>Green for ${esc(d.info.street)}</span><span><i class="sw g-side"></i>Green for side streets and ramps</span><span><i class="sw g-clear"></i>Yellow and all-red</span></div>`;
-  return panel(change ? 'Green time at each light, now and with our timing' : 'Green time at each light', `<ul class="rounds">${rows}</ul>`, { tools: legend });
+  return panel(change ? 'Green time at each light, current timing and ours' : 'Green time at each light', `<ul class="rounds">${rows}</ul>`, { tools: legend });
 }
 
 function fixScreen(d) {

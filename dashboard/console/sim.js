@@ -328,6 +328,7 @@ class Player {
     document.getElementById('play').disabled = true;
     const overlay = document.getElementById('overlay');
     overlay.innerHTML = endCard(this.d, this.final, !this.live);
+    overlay.classList.add('end');
     overlay.hidden = false;
     overlay.querySelector('.endcard').focus();
     this.say('The evening is over. Results are shown.');
@@ -336,6 +337,7 @@ class Player {
     this.playing = false;
     cancelAnimationFrame(this.raf);
     const overlay = document.getElementById('overlay');
+    overlay.classList.remove('end');
     overlay.innerHTML = `<div class="card pad start"><h2>The simulation stopped</h2><p class="small error">${esc(message)}</p><button class="btn primary" data-action="start">Try again</button></div>`;
     overlay.hidden = false;
     this.setSource('Stopped', 'bad');
