@@ -249,6 +249,8 @@ class Player {
   }
   frameAt(t) {
     const f = this.frames;
+    const last = f[f.length - 1];
+    if (t >= last.t) return [last, last];
     if (this.live) while (f.length > 2 && f[1].t <= t) f.shift();
     else { while (this.idx < f.length - 2 && f[this.idx + 1].t <= t) this.idx++; while (this.idx > 0 && f[this.idx].t > t) this.idx--; }
     const i = this.live ? 0 : this.idx;
