@@ -6,7 +6,7 @@
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <osm-files value="/Users/saarthranka/Documents/school/ai-club-hackathon/data/raw/osm/corridor.osm.xml"/>
+        <osm-files value="../data/raw/osm/corridor.osm.xml"/>
     </input>
 
     <output>

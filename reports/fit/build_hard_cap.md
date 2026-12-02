@@ -39,10 +39,10 @@ Optimization succeeded
 Wrote 342 routes (34 distinct) achieving total count 997 (88.46%) at 49 locations. GEH<5 for 93.88%
 Warning: underflow locations: count 13, min 1.00 (('317693326#0', '5031806#0')), max 36.00 (('317693325#0', '157747965#0')), mean 10.00, Q1 2.00, median 5.00, Q3 19.00 (total 130)
 
-Loading net-file from '/Users/saarthranka/Documents/school/ai-club-hackathon-vta2024/sim/corridor.net.xml' ... done (8ms).
-Loading additional-files from '/Users/saarthranka/Documents/school/ai-club-hackathon-vta2024/sim/detectors.add.xml' ... done (1ms).
-Loading additional-files from '/Users/saarthranka/Documents/school/ai-club-hackathon-vta2024/sim/tls_actuated_pm_peak.add.xml' ... done (14ms).
-Loading route-files incrementally from '/Users/saarthranka/Documents/school/ai-club-hackathon-vta2024/sim/routes_pm_peak.rou.xml'
+Loading net-file from 'sim/corridor.net.xml' ... done (8ms).
+Loading additional-files from 'sim/detectors.add.xml' ... done (1ms).
+Loading additional-files from 'sim/tls_actuated_pm_peak.add.xml' ... done (14ms).
+Loading route-files incrementally from 'sim/routes_pm_peak.rou.xml'
 Loading done.
 Simulation version 1.28.0 started with time: 58500.00.
 Simulation ended at time: 68400.00.
@@ -65,10 +65,10 @@ Statistics (avg of 8222):
  TimeLoss: 376.76
  DepartDelay: 35.50
 
-Loading net-file from '/Users/saarthranka/Documents/school/ai-club-hackathon-vta2024/sim/corridor.net.xml' ... done (6ms).
-Loading additional-files from '/Users/saarthranka/Documents/school/ai-club-hackathon-vta2024/sim/detectors.add.xml' ... done (1ms).
-Loading additional-files from '/Users/saarthranka/Documents/school/ai-club-hackathon-vta2024/sim/tls_actuated_night.add.xml' ... done (14ms).
-Loading route-files incrementally from '/Users/saarthranka/Documents/school/ai-club-hackathon-vta2024/sim/routes_night.rou.xml'
+Loading net-file from 'sim/corridor.net.xml' ... done (6ms).
+Loading additional-files from 'sim/detectors.add.xml' ... done (1ms).
+Loading additional-files from 'sim/tls_actuated_night.add.xml' ... done (14ms).
+Loading route-files incrementally from 'sim/routes_night.rou.xml'
 Loading done.
 Simulation version 1.28.0 started with time: 81900.00.
 Simulation ended at time: 88200.00.

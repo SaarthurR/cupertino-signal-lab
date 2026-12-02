@@ -4,7 +4,7 @@
 <netconvertConfiguration xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://sumo.dlr.de/xsd/netconvertConfiguration.xsd">
 
     <input>
-        <osm-files value="/Users/saarthranka/Documents/school/ai-club-hackathon/data/raw/osm/learner/-122.0161_37.3242_-122.0125_37.3363.osm.xml"/>
+        <osm-files value="data/raw/osm/learner/-122.0161_37.3242_-122.0125_37.3363.osm.xml"/>
     </input>
 
     <output>

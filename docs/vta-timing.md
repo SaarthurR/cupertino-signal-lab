@@ -52,7 +52,6 @@ The checklist below records the earlier stop. Current home-run outputs and diagn
 When Saarth is home, from this merged worktree (battery at least 25%, one simulation at a time):
 
 ```sh
-cd /Users/saarthranka/Documents/school/ai-club-hackathon-vta2024
 export SUMO_HOME="$(.venv/bin/python -c 'import sumo; print(sumo.__path__[0])')"
 pmset -g batt
 PYTHONPATH=src nice -n 15 .venv/bin/python -m unittest discover -s tests -p test_vta_counts.py -v

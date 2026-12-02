@@ -1,4 +1,4 @@
-All commands: cwd=/Users/saarthranka/Documents/school/ai-club-hackathon-vta2024
+All commands: cwd=.
 SUMO_HOME="$PWD/.venv/lib/python3.12/site-packages/sumo" PYTHONPATH=src
 nice -n 15 .venv/bin/python -m signal_lab build-demand
 nice -n 15 .venv/bin/python -m signal_lab check-demand
