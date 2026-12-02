@@ -12,7 +12,7 @@ per trip, and it was lower on all 20 test evenings.
 | Item | Link |
 |---|---|
 | One-page report | [docs/report/REPORT.pdf](docs/report/REPORT.pdf) |
-| Video | [Watch on YouTube (2:37)](https://youtu.be/lUA_lqeEIRk) |
+| Video | [Watch on YouTube (2:37)](https://youtu.be/DJPIGg-uhsk) |
 | Code | This repo. Run it with the steps below. |
 
 ## The project in 30 seconds

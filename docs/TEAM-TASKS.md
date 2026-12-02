@@ -28,7 +28,7 @@ When you finish your part, review the other person's part once, as a judge would
 1. Read [PRESENTER-GUIDE.md](PRESENTER-GUIDE.md) top to bottom.
 2. Run the demo: `python3 -m tools.demo`. Open the links it prints in Chrome.
    - `/` is the slide deck. Arrow keys move. **N** shows speaker notes.
-   - On slide 4, press **Right**. The live console opens. **Back to slides** returns to slide 5.
+   - On slide 5, press **Right**. The live console opens. **Back to slides** returns to slide 6.
 3. Click the demo once, following [DEMO.md](DEMO.md#demo-script-45-seconds).
 
 ## Step 2: improve your part
@@ -47,7 +47,7 @@ For each slide or screen, ask:
 - Use these exact words for the one weak result: "worst-origin delay score" or "worst-off starting point" got slower. **Never** say "one group got worse".
 - No filler lines like "tested on a computer first". No emojis.
 - Keep it working offline. No fonts or scripts from the internet. A new image file must also be added to `ASSETS` in `tools/demo.py`, or it will not load.
-- Keep the deck → console → deck flow working (slide 4 → Right → console → **Back to slides** → slide 5).
+- Keep the deck → console → deck flow working (slide 5 → Right → console → **Back to slides** → slide 6).
 
 ### The locked numbers
 
@@ -88,19 +88,19 @@ Submission rules and the rubric: [SUBMISSION-CHECKLIST.md](SUBMISSION-CHECKLIST.
 ### Step 1 · Everyone learns the whole project (30 minutes)
 Every one of us must be able to explain the whole project, not only our own part.
 1. Read **[docs/PRESENTER-GUIDE.md](PRESENTER-GUIDE.md)** top to bottom. It explains traffic lights from zero, what our software does, what the numbers mean, and the judge answers.
-2. Open the **slide deck** (`python3 -m tools.demo`, then the Slides link). It is the main talk: slides 1–7 are the talk (about 2.5 minutes), then an “End of talk” slide; B1–B9 after it are backup for questions only, and the last slide is the 60-second version. Read every speaker note.
+2. Open the **slide deck** (`python3 -m tools.demo`, then the Slides link). It is the main talk: slides 1–9 are the talk (about 2.5 minutes), then a “Questions?” slide; B1–B10 after it are backup for questions only, and the last slide is the 60-second version. Read every speaker note.
 3. Run `python3 -m tools.demo` and open the links in Chrome:
-   - **Slides:** the main deck, with a console preview on slide 4. Press Right there to open the live console; **Back to slides** returns to slide 5. Press **N** for speaker notes.
+   - **Slides:** the main deck, with a console preview on slide 5. Press Right there to open the live console; **Back to slides** returns to slide 6. Press **N** for speaker notes.
    - **Engineer console:** the demo shows the same simulated evening on Wolfe Road under two plans, modeled old timing above and our plan below.
    - **Video:** one Wolfe Rd rush hour, old timing vs our plan, side by side.
-4. Click the demo once, following the [45-second script](DEMO.md#demo-script-45-seconds): **slide 4 preview → Right → Wolfe Road: 1 The problem → See the fix → See the proof → Run the simulation (240×) → Back to slides**. Then look at **Deploy & monitor** and **How it connects** (under More) for questions only. They are not part of the main talk.
+4. Click the demo once, following the [45-second script](DEMO.md#demo-script-45-seconds): **slide 5 preview → Right → Wolfe Road: 1 The problem → See the fix → See the proof → Run the simulation (240×) → Back to slides**. Then look at **Deploy & monitor** and **How it connects** (under More) for questions only. They are not part of the main talk.
 5. Test yourself: answer every question in [section 6 of the guide](PRESENTER-GUIDE.md#6-judge-questions-and-short-answers) out loud without looking.
 
 ### Step 2 · Learn your own part
 
 | | **Advaita: the story** | **Saarth: the simulation and the demo** | **Prithvi: the real-world side** |
 |---|---|---|---|
-| **Presents** | Slides 1–3: the problem, the result up front and how it works (37 s). | Slides 4–5: the live demo and the Wolfe Rd result (63 s). | Slide 6: no-change and our limits (20 s). Slide 7: thank you (8 s). Leads Q&A with the backup slides. |
+| **Presents** | Slides 1–4: title, problem, solution and how it works (47 s). | Slides 5–6: the live demo and the Wolfe Rd result (63 s). | Slides 7–9: environment, what's next and thank you (30 s). Leads Q&A with the backup slides (De Anza is B6). |
 | **Learns deeply** | Guide sections [1](PRESENTER-GUIDE.md#1-the-problem) and [3](PRESENTER-GUIDE.md#3-what-signal-learner-does). The city email and the VTA data in [PROJECT-DETAILS](PROJECT-DETAILS.md). | Guide sections [3](PRESENTER-GUIDE.md#3-what-signal-learner-does) and [4](PRESENTER-GUIDE.md#4-the-results-and-what-the-numbers-mean). The results in [PROJECT-DETAILS](PROJECT-DETAILS.md). How the code runs: `src/learner/`, `tools/learner.py`. | Guide sections [2](PRESENTER-GUIDE.md#2-traffic-lights-in-2-minutes) and [5](PRESENTER-GUIDE.md#5-how-it-would-connect-to-a-real-city). The sourced facts in [research-hardware](research-hardware.md). The "How it connects" screen in the console. |
 | **Answers judge questions on** | Why Cupertino needs this. Who the user is. What we do next. | What the AI is. Is the data real. Is the test fair. What −26% means. Could it make things worse. | What hardware is in a traffic light. How it connects. Is it safe. Don't smart systems already exist. |
 | **Also owns** | The backup screen recording of the demo | The presentation laptop setup and the live demo working | Club rules, time-keeping in rehearsal, the submission |
@@ -112,15 +112,17 @@ Laptop charged. Chrome open on the slide deck (`python3 -m tools.demo`). Wi-Fi o
 
 | Slide | Who | Seconds |
 |---|---|---:|
-| 1 · Stevens Creek backs up at rush hour | Advaita | 12 |
-| 2 · The result up front: Wolfe Rd −26% | Advaita | 10 |
-| 3 · How it works | Advaita | 15 |
-| 4 · The engineer console, then the live console ([script](DEMO.md#demo-script-45-seconds)) | Saarth | 45 |
-| 5 · Result: −26% less delay per trip, lower on all 20 test evenings | Saarth | 18 |
-| 6 · It can also say no, and our limits | Prithvi | 20 |
-| 7 · Thank you | Prithvi | 8 |
+| 1 · Signal Learner (title) | Advaita | 8 |
+| 2 · Traffic changes. Light timing doesn't. | Advaita | 12 |
+| 3 · Signal Learner learns a road from its sensors and suggests better timing. | Advaita | 12 |
+| 4 · How it works | Advaita | 15 |
+| 5 · The engineer console, then the live console ([script](DEMO.md#demo-script-45-seconds)) | Saarth | 45 |
+| 6 · 26% less delay on Wolfe Road | Saarth | 18 |
+| 7 · Fewer stops, less fuel | Prithvi | 10 |
+| 8 · Next: a pilot on a real Cupertino street | Prithvi | 12 |
+| 9 · Thank you, and the team | Prithvi | 8 |
 | Hand-offs | | 5 |
-| **Total** | | **133** |
+| **Total** | | **145** |
 
-The seconds are word-count targets, so time a real rehearsal. If the demo breaks, go to slide 5. If the whole talk breaks, or the slot is shorter than 2.5 minutes, give the 60-second version (last slide).
+The seconds are word-count targets, so time a real rehearsal. If the demo breaks, go to slide 6. If the whole talk breaks, or the slot is shorter than 2.5 minutes, give the 60-second version (last slide).
 
