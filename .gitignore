@@ -29,6 +29,7 @@ video/build/
 video/**/*.mp4
 video/hf/assets/
 video/hf/index.html
+video/hf/env.html
 video/hf/.hyperframes/
 video/hf/renders/
 video/hf/snapshots/

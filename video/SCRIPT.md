@@ -31,6 +31,11 @@ Music: Kevin MacLeod "Wholesome" (incompetech.com), CC BY 4.0.
 | trips | Results | And trips that never finished dropped from nine hundred sixty-eight to two hundred seventeen. |
 | fits | How it fits | Signal Learner reads data beside the City's system, and never touches a light. |
 
+v6 adds one line after "trips", in its own take, spliced into the v5 mp4 (`video/hf/env.py`). It is kept out of the
+table above because the v5 take does not have it. Numbers: `dashboard/console/data/wolfe/metrics.json` (seed 200).
+
+**env** (Environment): Fewer stops help the air, too. On one simulated evening, stops per trip fell from about twelve to nine, and fuel and carbon dioxide dropped about three percent.
+
 On screen with the last line: Next: test it on Cupertino's real timing.
 On screen at the end: Signal Learner · Saarth Ranka, Advaita Gupta, Prithvi Balasubramanian · Monta Vista High School ·
 github.com/SaarthurR/cupertino-signal-lab. Credits: maps OpenStreetMap; counts VTA, 2024 CMP Monitoring and Conformance
