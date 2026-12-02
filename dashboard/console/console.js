@@ -819,8 +819,21 @@ function drawMaps() {
 }
 
 async function render() {
-  player?.destroy(); player = null;
+  cancelPointer();
   const next = parseRoute();
+  // Moving between the replay and its decision must keep the same paused frame.
+  if (player && next.road === route.road && next.screen === 'proof' && route.screen === 'proof' &&
+      next.p !== route.p && !next.run && [next.p, route.p].every(p => !p || p === 'decision')) {
+    route = next;
+    if (next.p) main.querySelector('#decision')?.focus();
+    else {
+      main.querySelector('.sim')?.scrollIntoView({ block: 'center' });
+      document.getElementById('play')?.focus({ preventScroll: true });
+    }
+    updateGuide();
+    return;
+  }
+  player?.destroy(); player = null;
   const moved = next.screen !== route.screen || next.road !== route.road || next.i !== route.i;
   if (moved) form = null;
   route = next;
@@ -859,6 +872,7 @@ async function render() {
     if (h1 && document.activeElement !== document.body) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
   }
+  updateGuide();
 }
 
 // A drill-down link to the panel already in the URL fires no hashchange; scroll to it again.
@@ -894,7 +908,7 @@ main.addEventListener('click', async event => {
   const button = event.target.closest('[data-action]');
   if (!button) return;
   const action = button.dataset.action;
-  if (action === 'start') { act('wolfe', 'Ran side-by-side simulation'); return player?.start(); }
+  if (action === 'start') { act('wolfe', 'Ran side-by-side simulation'); const run = player?.start(); updateGuide(); return run; }
   if (action === 'toggle') return player?.toggle();
   const d = await data(route.road), note = (drafts[d.road] || '').trim();
   const done = () => { delete drafts[d.road]; form = null; };
@@ -917,13 +931,95 @@ main.addEventListener('click', async event => {
   await redraw('.verdict .row .btn, .actions .btn.primary, .actions .btn.danger');
 });
 
-// Opened from the slides (?from=deck): a chip and a presentation clicker's PageDown go on to the result slide; PageUp goes back.
+// Use the controls already on screen so presenters can switch between the clicker and mouse.
 const FROM_DECK = new URLSearchParams(location.search).get('from') === 'deck';
 const backDeck = document.getElementById('back-deck');
 backDeck.hidden = !FROM_DECK;
+const guide = document.getElementById('deck-guide');
+const guideNext = document.getElementById('guide-next');
+const guideBack = document.getElementById('guide-back');
+const pointer = document.getElementById('guide-pointer');
+let flight = null;
+
+function getGuideStep() {
+  const find = selector => main.querySelector(selector);
+  const path = step => find(`.path a[href="#/wolfe/${step}"]`);
+  if (route.road === 'wolfe' && ['problem', 'fix'].includes(route.screen) && find('.path-h a')) {
+    const problem = route.screen === 'problem';
+    return { next: find('.path-h a'), label: problem ? 'See the fix' : 'See the proof',
+      back: problem ? null : path('problem') };
+  }
+  if (route.road === 'wolfe' && route.screen === 'proof' && player) {
+    if (route.p === 'decision') return { next: backDeck, label: 'Show results', back: path('proof') };
+    const start = find('#overlay:not([hidden]) [data-action="start"]');
+    if (start && !player.done) return { next: start, label: start.textContent.trim(), back: path('fix') };
+    return { next: find('.path .end a'), label: 'Review the decision', back: path('proof') };
+  }
+  return { next: backDeck, label: 'Show results', back: null };
+}
+
+function updateGuide() {
+  if (!FROM_DECK) return;
+  const step = getGuideStep();
+  guideNext.textContent = step.label + ' →';
+  guide.hidden = false;
+}
+
+function cancelPointer() {
+  flight?.cancel();
+  flight = null;
+  pointer.setAttribute('hidden', '');
+}
+
+async function guidedClick(forward) {
+  if (flight) {
+    if (!forward) cancelPointer();
+    return;
+  }
+  const step = getGuideStep();
+  const target = forward ? step.next : step.back;
+  if (!target) { location.href = '../#5'; return; }
+  target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  const bounds = target.getBoundingClientRect();
+  const x = bounds.left + bounds.width / 2;
+  const y = bounds.top + bounds.height / 2;
+  pointer.removeAttribute('hidden');
+  pointer.style.left = x + 'px';
+  pointer.style.top = y + 'px';
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const animation = pointer.animate(reduced ? [{ opacity: 1 }, { opacity: 1 }] : [
+    { transform: 'translate(-44px, 30px)' }, { transform: 'translate(0, 0)', offset: .68 },
+    { transform: 'scale(.82)', offset: .84 }, { transform: 'scale(1)' }
+  ], { duration: reduced ? 0 : 380, easing: 'ease-out' });
+  flight = animation;
+  try { await animation.finished; } catch { return; }
+  if (flight !== animation) return;
+  cancelPointer();
+  if (!target.isConnected || target !== (forward ? getGuideStep().next : getGuideStep().back)) return;
+  if (target.matches('.path .end a') && player?.playing) player.toggle();
+  target.click();
+  if (target.dataset.action === 'start') document.getElementById('play')?.focus({ preventScroll: true });
+  updateGuide();
+}
+
+guideNext.addEventListener('click', () => guidedClick(true));
+guideBack.addEventListener('click', () => guidedClick(false));
+document.addEventListener('pointerdown', event => {
+  if (!guide.contains(event.target)) cancelPointer();
+});
+window.addEventListener('pagehide', cancelPointer);
 document.addEventListener('keydown', event => {
-  if (FROM_DECK && event.key === 'PageDown') { event.preventDefault(); location.href = backDeck.href; }
-  else if (FROM_DECK && event.key === 'PageUp') { event.preventDefault(); history.back(); }
+  if (!FROM_DECK || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target.closest('input, textarea, select, [contenteditable="true"], [role="slider"]')) return;
+  if (event.key.toLowerCase() === 'p' && player) {
+    event.preventDefault();
+    if (!event.repeat) player.toggle();
+    return;
+  }
+  const forward = ['ArrowRight', 'PageDown'].includes(event.key);
+  if (!forward && !['ArrowLeft', 'PageUp'].includes(event.key)) return;
+  event.preventDefault();
+  if (!event.repeat && !guide.hidden) guidedClick(forward);
 });
 
 document.addEventListener('keydown', event => {
