@@ -1,5 +1,6 @@
 # v6: one environment scene spliced into the v5 mp4 right after Results, without rebuilding v5.
 #   python3 video/hf/env.py voice           one Gemini request (Aoede, voice.py's STYLE): assets/env/take<n>.wav, checked by Whisper
+#   python3 video/hf/env.py speed <n> <factor>   time-stretch take n (pitch kept): assets/env/vo<n>f.wav, build it as <n>f
 #   uv run --no-project --with numpy python video/hf/env.py build <n> [--no-render]
 #                                           page env.html from env.tpl for take n, render, the scene's audio, splice into v6
 # The v5 picture is stream-copied except between its keyframes around the cut, which are re-encoded with v5's x264 settings.
@@ -50,6 +51,14 @@ if sys.argv[1] == 'voice':
     span = words[-1][2] - words[0][1]
     print(f'take {n}: {dur:.2f} s, speech {span:.2f} s, {len(LINE.split()) / span * 60:.0f} wpm, every word right: {heard(words)}')
     print(' '.join(w for w, _, _ in words))
+    sys.exit()
+
+if sys.argv[1] == 'speed':                  # Aoede read this line slower than v5 (~143 vs ~170 wpm): speed it up, pitch kept
+    n, f = sys.argv[2], float(sys.argv[3]); o = f'{n}f'
+    run('ffmpeg', '-v', 'error', '-y', '-i', f'{A}/vo{n}.wav', '-af', f'atempo={f}', '-ar', '48000', '-ac', '1', f'{A}/vo{o}.wav')
+    words = whisper(f'{A}/vo{o}.wav'); json.dump(words, open(f'{A}/vo{o}.json', 'w'))
+    span = words[-1][2] - words[0][1]
+    print(f'vo{o}: speech {span:.2f} s, {len(LINE.split()) / span * 60:.0f} wpm, every word right: {heard(words)}; build with: build {o}')
     sys.exit()
 
 import numpy as np
