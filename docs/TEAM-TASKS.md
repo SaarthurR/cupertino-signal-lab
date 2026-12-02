@@ -73,10 +73,7 @@ For each slide or screen, ask:
 
 | What | Who | By |
 |---|---|---|
-| Deck PR (#14) | Advaita | Nov 30 |
-| Console PR | Prithvi | Nov 30 |
-| Fill in "Who did what" (backup slide B9): one thing each of us built | All 3 | Dec 1 |
-| Expository video | Saarth | Dec 2 |
+| Expository video (done: [YouTube](https://youtu.be/DJPIGg-uhsk)) | Saarth | Dec 2 |
 | Freeze: no changes after this | Saarth | Dec 3 |
 | Submit on Devpost | Prithvi | Fri Dec 4 |
 | If finalists: Zoom talk for city judges (2–3 min + 1–2 min questions) | All 3 | ~Dec 9 |

@@ -59,13 +59,10 @@ Mac notes: [docs/SETUP-MACOS.md](docs/SETUP-MACOS.md).
 | Research, data, simulation and the held-out test | Locked. Do not rerun. |
 | Slide deck and engineer console | On `main` |
 | One-page report | [docs/report/REPORT.pdf](docs/report/REPORT.pdf) |
+| Demo video | [YouTube (2:37)](https://youtu.be/DJPIGg-uhsk) |
 
 | Left | Who | By |
 |---|---|---|
-| Deck PR #14 | Advaita | Nov 30 |
-| "Who did what" line on backup slide B9, one each | All 3 | Dec 1 |
-| Feeler form (one per team) | Prithvi | Dec 1 |
-| Explainer video | Saarth | Dec 2 |
 | Freeze: no changes after this | Saarth | Dec 3 |
 | Submit on Devpost: video, report, repo link | Prithvi | Fri Dec 4 |
 | If finalists (Dec 5): 2–3 min Zoom talk for City judges, lead with community impact | All 3 | ~Dec 9 |
