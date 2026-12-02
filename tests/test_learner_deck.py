@@ -23,14 +23,14 @@ class LearnerDeckTests(unittest.TestCase):
         self.facts = {(f["road"], f["name"]): f["value"] for f in facts}
 
     def test_talk_end_backup_and_notes(self):
-        self.assertEqual(len(self.slides), 18)
+        self.assertEqual(len(self.slides), 19)
         for slide in self.slides:
             self.assertRegex(slide, r'<aside class="notes">[^<]+</aside>')
-        self.assertEqual([("data-backup" in s) for s in self.slides], [False] * 8 + [True] * 9 + [False])
+        self.assertEqual([("data-backup" in s) for s in self.slides], [False] * 8 + [True] * 10 + [False])
         self.assertIn("End of talk", visible(self.slides[7]))
-        self.assertEqual(re.findall(r'href="#(\d+)"', self.slides[7]), list(map(str, range(9, 18))))
-        self.assertEqual(re.findall(r'data-label="Backup (B\d)"', "".join(self.slides[8:17])), [f"B{i}" for i in range(1, 10)])
-        self.assertIn("60 seconds", visible(self.slides[17]))
+        self.assertEqual(re.findall(r'href="#(\d+)"', self.slides[7]), list(map(str, range(9, 19))))
+        self.assertEqual(re.findall(r'data-label="Backup (B\d+)"', "".join(self.slides[8:18])), [f"B{i}" for i in range(1, 11)])
+        self.assertIn("60 seconds", visible(self.slides[18]))
 
     def test_console_slide_opens_the_served_console(self):
         self.assertNotIn("<iframe", self.deck)
@@ -78,6 +78,17 @@ class LearnerDeckTests(unittest.TestCase):
         self.assertIn(f"+{round(f[('wolfe', 'learner_worst_origin_change')])} s", worst)
         self.assertIn(f"{f[('wolfe', 'old_worst_origin_delay')]:,.1f} → {f[('wolfe', 'learner_worst_origin_delay')]:,.1f} s", worst)
         self.assertIn(f"about {round(f[('wolfe', 'learner_worst_origin_change')])} s", visible(self.slides[5]))
+
+    def test_environment_slide_matches_saved_metrics(self):
+        m = json.loads((ROOT / "dashboard/console/data/wolfe/metrics.json").read_text())["corridor"]
+        b, p = m["baseline"], m["proposed"]
+        text = visible(self.slides[17])
+        self.assertIn("What about the environment?", text)
+        self.assertIn(f"{b['stops_per_veh']:.1f} → {p['stops_per_veh']:.1f}", text)
+        self.assertIn(f"{b['fuel_l']:,.0f} → {p['fuel_l']:,.0f} L", text)
+        self.assertIn(f"{b['co2_kg']:,.0f} → {p['co2_kg']:,.0f} kg", text)
+        self.assertIn("not claiming", text)
+        self.assertNotIn("savings", text.lower())
 
     def test_vta_credit_and_limit_wording(self):
         for i, slide in enumerate(self.slides):

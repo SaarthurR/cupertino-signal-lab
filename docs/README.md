@@ -4,6 +4,7 @@
 - [report/REPORT.pdf](report/REPORT.pdf): the one-page report.
 - [WHAT-WE-BUILT.md](WHAT-WE-BUILT.md): the project in plain English.
 - [PROJECT-DETAILS.md](PROJECT-DETAILS.md): every detail of the study, results and limits.
+- [ENVIRONMENT.md](ENVIRONMENT.md): what the project could mean for fuel and exhaust, what we measured, and what we do not claim.
 - [SETUP-MACOS.md](SETUP-MACOS.md): setup notes for a fresh Mac.
 
 ## For the team
