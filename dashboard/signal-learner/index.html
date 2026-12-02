@@ -344,6 +344,350 @@ html.render .notes-panel, html.render .hud { display: none; }
     .r-chart .bar { transform: none !important; }
     .r-chart .v { opacity: 1 !important; }
 }
+
+/* ====================================================================================
+   REMAKE: road-sign design. Highway-green sign plates, signal yellow, asphalt, and a dashed centre line.
+   Green and red still only mean better and worse.
+   ==================================================================================== */
+.rm { --paper: #f6f0e4; --asphalt: #15181e; --sign: #0a6b3b; --yel: #ffc400; --rd: #e5322d; --gn: #1fa855; --bl: #0b5fd8; --vi: #7a4fe0; --te: #0a8a8a; --ink: #14171c;
+    padding: 0; color: var(--ink); background-color: var(--paper); background-image: radial-gradient(rgba(20, 23, 28, .07) 1.6px, transparent 1.6px); background-size: 38px 38px; }
+.rm::before { display: none; }
+.rm::after { color: rgba(255, 255, 255, .85); bottom: 22px; right: 72px; z-index: 4; font-weight: 600; }
+.rm h1, .rm h2, .rm h3 { color: inherit; font-weight: 800; }
+.rm p { color: var(--ink); }
+.rm.dark { background-color: var(--asphalt); background-image: radial-gradient(rgba(255, 255, 255, .06) 1.6px, transparent 1.6px); color: #fff; }
+.rm.dark p { color: rgba(255, 255, 255, .85); }
+
+/* Sign plate: green panel, white ring, green rim */
+.plate { position: absolute; left: 72px; top: 60px; z-index: 3; display: flex; align-items: center; gap: 26px; background: var(--sign); color: #fff; border: 6px solid #fff; border-radius: 22px;
+    padding: 20px 44px 20px 28px; box-shadow: 0 0 0 6px var(--sign), 0 24px 44px -18px rgba(0, 0, 0, .55); max-width: 1760px; }
+.plate h2 { font-size: 62px; line-height: 1.05; letter-spacing: -.03em; color: #fff; }
+.plate .tag { font-size: 34px; font-weight: 800; background: var(--yel); color: #111; padding: 6px 16px; border-radius: 10px; flex: none; letter-spacing: -.01em; }
+.plate:not(:has(.tag)) { padding-left: 44px; }
+
+/* Road: asphalt strip with a dashed yellow centre line */
+.lane { position: absolute; left: 0; right: 0; bottom: 0; height: 76px; background: var(--asphalt); z-index: 2; }
+.lane::before { content: ""; position: absolute; left: 0; right: 0; top: 34px; height: 8px; background: repeating-linear-gradient(90deg, var(--yel) 0 64px, transparent 64px 128px); }
+.rm.dark .lane { background: #0b0d11; }
+
+.r-body { position: absolute; left: 72px; right: 72px; top: 224px; bottom: 112px; display: flex; flex-direction: column; justify-content: center; }
+.note { font-size: 24px; line-height: 1.4; color: #4a4d55 !important; margin-top: 30px; max-width: 1500px; }
+
+/* Entrances */
+.slide.active.rm :is(.r-card, .r-step, .exit, .trow, .sys) { animation: rise .6s var(--ease) backwards; }
+.slide.active.rm :is(.r-card, .r-step, .exit, .trow):nth-child(2) { animation-delay: .1s; }
+.slide.active.rm :is(.r-card, .r-step, .exit, .trow):nth-child(3) { animation-delay: .2s; }
+.slide.active.rm :is(.r-card, .r-step, .exit, .trow):nth-child(4) { animation-delay: .3s; }
+.slide.active.rm :is(.exit):nth-child(n+5) { animation-delay: .4s; }
+
+/* Cards */
+.grid { display: grid; gap: 28px; }
+.g2 { grid-template-columns: repeat(2, 1fr); } .g3 { grid-template-columns: repeat(3, 1fr); } .g4 { grid-template-columns: repeat(4, 1fr); }
+.r-card { --c: var(--bl); background: #fff; border-radius: 26px; padding: 38px 42px 42px; border-top: 16px solid var(--c); box-shadow: 0 2px 0 rgba(0, 0, 0, .06), 0 26px 52px -30px rgba(0, 0, 0, .4); position: relative; }
+.r-card h3 { font-size: 34px; line-height: 1.15; letter-spacing: -.02em; }
+.r-card p { font-size: 26px; line-height: 1.35; color: #3b3e46; margin-top: 14px; }
+.r-card.win { background: var(--sign); color: #fff; border: 6px solid #fff; box-shadow: 0 0 0 6px var(--sign), 0 26px 52px -26px rgba(0, 0, 0, .55); }
+.r-card.win p, .r-card.win .lab { color: #fff; }
+
+/* 1 problem: the map is the slide */
+.r1 { background: #0c1530; }
+.r1-map { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; object-position: 50% 32%; }
+.r1-shade { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(8, 12, 28, .55) 0%, rgba(8, 12, 28, 0) 32%, rgba(8, 12, 28, 0) 62%, rgba(8, 12, 28, .6) 100%); }
+.r1 .plate h2 { font-size: 70px; }
+.warn { position: absolute; right: 72px; bottom: 124px; width: 700px; z-index: 3; background: var(--yel); color: #111; border: 8px solid #111; border-radius: 22px; padding: 30px 36px 32px; font-size: 40px; line-height: 1.2; font-weight: 800; letter-spacing: -.02em; box-shadow: 0 26px 50px -20px rgba(0, 0, 0, .6); }
+.warn span { display: block; font-size: 22px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 14px; }
+.warn cite { display: block; font-style: normal; font-size: 22px; font-weight: 600; margin-top: 16px; opacity: .75; letter-spacing: 0; }
+.r1 .credit { right: 36px; bottom: 92px; z-index: 3; }
+
+/* 2 title */
+.r2 { padding: 72px; }
+.r2-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 56px; position: relative; z-index: 1; }
+.r2 .name { display: inline-block; font-size: 30px; font-weight: 800; background: var(--sign); color: #fff !important; padding: 8px 22px; border-radius: 12px; letter-spacing: .01em; }
+.r2 h1 { font-size: 112px; line-height: .98; letter-spacing: -.045em; margin-top: 28px; }
+.r2 .team { font-size: 28px; margin-top: 30px; color: #4a4d55 !important; }
+.r2 .team b { color: var(--ink); font-weight: 800; margin-right: 16px; }
+.sign-hero { flex: none; background: var(--sign); color: #fff; border: 8px solid #fff; border-radius: 30px; box-shadow: 0 0 0 8px var(--sign), 0 30px 60px -24px rgba(0, 0, 0, .6); padding: 30px 48px 34px; text-align: center; margin: 12px 8px 0 0; }
+.sign-hero b { display: block; font-size: 200px; line-height: .9; font-weight: 800; letter-spacing: -.05em; color: #fff; }
+.sign-hero span { display: block; font-size: 30px; font-weight: 700; margin-top: 18px; color: #fff; }
+.sign-hero small { display: block; font-size: 24px; margin-top: 6px; color: rgba(255, 255, 255, .8); }
+.r2-map { position: absolute; left: 72px; right: 72px; top: 486px; bottom: 112px; border-radius: 26px; overflow: hidden; border: 8px solid var(--asphalt); box-shadow: 0 26px 50px -24px rgba(0, 0, 0, .5); }
+.r2-map img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
+
+/* 3 how it works: a route with three stops */
+.r-steps { position: absolute; left: 72px; right: 72px; top: 216px; bottom: 112px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 72px; }
+.r-steps::before { content: ""; position: absolute; left: 0; right: 0; top: 54px; height: 20px; background: var(--asphalt); border-radius: 10px; }
+.r-steps::after { content: ""; position: absolute; left: 20px; right: 20px; top: 62px; height: 4px; background: repeating-linear-gradient(90deg, var(--yel) 0 40px, transparent 40px 80px); }
+.r-step { --c: var(--bl); position: relative; display: flex; flex-direction: column; cursor: pointer; transition: transform .35s var(--ease), opacity .35s var(--ease), box-shadow .35s; }
+.r-step .shield { z-index: 2; align-self: flex-start; width: 108px; height: 108px; border-radius: 50%; background: var(--c); color: #fff; border: 8px solid #fff; box-shadow: 0 0 0 6px var(--c), 0 14px 30px -10px rgba(0, 0, 0, .5); display: grid; place-items: center; font-size: 56px; font-weight: 800; margin: 0 0 0 20px; }
+.r-step h3 { font-size: 44px; line-height: 1.1; letter-spacing: -.03em; margin-top: 26px; }
+.r-step h3 span { display: block; font-size: 30px; font-weight: 700; color: var(--c); margin-top: 6px; letter-spacing: -.01em; }
+.r-step .frame { flex: 1; min-height: 0; margin-top: 26px; border-radius: 26px; background: #fff; border-top: 16px solid var(--c); display: grid; place-items: center; padding: 22px; box-shadow: 0 26px 52px -30px rgba(0, 0, 0, .45); overflow: hidden; }
+.r-step .frame img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 14px; }
+.r-step:not(:last-child) .frame::after { content: ""; position: absolute; right: -52px; top: 58%; width: 34px; height: 34px; border-top: 10px solid var(--asphalt); border-right: 10px solid var(--asphalt); transform: rotate(45deg); border-radius: 4px; }
+.r-step:hover { transform: translateY(-10px); }
+.r-steps.picking .r-step:not(.picked) { opacity: .4; }
+.r-step.picked { transform: translateY(-14px) scale(1.02); }
+.r-step.picked .frame { box-shadow: 0 0 0 5px var(--c), 0 30px 60px -24px rgba(0, 0, 0, .5); }
+
+/* 5 result: a big number and a two-lane chart */
+.r5-body { position: absolute; left: 72px; right: 72px; top: 224px; bottom: 112px; display: grid; grid-template-columns: 760px 1fr; gap: 72px; align-items: center; }
+.hero-num { font-size: 300px; line-height: .85; font-weight: 800; letter-spacing: -.055em; color: var(--sign); white-space: nowrap; text-shadow: 10px 10px 0 var(--yel); }
+.r5-hero .l1 { font-size: 44px; font-weight: 800; letter-spacing: -.02em; margin-top: 48px; color: var(--ink); line-height: 1.2; }
+.r5-hero .l2 { font-size: 30px; margin-top: 14px; color: #4a4d55 !important; }
+.r-chart { background: var(--asphalt); color: #fff; border-radius: 30px; padding: 56px 56px 48px; cursor: pointer; box-shadow: 0 30px 60px -26px rgba(0, 0, 0, .6); position: relative; overflow: hidden; }
+.r-chart::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--yel) 0 48px, transparent 48px 96px); }
+.r-chart h3 { font-size: 34px; color: #fff; margin-top: 8px; }
+.r-chart h3 span { display: block; font-size: 26px; font-weight: 500; color: rgba(255, 255, 255, .65); margin-top: 4px; }
+.r-chart .r { margin-top: 54px; }
+.r-chart .name { font-size: 30px; font-weight: 700; color: rgba(255, 255, 255, .85); }
+.r-chart .track { display: flex; align-items: center; gap: 22px; margin-top: 14px; }
+.r-chart .bar { height: 92px; border-radius: 14px; background: #8e9099; transform-origin: 0 50%; transform: scaleX(0); transition: transform 1.3s var(--ease); flex: none; }
+.r-chart .r.new .bar { background: var(--gn); box-shadow: 0 0 40px rgba(31, 168, 85, .55); transition-delay: .25s; }
+.r-chart .v { font-size: 64px; font-weight: 800; letter-spacing: -.03em; opacity: 0; transition: opacity .5s var(--ease) 1.1s; color: #fff; }
+.r-chart .v small { font-size: 30px; font-weight: 600; margin-left: 6px; color: rgba(255, 255, 255, .6); letter-spacing: 0; }
+.r-chart .r.new .v { color: #5dffa0; transition-delay: 1.35s; }
+.played .r-chart .bar { transform: scaleX(1.0001); }
+.played .r-chart .v { opacity: 1; }
+.r-chart .hint { font-size: 20px; margin-top: 40px; color: rgba(255, 255, 255, .5) !important; }
+.reset .r-chart .bar, .reset .r-chart .v { transition: none !important; }
+
+/* 7 thank you */
+.r7 { align-items: center; justify-content: center; text-align: center; }
+.light3 { width: 120px; height: 300px; margin-bottom: 36px; max-height: none; }
+.light3 rect { fill: #0b0d11; stroke: rgba(255, 255, 255, .35); stroke-width: 4; }
+.light3 circle { fill: #2b3040; }
+.light3 .r { animation: lr 6s infinite; } .light3 .y { animation: ly 6s infinite; } .light3 .g { animation: lg 6s infinite; }
+.r7 h1 { font-size: 190px; line-height: 1; letter-spacing: -.055em; color: #fff; }
+.r7 .sub { font-size: 46px; font-weight: 700; color: var(--yel) !important; margin-top: 30px; letter-spacing: -.02em; }
+.r7 .team { margin-top: 70px; font-size: 30px; }
+.r7 .team b { display: block; font-size: 40px; font-weight: 800; color: #fff; margin-bottom: 8px; }
+html.render .light3 .g { fill: #34c759; }
+@media print { .light3 .g { animation: none !important; fill: #34c759; } .light3 .r, .light3 .y { animation: none !important; } }
+@media (prefers-reduced-motion: reduce) { .light3 .g { animation: none; fill: #34c759; } .light3 .r, .light3 .y { animation: none; } }
+
+/* End of talk: exit signs */
+.rend { align-items: center; justify-content: center; text-align: center; }
+.rend h1 { font-size: 128px; letter-spacing: -.05em; color: #fff; }
+.rend .sub { font-size: 38px; margin-top: 22px; color: var(--yel) !important; font-weight: 700; }
+.rend .index { display: grid; grid-template-columns: repeat(3, 540px); grid-auto-rows: 1fr; gap: 24px; margin-top: 64px; text-align: left; position: relative; z-index: 1; }
+.exit { display: flex; align-items: center; gap: 22px; padding: 24px 30px; border-radius: 20px; background: var(--sign); color: #fff; text-decoration: none; font-size: 27px; line-height: 1.22; font-weight: 700; border: 5px solid #fff; box-shadow: 0 0 0 5px var(--sign), 0 16px 30px -14px rgba(0, 0, 0, .6); transition: transform .25s var(--ease), box-shadow .25s; }
+.exit span { flex: none; background: var(--yel); color: #111; font-size: 28px; font-weight: 800; padding: 6px 14px; border-radius: 9px; }
+.exit:hover { transform: translateY(-6px); }
+.exit:focus-visible { outline: 4px solid var(--yel); outline-offset: 6px; }
+
+/* B1 */
+.b1g { grid-template-columns: 1fr 1fr 1.45fr 1fr; align-items: stretch; }
+.b1g .r-card { display: flex; flex-direction: column; min-height: 560px; }
+.b1g h3 { font-size: 30px; min-height: 2.4em; }
+.b1g .num { margin-top: auto; font-size: 84px; line-height: 1; font-weight: 800; letter-spacing: -.045em; color: var(--ink); }
+.b1g .win .num { font-size: 176px; color: #fff; }
+.b1g .num.word { font-size: 46px; line-height: 84px; white-space: nowrap; color: var(--rd); letter-spacing: -.03em; }
+.b1g .lab { font-size: 25px; margin-top: 20px; min-height: 3.9em; }
+.b1g .win .lab { font-size: 30px; font-weight: 700; }
+.b1g .from { font-size: 22px; margin-top: 24px; min-height: 1.4em; color: #5a5d66 !important; }
+.b1g .win .from { color: rgba(255, 255, 255, .85) !important; }
+.b1g .nope { border-top-style: dashed; }
+
+/* B2 */
+.r-table { display: grid; gap: 18px; }
+.thead, .trow { display: grid; grid-template-columns: 620px 440px 1fr; align-items: center; gap: 24px; padding: 0 36px; }
+.thead { font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; color: #4a4d55; }
+.trow { background: #fff; border-radius: 22px; padding: 26px 36px; box-shadow: 0 2px 0 rgba(0, 0, 0, .06), 0 20px 40px -26px rgba(0, 0, 0, .4); font-size: 30px; border-left: 14px solid var(--bl); }
+.trow:nth-child(n+4) { border-left-color: var(--gn); }
+.road-name { font-size: 34px; font-weight: 800; letter-spacing: -.02em; }
+.tr { color: #3b3e46; }
+.rm .pill { font-size: 26px; font-weight: 800; padding: 10px 24px; border-radius: 999px; display: inline-block; }
+.rm .pill.blue { background: #dbe8ff; color: #0a4fb5; } .rm .pill.green { background: #d4f3df; color: #0f6b34; }
+
+/* B3 */
+.chain { position: relative; }
+.chain .st { min-height: 400px; --c: var(--asphalt); }
+.chain .st .shield { width: 84px; height: 84px; border-radius: 50%; background: var(--asphalt); color: #fff; display: grid; place-items: center; font-size: 44px; font-weight: 800; margin-bottom: 34px; }
+.chain .st.hl { --c: #111; background: var(--yel); border: 8px solid #111; border-top-width: 16px; }
+.chain .st.hl .shield { background: #111; color: var(--yel); }
+.chain .st.hl p { color: #111; font-weight: 600; }
+.chain .st:not(:last-child)::after { content: ""; position: absolute; right: -24px; top: 50%; width: 22px; height: 22px; border-top: 8px solid var(--asphalt); border-right: 8px solid var(--asphalt); transform: translateY(-50%) rotate(45deg); z-index: 2; }
+.slab { margin-top: 44px; background: var(--asphalt); color: var(--yel) !important; border-radius: 22px; padding: 30px 44px; font-size: 36px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; }
+
+/* B4: legacy diagram, re-skinned */
+.rm .flow { justify-content: center; }
+.rm .flow .card { background: #fff; border-top: 14px solid var(--bl); border-radius: 24px; box-shadow: 0 2px 0 rgba(0, 0, 0, .06), 0 24px 48px -28px rgba(0, 0, 0, .4); }
+.rm .flow .card.trial { border-top-color: var(--gn); background: #fff; }
+.rm .flow .card.real { border: 4px dashed #8e9099; border-top: 4px dashed #8e9099; box-shadow: none; background: transparent; }
+.rm .flow h3 { font-weight: 800; }
+.rm .flow .tag { background: var(--yel); color: #111; font-weight: 800; }
+.rm .flow .mini { background: var(--paper); }
+.rm .flow .road { background: var(--asphalt); height: 24px; }
+.rm .flow .road i { background: #8e9099; }
+.rm .flow .road.ok i { background: var(--gn); }
+.rm .flow .loop text { fill: #1d2026; font-weight: 700; }
+.rm .flow .loop g[fill] { fill: var(--paper); stroke: var(--asphalt); }
+.rm .flow .judge span { background: var(--paper); }
+.rm .flow .judge span.eng { background: #dbe8ff; color: #0a4fb5; }
+
+/* B5 */
+.meter { background: var(--asphalt); border-radius: 28px; padding: 44px 56px; text-align: center; box-shadow: 0 30px 60px -28px rgba(0, 0, 0, .6); position: relative; overflow: hidden; }
+.meter::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 12px; background: repeating-linear-gradient(90deg, var(--yel) 0 48px, transparent 48px 96px); }
+.meter p { font-size: 44px; line-height: 1.5; font-weight: 800; letter-spacing: -.02em; color: #fff !important; }
+.meter .dim { color: var(--yel); }
+.caution { margin-top: 40px; background: var(--yel); border: 8px solid #111; border-radius: 24px; padding: 30px 48px 34px; }
+.caution p { color: #111 !important; font-size: 32px; font-weight: 600; }
+.caution .ex-h { font-size: 24px; font-weight: 800; text-transform: uppercase; letter-spacing: .12em; margin-bottom: 8px; }
+.caution .eq { font-weight: 800; font-size: 40px; margin-top: 10px; letter-spacing: -.02em; }
+
+/* B6 */
+.steps3 .r-card { padding-bottom: 36px; }
+.kv { margin-top: 22px; }
+.kv div { padding: 18px 0; border-top: 2px solid #e4ddcd; }
+.kv span { display: block; font-size: 22px; color: #5a5d66; }
+.kv b { display: block; font-size: 32px; font-weight: 800; margin-top: 4px; letter-spacing: -.015em; }
+
+/* B7 */
+.duo .r-card { padding: 50px 54px; min-height: 420px; }
+.duo .num { font-size: 190px; line-height: 1; font-weight: 800; letter-spacing: -.05em; margin-top: 30px; }
+.duo .u { font-size: 34px !important; font-weight: 800; color: var(--ink) !important; margin-top: 18px; }
+.duo .from { font-size: 22px !important; font-weight: 500; color: #5a5d66 !important; }
+.duo .good { --c: var(--gn); } .duo .good .num { color: var(--sign); }
+.duo .bad { --c: var(--rd); background: #fff2f0; } .duo .bad .num { color: var(--rd); }
+
+/* B8 */
+.sysg .sys { padding: 40px 46px; }
+.sysg .sys h3 { font-size: 44px; letter-spacing: -.03em; }
+.sysg .sys p { font-size: 30px; }
+.sysg .sys.hl { background: var(--yel); border: 8px solid #111; border-top-width: 16px; --c: #111; }
+.sysg .sys.hl p { color: #111; font-weight: 700; }
+
+/* B9 */
+.who { min-height: 400px; }
+.who:nth-child(1) { --c: var(--bl); } .who:nth-child(2) { --c: var(--vi); } .who:nth-child(3) { --c: var(--te); }
+.who .av { width: 96px; height: 96px; border-radius: 50%; background: var(--c); color: #fff; display: grid; place-items: center; font-size: 52px; font-weight: 800; border: 6px solid #fff; box-shadow: 0 0 0 5px var(--c); margin: 6px 0 30px 6px; }
+.who h3 { font-size: 52px; letter-spacing: -.035em; }
+.who .role { font-size: 30px; font-weight: 800; color: var(--c); margin-top: 10px; }
+.who p { font-size: 28px; margin-top: 26px; }
+
+/* B10: legacy panels, new frame */
+.rm.b10 .r-body { justify-content: flex-start; top: 208px; bottom: 100px; }
+.rm.b10 .env { margin-top: 0; }
+.rm.b10 .eyebrow { color: var(--ink); }
+.rm.b10 .why .eyebrow { color: #a9c8ff; }
+.rm.b10 .meas .eyebrow { color: #7be3a1; }
+.rm.b10 .nots .eyebrow { color: var(--amber); }
+.rm.b10 .nots { background: var(--yel); }
+.rm.b10 .nots li, .rm.b10 .nots .eyebrow { color: #111; }
+.rm.b10 .nots li::before { background: #111; }
+.rm.b10 .pilot { margin-top: 14px; color: var(--ink); }
+
+/* 60 seconds */
+.r60 .r-body { top: 216px; }
+.r60 .r-card { min-height: 560px; }
+.r60 .rows > * { display: block; font-size: 28px; line-height: 1.3; color: #3b3e46; padding: 18px 0; border-top: 2px solid #e4ddcd; }
+.r60 .rows { margin-top: 24px; }
+.r60 .rows > b { color: var(--rd); font-weight: 800; }
+.r60 .num { font-size: 150px; line-height: 1; font-weight: 800; letter-spacing: -.05em; margin-top: 28px; color: #fff; }
+.r60 .win p { font-size: 28px; }
+
+@media print {
+    .rm .r-chart .bar { transform: none !important; }
+    .rm .r-chart .v { opacity: 1 !important; }
+    .rm { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* ---- merge: road-sign skin on Saarth's slides ---- */
+.rm .lane { display: block; }
+.rm .r-card, .rm .trow, .rm .meter { border: 0; }
+.rm .r-card { border-top: 16px solid var(--c); padding: 38px 42px 42px; }
+.rm .r-card.win { border: 6px solid #fff; }
+.rm .trow { border-left: 14px solid var(--bl); }
+.rm .trow:nth-child(n+4) { border-left-color: var(--gn); }
+.rm .flow .card { border: 0; border-top: 14px solid var(--bl); }
+.rm .flow .card.real { border: 4px dashed #8e9099; }
+.rm .note { font-size: 24px; color: #4a4d55; margin-top: 30px; }
+.rm .credit { z-index: 3; }
+
+/* 1 title and 9 thank you share the dark sign look */
+.rt h1 { font-size: 200px; line-height: 1; letter-spacing: -.055em; color: #fff; }
+.rt .sub { font-size: 48px; line-height: 1.3; font-weight: 700; color: var(--yel); margin-top: 36px; max-width: 1560px; letter-spacing: -.02em; }
+.rt .event { margin-top: 64px; font-size: 30px; font-weight: 600; color: rgba(255, 255, 255, .8); }
+.rt .light3, .r7 .light3 { margin-bottom: 40px; }
+.r7 { align-items: center; justify-content: center; text-align: center; }
+
+/* 2 problem: the map in a road frame under a sign plate */
+.rm .r2-map.prob { top: 232px; bottom: 112px; background: #fff; }
+.rm .r2-map.prob img { object-fit: cover; object-position: 50% 50%; }
+.rm .r2-map .credit { right: 14px; bottom: 12px; }
+
+/* 3 solution */
+.r3s .hero { position: absolute; left: 72px; right: 72px; top: 312px; bottom: 108px; margin: 0; display: flex; align-items: center; justify-content: center; }
+.r3s .hero img { height: auto; max-height: 100%; width: auto; max-width: 100%; border: 8px solid var(--asphalt); border-radius: 22px; box-shadow: 0 30px 60px -26px rgba(0, 0, 0, .55); }
+
+/* 4 steps: the HTML choose buttons */
+.r-step .frame { position: relative; }
+.r-step .frame .choose { padding: 0 20px; }
+.r-step .frame .timing { width: 100%; }
+.rm .choose .yes { background: var(--bl); }
+.rm .choose .no { border: 3px solid #d7d9de; }
+.r-step .shield { z-index: 3; }
+
+/* 5 console slide keeps Saarth's callout geometry */
+.rm.s4 { padding: 80px 120px 96px; }
+.rm.s4 .top { align-items: center; }
+.rm.s4 .top h2 { font-size: 56px; line-height: 1.05; letter-spacing: -.03em; background: var(--sign); color: #fff; border: 5px solid #fff; border-radius: 18px; padding: 10px 30px; box-shadow: 0 0 0 5px var(--sign), 0 20px 36px -16px rgba(0, 0, 0, .55); }
+.rm.s4 .open { background: var(--yel); color: #111; font-weight: 800; border: 4px solid #111; height: 64px; }
+.rm.s4 .panel { margin-top: 56px; }
+.rm.s4 .window { border: 6px solid var(--asphalt); border-radius: 18px; }
+.rm.s4 .window > header { background: var(--asphalt); color: #fff; border-bottom: 0; }
+.rm.s4 .window > header::before { background: #5b6070; box-shadow: 20px 0 #5b6070, 40px 0 #5b6070; }
+.rm.s4 .leads path { stroke: var(--asphalt); stroke-width: 3; }
+.rm.s4 .leads circle { fill: var(--rd); stroke: #fff; stroke-width: 3; }
+.rm.s4 .co b { font-weight: 800; font-size: 32px; }
+
+/* 6 result */
+.r5-body { top: 224px; }
+.rm .r-chart .delta { display: none; }
+.rm .r5-body .r-chart { padding: 56px 56px 48px; }
+
+/* 7 environment */
+.r-env .envg { grid-template-columns: 1.55fr 1fr; align-items: stretch; }
+.r-env .envg .r-card { display: flex; flex-direction: column; justify-content: center; min-height: 520px; }
+.r-env .stops-h { display: block; font-size: 34px; color: var(--ink); font-weight: 700; }
+.r-env .stops-h b { display: block; font-size: 120px; line-height: 1; font-weight: 800; letter-spacing: -.04em; color: var(--ink); margin-top: 6px; }
+.r-env .dl { gap: 22px; margin-top: 34px; }
+.r-env .dl em { width: 130px; font-size: 28px; font-weight: 700; color: var(--ink); }
+.r-env .dots { gap: 14px; flex-wrap: nowrap; }
+.r-env .dots i { width: 56px; height: 56px; flex: none; }
+.r-env .dots .now { background: #b9bcc4; }
+.r-env .dots .ours { background: var(--gn); box-shadow: 0 0 0 4px #fff, 0 0 0 7px var(--gn); margin: 0 3px; }
+.r-env .win .fuel { color: #fff; font-size: 76px; line-height: 1.05; font-weight: 800; letter-spacing: -.04em; margin-top: 0; }
+.r-env .win .fuel small { display: block; font-size: 34px; font-weight: 700; margin-top: 22px; letter-spacing: -.01em; color: var(--yel); }
+
+/* 8 next */
+.r8 .grid { margin-top: 0; }
+.r8 .r-card { min-height: 560px; display: flex; flex-direction: column; }
+.r8 .r-card .shield { width: 100px; height: 100px; border-radius: 50%; background: var(--c); color: #fff; border: 7px solid #fff; box-shadow: 0 0 0 5px var(--c); display: grid; place-items: center; font-size: 54px; font-weight: 800; margin: 6px 0 0 6px; }
+.r8 .r-card h3 { font-size: 62px; line-height: 1.05; letter-spacing: -.04em; margin-top: auto; }
+
+/* 10 questions */
+.rend { padding: 0; }
+.rend .index { flex: none; margin-top: 56px; }
+.rend .exit { padding: 24px 30px; border: 5px solid #fff; color: #fff; }
+.rend .exit span { min-width: 0; color: #111; }
+
+/* fixes after review */
+.rm .plate h2 { flex: 0 1 auto; max-width: 1560px; }
+.rm .hero-num { font-size: 270px; }
+.rm::after { background: var(--asphalt); padding: 2px 14px; border-radius: 8px; bottom: 20px; right: 56px; }
+.rm.dark::after { background: #0b0d11; }
+.rm.b10 .r-body { justify-content: flex-start; top: 224px; }
+.rm.b10 .meas { padding: 44px 56px; box-shadow: 0 26px 52px -30px rgba(0, 0, 0, .4); border-radius: 26px; border-top: 16px solid var(--gn); }
+.rm.b10 .mh { font-size: 30px; font-weight: 700; color: var(--ink); }
+.rm.b10 .mh b { font-size: 40px; font-weight: 800; }
+.rm.b10 .m { margin-top: 30px; }
+.rm.b10 .dl em { width: 130px; font-size: 24px; font-weight: 700; color: var(--ink); }
+.rm.b10 .dots i { width: 38px; height: 38px; }
+.rm.b10 .dots .now { background: #b9bcc4; } .rm.b10 .dots .ours { background: var(--gn); }
+.rm.b10 .mb i { height: 22px; border-radius: 11px; }
+.rm.b10 .mb .now { background: #b9bcc4; } .rm.b10 .mb .ours { background: var(--gn); }
+.rm.b10 .key { font-size: 34px; font-weight: 800; color: var(--sign); }
 </style>
 </head>
 <body>
@@ -351,20 +695,22 @@ html.render .notes-panel, html.render .hud { display: none; }
 <div class="deck-stage" id="stage" tabindex="-1">
 
 <!-- ================================================================ THE TALK, slides 1–9 -->
-<section class="slide t-title" data-label="">
-    <svg class="mark" viewBox="0 0 76 176" aria-hidden="true"><rect width="76" height="176" rx="38" fill="#111418"/><circle cx="38" cy="38" r="20" fill="#4a5058"/><circle cx="38" cy="88" r="20" fill="#4a5058"/><circle cx="38" cy="138" r="20" fill="#19b366"/></svg>
+<section class="slide rm dark r7 rt" data-label="">
+    <svg class="light3" viewBox="0 0 120 300" aria-hidden="true"><rect x="10" y="10" width="100" height="280" rx="34"/><circle class="r" cx="60" cy="68" r="34"/><circle class="y" cx="60" cy="150" r="34"/><circle class="g" cx="60" cy="232" r="34"/></svg>
     <h1>Signal Learner</h1>
-    <p class="what">AI that finds better traffic-light timing, and lets the engineer decide.</p>
+    <p class="sub">AI that finds better traffic-light timing, and lets the engineer decide.</p>
     <p class="event">Artificiathon 2026</p>
+    <div class="lane"></div>
     <aside class="notes">Advaita, 8 s
 
 Hi, we're Advaita, Saarth and Prithvi from the AI Club.
 This is Signal Learner. It finds better timing for traffic lights, and an engineer decides.</aside>
 </section>
 
-<section class="slide t-problem" data-label="2">
-    <h2 class="head">Traffic changes. Light timing doesn't.</h2>
-    <figure class="pic"><img src="img/stevens_creek_map.png" alt="Map of Stevens Creek Blvd from Mary Ave to De Anza Blvd. The evening rush backs up toward Glenbrook Apartments."><p class="credit">© OpenStreetMap contributors</p></figure>
+<section class="slide rm r2" data-label="2">
+    <header class="plate"><h2>Traffic changes. Light timing doesn’t.</h2></header>
+    <figure class="r2-map prob"><img src="img/stevens_creek_map.png" alt="Map of Stevens Creek Blvd from Mary Ave to De Anza Blvd. The evening rush backs up toward Glenbrook Apartments."><p class="credit">© OpenStreetMap contributors</p></figure>
+    <div class="lane"></div>
     <aside class="notes">Advaita, 12 s
 
 At rush hour, Stevens Creek backs up all the way to Glenbrook.
@@ -374,9 +720,10 @@ We asked: could better timing help?
 [Point at the arrow toward Glenbrook. The city's words: “Stevens Creek Blvd is running time of day plans.” City of Cupertino, Nov 2026. Source if asked: email from the City of Cupertino transportation team, Nov 1, 2026. Sensors can still change how a plan runs.]</aside>
 </section>
 
-<section class="slide t-solution" data-label="3">
-    <h2 class="head">Signal Learner learns a road from its sensors and suggests better timing.</h2>
+<section class="slide rm r3s" data-label="3">
+    <header class="plate"><h2>Signal Learner learns a road from its sensors and suggests better timing.</h2></header>
     <div class="hero"><img src="img/console_crop.png" alt="Engineer console, Wolfe Road: 574 cars waiting with the current timing, 344 with ours, the two maps of the same evening, and −26% with Approve new timing or Reject."></div>
+    <div class="lane"></div>
     <aside class="notes">Advaita, 12 s
 
 Signal Learner watches a road's sensors and learns its traffic.
@@ -386,13 +733,14 @@ The engineer approves or rejects it. It never touches a real light.
 [Wolfe Road is the test road. In our project the sensors are simulated.]</aside>
 </section>
 
-<section class="slide t-how" data-label="4">
-    <h2 class="head">How it works</h2>
-    <div class="steps">
-        <article class="step"><div class="n">1</div><h3>Count the cars</h3><figure class="frame"><img src="img/step_cars.png" alt="Simulated cars on Wolfe Road, queued at Apple Park Way and Pruneridge Ave."></figure></article>
-        <article class="step"><div class="n">2</div><h3>Try 150 timings</h3><figure class="frame"><img class="timing" src="img/step_timing.png" alt="Green time at three lights, now and with the new timing."></figure></article>
-        <article class="step"><div class="n">3</div><h3>Engineer decides</h3><figure class="frame"><div class="choose"><span class="yes">Approve new timing</span><span class="no">Reject</span></div></figure></article>
+<section class="slide rm r3" data-label="4">
+    <header class="plate"><h2>How it works</h2></header>
+    <div class="r-steps">
+        <article class="r-step" style="--c:#0b5fd8"><div class="shield">1</div><h3>Count the cars</h3><figure class="frame"><img src="img/step_cars.png" alt="Simulated cars on Wolfe Road, queued at Apple Park Way and Pruneridge Ave."></figure></article>
+        <article class="r-step" style="--c:#7a4fe0"><div class="shield">2</div><h3>Try 150 timings</h3><figure class="frame"><img class="timing" src="img/step_timing.png" alt="Green time at three lights, now and with the new timing."></figure></article>
+        <article class="r-step" style="--c:#0a8a8a"><div class="shield">3</div><h3>Engineer decides</h3><figure class="frame"><div class="choose"><span class="yes">Approve new timing</span><span class="no">Reject</span></div></figure></article>
     </div>
+    <div class="lane"></div>
     <aside class="notes">Advaita, 15 s
 
 Sensors count the cars. In our project those are simulated sensors.
@@ -403,7 +751,7 @@ Saarth?
 [Hand off to Saarth.]</aside>
 </section>
 
-<section class="slide t s4" data-label="5" data-console>
+<section class="slide rm s4" data-label="5" data-console>
     <div class="top">
         <h2>The engineer console</h2>
         <a class="open" href="console/?from=deck#/wolfe/problem">Open the console<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
@@ -419,6 +767,7 @@ Saarth?
         <p class="co" style="left: 0; top: 710px"><b>The proof</b></p>
         <p class="co" style="left: 1504px; top: 704px; width: 176px"><b>The engineer decides</b></p>
     </div>
+    <div class="lane"></div>
     <aside class="notes">Saarth, 45 s (preview, then the live console)
 
 [Before the talk: open the console once and check Wolfe Road ends in "Approve or reject". If not, Reopen on step 3.]
@@ -436,15 +785,22 @@ Saarth?
 [If the console breaks: Back to slides, talk over this screenshot, go on. Whole talk breaks: jump to the last slide.]</aside>
 </section>
 
-<section class="slide r5" data-label="6" data-countup>
-    <h2 class="head">26% less delay on Wolfe Road.</h2>
+<section class="slide rm r5" data-label="6" data-countup>
+    <header class="plate"><h2>26% less delay on Wolfe Road.</h2></header>
     <div class="r5-body">
-        <div class="r-chart">
-            <div class="r"><div class="name">Current timing</div><div class="track"><div class="bar" style="width: 62%"></div><span class="v">870<small>s</small></span></div></div>
-            <div class="r new"><div class="name">Signal Learner</div><div class="track"><div class="bar" style="width: 46%"></div><span class="v">643<small>s</small></span><span class="delta" data-count="26">−26%</span></div></div>
+        <div class="r5-hero">
+            <div class="hero-num" data-count="26">−26%</div>
+            <p class="l1">less delay per trip</p>
+            <p class="l2">All 20 test evenings.</p>
         </div>
-        <p class="note">All 20 test evenings.</p>
+        <div class="r-chart">
+            <h3>Seconds of delay per trip<span>average of 20 test evenings</span></h3>
+            <div class="r"><div class="name">Current timing</div><div class="track"><div class="bar" style="width: 66%"></div><span class="v">870<small>s</small></span></div></div>
+            <div class="r new"><div class="name">Signal Learner</div><div class="track"><div class="bar" style="width: 49%"></div><span class="v">643<small>s</small></span></div></div>
+            <p class="hint">Click to replay</p>
+        </div>
     </div>
+    <div class="lane"></div>
     <aside class="notes">Saarth, 18 s
 
 We tested on twenty evenings of Wolfe Road the tool never practiced on.
@@ -456,17 +812,19 @@ Prithvi?
 [Unfinished trips fell from about 968 to 217 per run. Each one counts as 15 minutes.]</aside>
 </section>
 
-<section class="slide r-env" data-label="7">
-    <h2 class="head">Fewer stops, less fuel.</h2>
+<section class="slide rm r-env" data-label="7">
+    <header class="plate"><h2>Fewer stops, less fuel.</h2></header>
     <div class="r-body">
-        <div class="stops">
+        <div class="grid envg">
+            <div class="r-card" style="--c:#1fa855"><div class="stops">
             <p class="stops-h">Stops per trip <b>11.8 → 9.4</b></p>
             <div class="dl"><em>Current</em><span class="dots"><i class="now"></i><i class="now"></i><i class="now"></i><i class="now"></i><i class="now"></i><i class="now"></i><i class="now"></i><i class="now"></i><i class="now"></i><i class="now"></i><i class="now"></i><i class="now"></i></span></div>
             <div class="dl"><em>Ours</em><span class="dots"><i class="ours"></i><i class="ours"></i><i class="ours"></i><i class="ours"></i><i class="ours"></i><i class="ours"></i><i class="ours"></i><i class="ours"></i><i class="ours"></i></span></div>
+        </div></div>
+            <div class="r-card win"><p class="fuel">About 3% less fuel and CO₂<small>One simulated evening on Wolfe Road.</small></p></div>
         </div>
-        <p class="fuel">About 3% less fuel and CO₂</p>
-        <p class="note">One simulated evening on Wolfe Road.</p>
     </div>
+    <div class="lane"></div>
     <aside class="notes">Prithvi, 10 s
 
 Fewer stops also means less fuel. In one simulated evening on Wolfe Road, stops per trip went from 11.8 to 9.4.
@@ -476,13 +834,10 @@ That's one simulated evening, not a measured saving.
 [Each dot is one stop, rounded. More: B10.]</aside>
 </section>
 
-<section class="slide t-next" data-label="8">
-    <h2 class="head">Next: a pilot on a real Cupertino street.</h2>
-    <div class="nexts">
-        <div><div class="n">1</div><h3>Pilot one street with the city</h3></div>
-        <div><div class="n">2</div><h3>Measure before and after</h3></div>
-        <div><div class="n">3</div><h3>Then more roads</h3></div>
-    </div>
+<section class="slide rm r8" data-label="8">
+    <header class="plate"><h2>Next: a pilot on a real Cupertino street.</h2></header>
+    <div class="r-body"><div class="grid g3"><div class="r-card" style="--c:#0b5fd8"><div class="shield">1</div><h3>Pilot one street with the city</h3></div><div class="r-card" style="--c:#7a4fe0"><div class="shield">2</div><h3>Measure before and after</h3></div><div class="r-card" style="--c:#0a8a8a"><div class="shield">3</div><h3>Then more roads</h3></div></div></div>
+    <div class="lane"></div>
     <aside class="notes">Prithvi, 12 s
 
 Next, we want to try it on one real Cupertino street, with the city's engineers.
@@ -494,8 +849,10 @@ Then we'd try more roads.
 [Cut from the talk: Test traffic was simulated. Worst-off start point on Wolfe got slower (about 203 s more delay per trip). Not ready for real lights.]</aside>
 </section>
 
-<section class="slide t-end" data-label="9">
+<section class="slide rm dark r7" data-label="">
+    <svg class="light3" viewBox="0 0 120 300" aria-hidden="true"><rect x="10" y="10" width="100" height="280" rx="34"/><circle class="r" cx="60" cy="68" r="34"/><circle class="y" cx="60" cy="150" r="34"/><circle class="g" cx="60" cy="232" r="34"/></svg>
     <h1>Thank you.</h1>
+    <div class="lane"></div>
     <aside class="notes">Prithvi, 8 s
 
 The engineer decides, and it never touches a real light. Thank you.
@@ -505,11 +862,13 @@ Happy to take questions.
 </section>
 
 <!-- ================================================================ BACKUP, questions only -->
-<section class="slide t-questions" data-label="">
-    <h2 class="head">Questions?</h2>
+<section class="slide rm rend dark" data-label="">
+    <h1>Questions?</h1>
+    <p class="sub">Pick one. Each opens a backup slide.</p>
     <nav class="index" aria-label="Backup slides">
         <a class="exit" href="#11"><span>B1</span>Where each number comes from</a><a class="exit" href="#12"><span>B2</span>Real counts for practice, made-up traffic for the test</a><a class="exit" href="#13"><span>B3</span>What learns and what searches</a><a class="exit" href="#14"><span>B4</span>Practice and test are kept apart</a><a class="exit" href="#15"><span>B5</span>Cars that never finish still count</a><a class="exit" href="#16"><span>B6</span>Why De Anza kept its old timing</a><a class="exit" href="#17"><span>B7</span>Who could lose?</a><a class="exit" href="#18"><span>B8</span>What already exists</a><a class="exit" href="#19"><span>B9</span>Who did what</a><a class="exit" href="#20"><span>B10</span>What about the environment?</a>
     </nav>
+    <div class="lane"></div>
     <aside class="notes">Prithvi, leads Q&amp;A. Don't present these.
 
 Backup slides. Use one only to answer a question. Tell the judges: pick a question, each one opens a backup slide.
