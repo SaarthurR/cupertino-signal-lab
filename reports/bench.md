@@ -16,10 +16,10 @@ textbook coordinated-actuated baseline (not Cupertino's current timing). Actual 
 - Close sumo-gui after video. No GUI opened; heat guard untouched.
 
 ```text
-Loading net-file from '/Users/saarthranka/Documents/school/ai-club-hackathon/sim/corridor.net.xml' ... done (5ms).
-Loading additional-files from '/Users/saarthranka/Documents/school/ai-club-hackathon/sim/detectors.add.xml' ... done (1ms).
-Loading additional-files from '/Users/saarthranka/Documents/school/ai-club-hackathon/sim/tls_actuated_pm_peak.add.xml' ... done (14ms).
-Loading route-files incrementally from '/Users/saarthranka/Documents/school/ai-club-hackathon/sim/routes_pm_peak.rou.xml'
+Loading net-file from 'sim/corridor.net.xml' ... done (5ms).
+Loading additional-files from 'sim/detectors.add.xml' ... done (1ms).
+Loading additional-files from 'sim/tls_actuated_pm_peak.add.xml' ... done (14ms).
+Loading route-files incrementally from 'sim/routes_pm_peak.rou.xml'
 Loading done.
 Simulation version 1.28.0 started with time: 59400.00.
 Simulation ended at time: 63000.00.
