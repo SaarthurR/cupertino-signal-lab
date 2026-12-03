@@ -16,6 +16,10 @@
   </a>
   <span class="ws">Cupertino traffic lights</span>
   <span class="top-r">
+    <nav id="deck-guide" aria-label="Demo steps" hidden>
+      <button class="btn" id="guide-back" aria-label="Previous demo step" title="Previous demo step (Left)">←</button>
+      <button class="btn primary" id="guide-next" title="Next demo step (Right)"></button>
+    </nav>
     <a class="back-deck" id="back-deck" href="../#6" hidden>‹ Back to slides</a>
     <span class="fixture" id="fixture" hidden>Fixture data, fake numbers</span>
     <span class="sim-tag"><i aria-hidden="true"></i>Simulation, not connected to the city</span>
@@ -39,6 +43,7 @@
   </nav>
   <main id="main" tabindex="-1"></main>
 </div>
+<svg id="guide-pointer" width="40" height="49" viewBox="0 0 28 34" aria-hidden="true" hidden><path d="M2 2l23 16-11 2-5 10z" fill="#17212c" stroke="white" stroke-width="2.5" stroke-linejoin="round"/></svg>
 <div id="print" aria-hidden="true"></div>
 <script src="charts.js"></script>
 <script src="sim.js"></script>

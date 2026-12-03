@@ -164,6 +164,7 @@ class Player {
     document.getElementById('clock-note').textContent = 'Filling the road with traffic first';
     this.setSource('Starting…', '');
     this.abort = new AbortController();
+    const signal = this.abort.signal;
     try {
       const response = await fetch('/api/sim/stream', { signal: this.abort.signal });
       if (!response.ok) throw new Error((await response.json().catch(() => ({}))).reason || `HTTP ${response.status}`);
@@ -176,12 +177,13 @@ class Player {
       try {
         this.setSource('Loading recording…', '');
         const rec = await loadRecording();
+        if (signal.aborted) return;
         this.frames = rec.frames; this.final = rec.final;
         this.setSource('Recording', '');
         document.getElementById('source').title = `Live simulation unavailable: ${this.reason}`;
         this.t = this.frames[0].t; this.last = performance.now();
         this.loop();
-      } catch (e2) { this.fail(e2.message); }
+      } catch (e2) { if (!signal.aborted) this.fail(e2.message); }
     }
   }
   async read(reader) {
@@ -200,7 +202,7 @@ class Player {
         if (kind === 'status') {
           this.live = true;
           this.setSource('Live SUMO run', 'live');
-          this.control({ speed: this.speed, paused: false });
+          this.control({ speed: this.speed, paused: !this.playing });
           this.loop();
         } else if (kind === 'unavailable') throw new Error(value.reason);
         else if (kind === 'frame') this.frames.push(fromLive(value));
@@ -215,7 +217,7 @@ class Player {
   }
   setSpeed(s) { this.speed = s; this.control({ speed: s }); }
   toggle() {
-    if (!this.frames.length || this.done) return;
+    if (!this.abort || this.done) return;
     this.playing = !this.playing; this.last = performance.now();
     this.control({ paused: !this.playing });
     const b = document.getElementById('play');
@@ -339,6 +341,7 @@ class Player {
     overlay.innerHTML = `<div class="card pad start"><h2>The simulation stopped</h2><p class="small error">${esc(message)}</p><button class="btn primary" data-action="start">Try again</button></div>`;
     overlay.hidden = false;
     this.setSource('Stopped', 'bad');
+    updateGuide();
   }
   setSource(text, kind) { const s = document.getElementById('source'); if (s) { s.textContent = text; s.className = `pill ${kind}`; } }
   say(text) { const s = document.getElementById('sim-status'); if (s) s.textContent = text; }

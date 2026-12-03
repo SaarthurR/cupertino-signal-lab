@@ -595,3 +595,12 @@ details summary { cursor: pointer; color: var(--accent); font-size: 13px; font-w
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+
+#deck-guide:not([hidden]) { display: flex; align-items: center; gap: 4px; }
+#guide-pointer { position: fixed; z-index: 12; pointer-events: none; transform-origin: 2px 2px; }
+#guide-pointer[hidden] { display: none; }
+@media (max-width: 760px) {
+  #deck-guide { position: fixed; bottom: 10px; right: 10px; padding: 4px; background: var(--surface); border-radius: 8px; }
+  body:has(#deck-guide:not([hidden])) main { padding-bottom: 60px; }
+}
+@media print { #deck-guide, #guide-pointer { display: none !important; } }

@@ -36,6 +36,8 @@ class LearnerDeckTests(unittest.TestCase):
         self.assertIn("Questions", visible(self.slides[9]))
         self.assertEqual(re.findall(r'href="#(\d+)"', self.slides[9]), list(map(str, range(11, 21))))
         self.assertEqual(re.findall(r'data-label="Backup (B\d+)"', "".join(self.slides[10:20])), [f"B{i}" for i in range(1, 11)])
+        for i, slide in enumerate(self.slides[10:20], start=11):
+            self.assertIn(f'id="{i}"', slide.partition(">")[0])
         self.assertIn("60 seconds", visible(self.slides[20]))
 
     def test_console_slide_opens_the_served_console(self):

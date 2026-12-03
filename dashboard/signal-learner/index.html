@@ -204,11 +204,15 @@ p { font-size: 26px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 .pic > img { position: absolute; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; object-fit: cover; }
 .credit { position: absolute; right: 16px; bottom: 12px; font-size: 16px; color: var(--muted); background: rgba(255, 255, 255, .85); padding: 3px 8px; border-radius: 6px; }
 
-/* 3 solution: the console, big and centred */
-.hero { flex: 1; min-height: 0; display: flex; justify-content: center; align-items: flex-start; margin-top: 48px; }
-.hero { margin-top: 40px; overflow: visible; }
-.hero img { display: block; height: 712px; width: auto; max-width: none; max-height: none; border-radius: 20px; border: 1px solid var(--line); box-shadow: 0 2px 6px rgba(17, 20, 24, .05), 0 32px 64px -32px rgba(17, 20, 24, .3); }
-
+/* The map and queue counts show the same instant under each timing plan. */
+.t-problem .pic { margin: 32px -64px 18px; border: 0; }
+.t-solution .head { max-width: none; }
+.comparison { display: grid; flex: 1; min-height: 0; grid-template-columns: .85fr 1.25fr; align-items: center; gap: 70px; margin: 32px 0; }
+.comparison h3 { margin: 12px 0 36px; font-size: 50px; line-height: 1.1; }
+.queue-pair { display: flex; gap: 62px; }
+.queue-pair dt { font-size: 30px; }
+.queue-pair dd { font-size: 116px; line-height: 1.05; font-weight: 700; letter-spacing: -.06em; }
+.comparison svg { display: block; width: 100%; }
 /* 4 how it works: three steps, left to right */
 .steps { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 72px; margin-top: 56px; }
 .step { position: relative; display: flex; flex-direction: column; min-height: 0; }
@@ -232,25 +236,28 @@ p { font-size: 26px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 .window > header::before { content: ""; position: absolute; left: 18px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: #dcdee2; box-shadow: 20px 0 #dcdee2, 40px 0 #dcdee2; }
 .window img { display: block; width: 100%; height: auto; max-width: none; max-height: none; }
 
-/* 5 the engineer console: the callouts come in one after another */
+/* 5 the engineer console */
+.demo-actions { display: flex; align-items: center; gap: 28px; }
+.demo-actions button, .demo-actions .skip-result { font: inherit; font-size: 24px; color: var(--ink); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
+#recorded-demo { margin: auto; width: min(92vw, 1150px); max-height: 94vh; padding: 16px; border: 0; border-radius: 12px; }
+#recorded-demo::backdrop { background: rgba(10, 13, 18, .85); }
+#recorded-demo video { display: block; width: 100%; max-height: 74vh; background: #111; }
+#recorded-demo header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 10px; }
+#recorded-demo button { font: inherit; padding: 6px 12px; cursor: pointer; }
+#recorded-demo footer { font-size: 14px; margin-top: 8px; }
+@media print { .demo-actions, #recorded-demo { display: none !important; } }
 .s4 .top { justify-content: space-between; align-items: center; }
 .open { display: inline-flex; align-items: center; gap: 12px; height: 64px; padding: 0 32px; border-radius: 999px; background: var(--ink); color: #fff; font-size: 24px; font-weight: 600; text-decoration: none; }
 .open svg { width: 22px; height: 22px; }
 .open:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .fallback .open { display: none; }
 .s4 .panel { position: relative; }
-.s4 .window { position: absolute; left: 304px; top: 0; width: 1176px; max-height: 100%; transform: translateY(16px) scale(.98); transition: transform 1s cubic-bezier(.16, 1, .3, 1) .05s; }
-.slide.active .window { transform: none; }
+.s4 .window { position: absolute; left: 304px; top: 0; width: 1176px; max-height: 100%; }
 .leads { position: absolute; left: 0; top: 0; width: 1680px; height: 770px; max-width: none; max-height: none; pointer-events: none; overflow: visible; }
 .leads path { stroke: var(--ink); stroke-width: 1.5; fill: none; }
 .leads circle { fill: var(--ink); stroke: #fff; stroke-width: 3; }
 .co { position: absolute; width: 248px; transform: translateY(-100%); padding-bottom: 14px; }
 .co b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
-@keyframes show { from { opacity: 0; } }
-.slide.active.s4 :is(.leads > *, .co) { animation: show .5s var(--ease) backwards; }
-.slide.active.s4 :is(.leads > :nth-child(-n+2), .co:nth-of-type(1)) { animation-delay: .8s; }
-.slide.active.s4 :is(.leads > :nth-child(3), .leads > :nth-child(4), .co:nth-of-type(2)) { animation-delay: 1.8s; }
-.slide.active.s4 :is(.leads > :nth-child(n+5), .co:nth-of-type(3)) { animation-delay: 2.8s; }
 
 /* 6 result: the one standout moment */
 .r5-body { display: flex; flex-direction: column; justify-content: center; }
@@ -286,8 +293,9 @@ p { font-size: 26px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 
 /* 8 what's next: three plain steps */
 .nexts { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 40px; margin-top: 56px; align-content: center; }
-.nexts > div { padding: 56px 48px; border-radius: var(--r); background: var(--soft); min-height: 420px; display: flex; flex-direction: column; }
-.nexts h3 { font-size: 52px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin-top: auto; }
+.nexts > div { padding: 40px 28px 40px 0; border-top: 2px solid var(--line); display: flex; flex-direction: column; }
+.nexts p { font-size: 32px; margin-top: 24px; }
+.nexts h3 { font-size: 52px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin-top: 46px; }
 
 /* 9 thank you */
 .t-end { align-items: center; justify-content: center; text-align: center; }
@@ -340,6 +348,8 @@ html.render .notes-panel, html.render .hud { display: none; }
     * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
     .slide * { animation: none !important; }
     .notes-panel, .hud, .open { display: none !important; }
+    /* Blurred shadows can print as solid rectangles in PDF viewers. */
+    .slide * { box-shadow: none !important; }
     .slide .window { transform: none !important; }
     .r-chart .bar { transform: none !important; }
     .r-chart .v { opacity: 1 !important; }
@@ -358,55 +368,55 @@ html.render .notes-panel, html.render .hud { display: none; }
     <p class="event">Artificiathon 2026</p>
     <aside class="notes">Advaita, 8 s
 
-Hi, we're Advaita, Saarth and Prithvi from the AI Club.
-This is Signal Learner. It finds better timing for traffic lights, and an engineer decides.</aside>
+If you could change a traffic light near school, how would you know the new timing helps? That's what we built Signal Learner to check.</aside>
 </section>
 
 <section class="slide t-problem" data-label="2">
-    <h2 class="head">Traffic changes. Light timing doesn't.</h2>
-    <figure class="pic"><img src="img/stevens_creek_map.png" alt="Map of Stevens Creek Blvd from Mary Ave to De Anza Blvd. The evening rush backs up toward Glenbrook Apartments."><p class="credit">© OpenStreetMap contributors</p></figure>
-    <aside class="notes">Advaita, 12 s
+    <h2 class="head">Evening traffic backs up toward Glenbrook</h2>
+    <figure class="pic"><img src="img/stevens_creek_map.png" alt="Stevens Creek Boulevard, with an arrow from De Anza Boulevard toward Glenbrook Apartments."><p class="credit">© OpenStreetMap contributors</p></figure>
+    <aside class="notes">Advaita, 19 s
 
-At rush hour, Stevens Creek backs up all the way to Glenbrook.
-The city told us these lights run on time-of-day plans. A clock picks the plan, and the plan stays the same while traffic changes.
-We asked: could better timing help?
+Look at the arrow. At rush hour, traffic on Stevens Creek backs up toward Glenbrook. We emailed Cupertino. Their traffic manager told us the clock picks which timing plan runs. We emailed VTA too. They sent counts for De Anza and Stelling, two intersections right here.
 
-[Point at the arrow toward Glenbrook. The city's words: “Stevens Creek Blvd is running time of day plans.” City of Cupertino, Nov 2026. Source if asked: email from the City of Cupertino transportation team, Nov 1, 2026. Sensors can still change how a plan runs.]</aside>
+[Point to Glenbrook, then Stelling and De Anza. The counts were for practice. Sensors can still adjust the lights within a plan.]</aside>
 </section>
 
 <section class="slide t-solution" data-label="3">
-    <h2 class="head">Signal Learner learns a road from its sensors and suggests better timing.</h2>
-    <div class="hero"><img src="img/console_crop.png" alt="Engineer console, Wolfe Road: 574 cars waiting with the current timing, 344 with ours, the two maps of the same evening, and −26% with Approve new timing or Reject."></div>
-    <aside class="notes">Advaita, 12 s
+    <h2 class="head">The engineer compares two timings</h2>
+    <div class="comparison">
+        <div>
+            <h3>Cars waiting to get onto the road</h3>
+            <dl class="queue-pair"><div><dt>Current timing</dt><dd>574</dd></div><div><dt>Our timing</dt><dd class="green">344</dd></div></dl>
+        </div>
+        <svg viewBox="566 0 1932 1270" role="img" aria-label="Wolfe Road at the same moment. Current timing above, proposed timing below. Red dots are stopped cars and green dots are moving cars.">
+            <image href="img/console_crop.png" width="2500" height="1530"/>
+        </svg>
+    </div>
+    <aside class="notes">Advaita, 15 s
 
-Signal Learner watches a road's sensors and learns its traffic.
-Then it suggests better timing, on one screen, for the city's traffic engineer.
-The engineer approves or rejects it. It never touches a real light.
-
-[Wolfe Road is the test road. In our project the sensors are simulated.]</aside>
+Here's what the engineer sees. It's the same moment on Wolfe Road, simulated twice. With the old timing, 574 cars are waiting to get onto the road. With ours, 344. The engineer can see the difference and decide whether to approve the plan.</aside>
 </section>
 
 <section class="slide t-how" data-label="4">
-    <h2 class="head">How it works</h2>
+    <h2 class="head">How Optuna helps pick a timing plan</h2>
     <div class="steps">
         <article class="step"><div class="n">1</div><h3>Count the cars</h3><figure class="frame"><img src="img/step_cars.png" alt="Simulated cars on Wolfe Road, queued at Apple Park Way and Pruneridge Ave."></figure></article>
         <article class="step"><div class="n">2</div><h3>Try 150 timings</h3><figure class="frame"><img class="timing" src="img/step_timing.png" alt="Green time at three lights, now and with the new timing."></figure></article>
         <article class="step"><div class="n">3</div><h3>Engineer decides</h3><figure class="frame"><div class="choose"><span class="yes">Approve new timing</span><span class="no">Reject</span></div></figure></article>
     </div>
-    <aside class="notes">Advaita, 15 s
+    <aside class="notes">Advaita, 16 s
 
-Sensors count the cars. In our project those are simulated sensors.
-Signal Learner builds a practice copy of the road and tries a hundred and fifty timing plans.
-An engineer gets the best one and decides. It never touches a real light.
-Saarth?
-
-[Hand off to Saarth.]</aside>
+How did we pick that timing? We used sensor counts to build a practice copy of the road. Optuna tried 150 timing plans. It used the scores from its earlier tries to pick what to try next. Saarth, can you show the one it picked?</aside>
 </section>
 
 <section class="slide t s4" data-label="5" data-console>
     <div class="top">
         <h2>The engineer console</h2>
+        <div class="demo-actions">
+        <a class="skip-result" href="#6">Skip to results</a>
+        <button id="watch-demo" type="button">Watch recording</button>
         <a class="open" href="console/?from=deck#/wolfe/problem">Open the console<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        </div>
     </div>
     <div class="panel">
         <div class="window"><header>Signal Learner</header><img src="img/console_proof.png" alt="Engineer console, Wolfe Road, step 3: the current timing and the new timing run on the same evening, with −26% and Approve or Reject below."></div>
@@ -419,25 +429,28 @@ Saarth?
         <p class="co" style="left: 0; top: 710px"><b>The proof</b></p>
         <p class="co" style="left: 1504px; top: 704px; width: 176px"><b>The engineer decides</b></p>
     </div>
-    <aside class="notes">Saarth, 45 s (preview, then the live console)
+    <aside class="notes">Saarth, about 60 s. Each Right press moves the cursor to the next spot. P pauses the run. Left goes back one step.
 
-[Before the talk: open the console once and check Wolfe Road ends in "Approve or reject". If not, Reopen on step 3.]
+[Right: opens Wolfe Road. Right: cursor points at the delay.]
+Here's Wolfe Road, at evening rush, in simulation. With the current timing, 968 cars never get through.
 
-[Preview, 5 s. The three callouts come in one after another. Point at each] This is the engineer console. Cars waiting with each timing, the proof, and the engineer decides.
-[Press Right, or click Open the console. It opens full screen on Wolfe Road, step 1.]
-[Step 1, point at 870 s, 5 s] This is Wolfe Road in the evening rush. With the current timing, the average trip loses 870 seconds, and 968 cars never get through.
-[Click See the fix, 5 s] Our fix: every light gets a longer round, and the busy directions get more green. The dark blue is Wolfe Road's green.
-[Click See the proof, then Run the simulation, let it play about 20 s] Same cars, same evening. Top is the current timing, bottom is ours. Watch the two big numbers: cars still waiting to get on the road.
-[Point at the green "fewer waiting" line, then click Back to slides, top right, 10 s] That's one evening. Here's the full test.
+[Right: See the fix. Right: points at the longer round. Right: points at the green bars.]
+Here's the fix. Every light gets a longer round, and the busy directions get more green.
 
-[Back to slides opens slide 6, even if the run is still playing. A clicker's Page Down does the same. Browser Back returns to this slide. Don't open Deploy.]
-[If the badge says Recording, say: "This is a saved run of the same evening."]
-[The 42% forecast is only under "Details for engineers". It's the practice copy's guess, not the test. Don't read it out.]
-[If the console breaks: Back to slides, talk over this screenshot, go on. Whole talk breaks: jump to the last slide.]</aside>
+[Right: See the proof. Right: Run the simulation. Let it play about 20 s, then Right: points at cars waiting.]
+Now the proof. Same cars, same evening. On top is the current timing, and below is ours. Watch the cars waiting to get on the road. With our timing, fewer are left waiting.
+
+[Right: Approve.]
+The engineer approves it. Nothing changes until they do.
+
+[Right: Open De Anza. Right: See the fix. Right: See the proof. Right: Keep current timing.]
+On De Anza Boulevard, the best new plan jammed in practice. So it says: keep the old timing.
+
+[Right: back to slide 6. If the badge says Recording, say "This is a saved run of that evening." If the console fails, click Back to slides.]</aside>
 </section>
 
 <section class="slide r5" data-label="6" data-countup>
-    <h2 class="head">26% less delay on Wolfe Road.</h2>
+    <h2 class="head">Wolfe Road’s delay score fell 26%</h2>
     <div class="r5-body">
         <div class="r-chart">
             <div class="r"><div class="name">Current timing</div><div class="track"><div class="bar" style="width: 62%"></div><span class="v">870<small>s</small></span></div></div>
@@ -447,17 +460,13 @@ Saarth?
     </div>
     <aside class="notes">Saarth, 18 s
 
-We tested on twenty evenings of Wolfe Road the tool never practiced on.
-Our delay score fell twenty-six percent, from about eight seventy to six forty-three seconds of delay per trip.
-It was lower in all twenty.
-Prithvi?
+We checked twenty simulated evenings the tool hadn't seen. On Wolfe Road the delay score dropped 26 percent, and it was lower every evening. That score counts cars that never finished, too. Those fell from about 968 to 217 per evening.
 
-[If asked "why 42% on the card": that's the practice forecast. 26% is the test. Backup B1.]
-[Unfinished trips fell from about 968 to 217 per run. Each one counts as 15 minutes.]</aside>
+[Point to 870 and 643. Both are seconds per requested trip. Hand off to Prithvi.]</aside>
 </section>
 
 <section class="slide r-env" data-label="7">
-    <h2 class="head">Fewer stops, less fuel.</h2>
+    <h2 class="head">Cars stopped less often in the simulation</h2>
     <div class="r-body">
         <div class="stops">
             <p class="stops-h">Stops per trip <b>11.8 → 9.4</b></p>
@@ -469,39 +478,28 @@ Prithvi?
     </div>
     <aside class="notes">Prithvi, 10 s
 
-Fewer stops also means less fuel. In one simulated evening on Wolfe Road, stops per trip went from 11.8 to 9.4.
-The simulator's fuel and CO2 estimates came out about 3 percent lower.
-That's one simulated evening, not a measured saving.
-
-[Each dot is one stop, rounded. More: B10.]</aside>
+On the evening we showed, stops per trip fell from 11.8 to 9.4. The simulator also estimated about three percent less fuel and CO₂.</aside>
 </section>
 
 <section class="slide t-next" data-label="8">
-    <h2 class="head">Next: a pilot on a real Cupertino street.</h2>
+    <h2 class="head">What would a Cupertino pilot look like?</h2>
     <div class="nexts">
-        <div><div class="n">1</div><h3>Pilot one street with the city</h3></div>
-        <div><div class="n">2</div><h3>Measure before and after</h3></div>
-        <div><div class="n">3</div><h3>Then more roads</h3></div>
+        <div><div class="n">1</div><h3>Start with city records</h3></div>
+        <div><div class="n">2</div><h3>Review one plan</h3></div>
+        <div><div class="n">3</div><h3>Check who waits</h3></div>
     </div>
-    <aside class="notes">Prithvi, 12 s
+    <aside class="notes">Prithvi, 20 s
 
-Next, we want to try it on one real Cupertino street, with the city's engineers.
-We'd measure delay and stops before and after, on the same days and hours. If it gets worse, the old timing goes back.
-Then we'd try more roads.
+Would we put this straight on a street? No. One starting point on Wolfe actually did worse. We'd ask the city for its current timing sheets, then let an engineer review one street. If they approved a pilot, we'd measure who waited longer as well as who got through faster.
 
-[From docs/ENVIRONMENT.md section 5 and docs/ARCHITECTURE.md section 10: field-pilot, then before/after evaluation, the same steps the city's RFP lists.]
-[Limits, only if asked: our test traffic was simulated. On De Anza, the tool kept the old timing (backup B6). On Wolfe, the worst-off starting point got about 203 s slower (backup B7). It's not ready for real lights.]
-[Cut from the talk: Test traffic was simulated. Worst-off start point on Wolfe got slower (about 203 s more delay per trip). Not ready for real lights.]</aside>
+[If asked: Worst-off start point on Wolfe got slower by about 203 s. Show B7.]</aside>
 </section>
 
 <section class="slide t-end" data-label="9">
     <h1>Thank you.</h1>
-    <aside class="notes">Prithvi, 8 s
+    <aside class="notes">Prithvi, 5 s
 
-The engineer decides, and it never touches a real light. Thank you.
-Happy to take questions.
-
-[Prithvi leads Q&amp;A with the backup slides.]</aside>
+That's what we'd put in a Cupertino engineer's hands. Thanks for listening. What would you like to see?</aside>
 </section>
 
 <!-- ================================================================ BACKUP, questions only -->
@@ -510,13 +508,12 @@ Happy to take questions.
     <nav class="index" aria-label="Backup slides">
         <a class="exit" href="#11"><span>B1</span>Where each number comes from</a><a class="exit" href="#12"><span>B2</span>Real counts for practice, made-up traffic for the test</a><a class="exit" href="#13"><span>B3</span>What learns and what searches</a><a class="exit" href="#14"><span>B4</span>Practice and test are kept apart</a><a class="exit" href="#15"><span>B5</span>Cars that never finish still count</a><a class="exit" href="#16"><span>B6</span>Why De Anza kept its old timing</a><a class="exit" href="#17"><span>B7</span>Who could lose?</a><a class="exit" href="#18"><span>B8</span>What already exists</a><a class="exit" href="#19"><span>B9</span>Who did what</a><a class="exit" href="#20"><span>B10</span>What about the environment?</a>
     </nav>
-    <aside class="notes">Prithvi, leads Q&amp;A. Don't present these.
+    <aside class="notes">Prithvi, Q&amp;A
 
-Backup slides. Use one only to answer a question. Tell the judges: pick a question, each one opens a backup slide.
-B1 numbers, B2 data, B3 the AI, B4 fair test, B5 score, B6 De Anza, B7 who loses, B8 existing tools, B9 team, B10 environment. Last slide is the 60-second version if the demo breaks.</aside>
+[Let the judge finish. Open just the backup that answers their question. B1 covers the percentages, B6 explains De Anza, and B7 shows who waited longer.]</aside>
 </section>
 
-<section class="slide rm rb b1 " data-backup data-label="Backup B1">
+<section class="slide rm rb b1 " data-backup data-label="Backup B1" id="11">
     <header class="plate"><span class="tag">B1</span><h2>Where each number comes from</h2></header>
     <div class="r-body">
         <div class="grid g4 b1g">
@@ -530,14 +527,10 @@ B1 numbers, B2 data, B3 the AI, B4 fair test, B5 score, B6 De Anza, B7 who loses
     <div class="lane"></div>
     <aside class="notes">Saarth, 25 s
 
-Four questions, left to right.
-Before testing, the tool guessed forty-two percent on its practice copy. That guess only picked the plan.
-The one evening you watch in the demo came out twenty-four percent lower. That's test seed 200.
-The real test is twenty new evenings, seeds 200 to 219. Twenty-six percent lower on average, lower in all twenty. That's the only result we claim.
-On real streets, we haven't tested anything yet. No field test or city timing comparison.</aside>
+Those three percentages answer different questions. Forty-two percent was the practice copy's prediction. Twenty-four percent was one demo evening. The number we'd put in front of an engineer is 26 percent. That's the drop in delay score across twenty new simulated evenings. We haven't tested it on a street.</aside>
 </section>
 
-<section class="slide rm rb b2 " data-backup data-label="Backup B2">
+<section class="slide rm rb b2 " data-backup data-label="Backup B2" id="12">
     <header class="plate"><span class="tag">B2</span><h2>Real counts for practice, made-up traffic for the test</h2></header>
     <div class="r-body">
         <div class="r-table">
@@ -552,12 +545,12 @@ On real streets, we haven't tested anything yet. No field test or city timing co
     <div class="lane"></div>
     <aside class="notes">Advaita, 25 s
 
-VTA counted two Stevens Creek intersections in 2024. We used that for practice.
-Wolfe and De Anza, the two test roads, used traffic we generated.
-None of the old plans we compare against is the city's current timing.</aside>
+We emailed VTA about the data. They sent the counts and timing reports, and confirmed which intersections they'd counted. That gave us two measured points for Stevens Creek. For Wolfe and De Anza, we generated the test traffic ourselves. We still need Cupertino's current timing sheets for a street comparison.
+
+[The two count sites were De Anza and Stelling on Stevens Creek. Source on screen.]</aside>
 </section>
 
-<section class="slide rm rb b3 " data-backup data-label="Backup B3">
+<section class="slide rm rb b3 " data-backup data-label="Backup B3" id="13">
     <header class="plate"><span class="tag">B3</span><h2>What learns and what searches</h2></header>
     <div class="r-body">
         <div class="grid g4 chain">
@@ -570,14 +563,10 @@ None of the old plans we compare against is the city's current timing.</aside>
     <div class="lane"></div>
     <aside class="notes">Saarth, 30 s
 
-First, counts help us estimate the routes cars take. That's how the practice copy gets built.
-Then Optuna, a search that learns from earlier tries, picks the next timing to test. It uses the scores so far.
-We didn't train a neural network, and nothing switches lights live.
-
-[Cut from the slide: sensor counts are car counts and how long detectors stay covered, every 5 min. Fitted routes reproduce those counts and become the practice copy. Optuna makes 150 tries, each picked using the scores of earlier tries. The best plan is rechecked on 10 more practice runs before it reaches the card. Not a neural network, not a chatbot: it picks a plan offline and never switches lights live.]</aside>
+There are two parts. First we estimate where cars are going from the sensor counts. Then Optuna searches for timing that works on that practice road. If one set of green times scores well, that helps it choose the next set to try. The engineer can look at the plan it picked.</aside>
 </section>
 
-<section class="slide rm rb b4 b4" data-backup data-label="Backup B4">
+<section class="slide rm rb b4 b4" data-backup data-label="Backup B4" id="14">
     <header class="plate"><span class="tag">B4</span><h2>Practice and test are kept apart</h2></header>
     <div class="r-body">
         <div class="flow">
@@ -616,16 +605,10 @@ We didn't train a neural network, and nothing switches lights live.
     <div class="lane"></div>
     <aside class="notes">Saarth, 25 s
 
-On the left is a hidden test road with made-up traffic and the modeled old timing. The learner only gets its sensor counts.
-It practices on its own copy, then locks in one plan.
-We test that plan on the hidden road with the exact same trips as the old plan, so only the timing differs.
-
-[Trace the arrows left to right with your hand. Point at the dashed arrow last: "the real road is not connected."]
-
-Words, if asked: synthetic = made up for the test. Held-out = kept out of plan picking.</aside>
+The tool only saw counts from the hidden road. It had to pick its timing on a separate practice copy. Once it picked a plan, we ran it and the old plan with the same trips on the hidden road. That way one plan couldn't win just by getting an easier evening.</aside>
 </section>
 
-<section class="slide rm rb b5 " data-backup data-label="Backup B5">
+<section class="slide rm rb b5 " data-backup data-label="Backup B5" id="15">
     <header class="plate"><span class="tag">B5</span><h2>Cars that never finish still count</h2></header>
     <div class="r-body">
         <div class="meter">
@@ -638,15 +621,10 @@ Words, if asked: synthetic = made up for the test. Held-out = kept out of plan p
     <div class="lane"></div>
     <aside class="notes">Saarth, 25 s
 
-Cars that never finish still count. We charge each one fifteen minutes.
-We also charge fifteen minutes every time the simulator has to move a stuck car.
-Then we divide by every trip that was supposed to happen.
-So a plan can't look better just because fewer cars got through.
-
-[Made-up example, not Wolfe data, if they want the math: 3 trips. Two finish with 60 s and 120 s of delay. One never finishes. (60 + 120 + 900) ÷ 3 = 360 s of delay per trip.]</aside>
+Imagine a timing plan that lets a few cars fly through and leaves everyone else stuck. Averaging just the cars that finish would make it look great. We count every requested trip. An unfinished trip adds fifteen minutes to the score. Moving a stuck car in the simulator adds the same penalty.</aside>
 </section>
 
-<section class="slide rm rb b6 " data-backup data-label="Backup B6">
+<section class="slide rm rb b6 " data-backup data-label="Backup B6" id="16">
     <header class="plate"><span class="tag">B6</span><h2>Why De Anza kept its old timing</h2></header>
     <div class="r-body">
         <div class="grid g3 steps3">
@@ -659,14 +637,10 @@ So a plan can't look better just because fewer cars got through.
     <div class="lane"></div>
     <aside class="notes">Saarth, 30 s
 
-The practice copy predicted an eleven percent gain. That passed the gain test.
-But the plan made the simulator move stuck cars too often, on four of ten recheck runs. So it failed, and the card kept the old timing.
-Later, we tested the rejected plan on twenty new runs. It was six point four percent worse. That was a separate check after the main test. Delay per trip is the average over the evenings.
-
-[This was a slide in the old talk: "On De Anza, it kept the old timing. It can say no." Now it lives only here. Say it plainly if asked: the best new plan failed a jam check, so the tool kept the old timing, and a later check showed that was right.]</aside>
+On De Anza, the new timing looked good in practice. Then it failed the jam check on four of ten runs, so the recommendation was to keep the old timing. Later, we tried that rejected plan on twenty evenings. Its delay score was 6.4 percent higher on average.</aside>
 </section>
 
-<section class="slide rm rb b7 " data-backup data-label="Backup B7">
+<section class="slide rm rb b7 " data-backup data-label="Backup B7" id="17">
     <header class="plate"><span class="tag">B7</span><h2>Who could lose?</h2></header>
     <div class="r-body">
         <div class="grid g2 duo">
@@ -677,13 +651,10 @@ Later, we tested the rejected plan on twenty new runs. It was six point four per
     <div class="lane"></div>
     <aside class="notes">Prithvi, 25 s
 
-Wolfe’s worst-origin delay score rose about 203 s.
-For each run and plan, we take the highest starting-point delay score, then average over the 20 runs.
-So we can't say this plan is fair to everyone.
-We need approach-by-approach checks before asking anyone to use it.</aside>
+A better average can hide a longer wait. We looked at the worst starting point in each run. On Wolfe, that delay score went up by about 203 seconds. If the city tried this, an engineer would need to check each approach before deciding whether the trade-off was acceptable.</aside>
 </section>
 
-<section class="slide rm rb b8 " data-backup data-label="Backup B8">
+<section class="slide rm rb b8 " data-backup data-label="Backup B8" id="18">
     <header class="plate"><span class="tag">B8</span><h2>What already exists</h2></header>
     <div class="r-body">
         <div class="grid g2 sysg">
@@ -696,14 +667,10 @@ We need approach-by-approach checks before asking anyone to use it.</aside>
     <div class="lane"></div>
     <aside class="notes">Prithvi, 25 s
 
-These systems already work on traffic timing. SCOOT, SCATS, InSync and Surtrac change lights in real time.
-Google's Green Light is the closest to us, since it also sends engineers recommendations.
-We haven't shown we beat any of them. What we built is a small simulation an engineer can inspect, and it can say no change. Not a better controller.
-
-[Cut from the slide: SCOOT and SCATS, adaptive control that responds to traffic. InSync adapts timing to real-time demand. Surtrac: each intersection schedules, and shares with neighbors. Google Green Light: recommendations to city engineers, closest to us.]</aside>
+Cities already have tools for traffic lights. Google's Green Light is the closest example here because it gives engineers recommendations too. What we can show you is our own test, including a road where we kept the old timing. We haven't run a head-to-head comparison with those tools.</aside>
 </section>
 
-<section class="slide rm rb b9 " data-backup data-label="Backup B9">
+<section class="slide rm rb b9 " data-backup data-label="Backup B9" id="19">
     <header class="plate"><span class="tag">B9</span><h2>Who did what</h2></header>
     <div class="r-body">
         <div class="grid g3">
@@ -715,12 +682,14 @@ We haven't shown we beat any of them. What we built is a small simulation an eng
     <div class="lane"></div>
     <aside class="notes">All, 30 s
 
-We each own different parts, but all three of us can explain the test.
-[Each person: name one thing you built yourself and can explain. Fill this in together before the presentation.]
-[Advaita: why Cupertino needs this, who the user is, what comes next. Saarth: what the AI is, whether the test is fair, what −26% means. Prithvi: signal hardware, city fit, safety, existing systems. Built: console fix that keeps car counts readable when a run ends (with AI help).]</aside>
+Advaita: I worked on the presentation and the demo playback fix. The fix keeps the demo from crashing while it waits between updates.
+Saarth: I worked on the simulation and the demo. I can walk you through how we tested the timing on evenings the tool hadn't seen.
+Prithvi: I worked on the console and how this could fit into a city engineer's workflow. One change keeps the waiting counts readable when a run ends.
+
+[Use your own example if you prefer. We used AI assistance on the project.]</aside>
 </section>
 
-<section class="slide rm rb b10 " data-backup data-label="Backup B10">
+<section class="slide rm rb b10 " data-backup data-label="Backup B10" id="20">
     <header class="plate"><span class="tag">B10</span><h2>What about the environment?</h2></header>
     <div class="r-body">
         <div class="env">
@@ -735,14 +704,9 @@ We each own different parts, but all three of us can explain the test.
         <p class="note">One simulated evening on Wolfe Road. Each dot is one stop, rounded.</p>
     </div>
     <div class="lane"></div>
-    <aside class="notes">Prithvi, 30 s. Answer only if a judge asks about the environment.
+    <aside class="notes">Prithvi, 30 s
 
-A car uses the most fuel when it sits stopped and when it pulls away again. Timing that means fewer stops and shorter queues should mean less fuel and less exhaust. That is the reason to care. It is a general idea, not something we proved.
-In our simulation of one evening on Wolfe Road, stops per trip went from 11.8 to 9.4. The simulator's own fuel and CO2 estimates came out about 3 percent lower.
-We are not claiming that as a saving. It is one simulated evening, it is an estimate from a model, and the old timing we compare with is not Cupertino's real timing. We did not model air quality or noise.
-On De Anza the tool said no change, so nothing changes there.
-The honest next step is a monitored pilot on one street, measured before and after. More in docs ENVIRONMENT.
-[Not claiming: a saving, anything about Cupertino's real timing, air quality or noise.]</aside>
+The stop count is the easiest thing to see. On this one simulated evening, cars stopped about two fewer times per trip. Fuel and CO₂ also came out about three percent lower in the model. We're not claiming a citywide saving. We'd need before-and-after measurements on a real street to know that.</aside>
 </section>
 
 <section class="slide rm r60" data-label="">
@@ -757,26 +721,21 @@ The honest next step is a monitored pilot on one street, measured before and aft
     <div class="lane"></div>
     <aside class="notes">Advaita, Saarth and Prithvi, 60 s
 
-60-second fallback. Use if the demo breaks. No app, no terminal, no video.
-If it breaks halfway through the normal talk, skip to the result and limits lines only.
+Advaita: We emailed Cupertino to ask how Stevens Creek's lights work. The city told us the clock picks the timing plan. We wanted to give an engineer a way to check whether another plan would work better.
 
-Advaita, 0 to 12 s
-"Stevens Creek uses time-of-day signal plans. We built a tool that suggests new timing, and an engineer approves or rejects it."
+Saarth: Our tool builds a practice road from simulated sensor counts. Optuna tries 150 timing plans. We checked the winner on twenty new simulated evenings on Wolfe Road. Its delay score fell 26 percent, including the penalty for cars that never finished. On De Anza the new plan failed a jam check, so we kept the old timing.
 
-Saarth, 12 to 29 s
-"The demo isn't working, so here are the saved results. Our software builds a practice road from simulated sensor counts and tries timing plans. On twenty unseen Wolfe Road runs, its delay score fell twenty-six percent."
-
-Saarth, 29 to 45 s
-"The score also counts trips that never finish, so it's not a shorter-commute number. The test traffic was made up. De Anza kept its old timing, and on Wolfe the worst-off starting point got about two hundred seconds slower."
-
-Prithvi, 45 to 60 s
-"It's not ready for real lights, and it never touches one. The engineer decides. Thank you."
-Happy to take questions.</aside>
+Prithvi: The average doesn't tell you who waited longer. Wolfe's worst starting point was slower. That's why we'd start with one street, check every approach and let the city engineer decide. Thanks.</aside>
 </section>
 
 </div>
 </div>
 
+<dialog id="recorded-demo" aria-labelledby="recorded-title">
+    <header><strong id="recorded-title">Recorded console walkthrough</strong><button type="button" autofocus>Back to slide</button></header>
+    <video controls playsinline preload="none" src="console-walkthrough.mp4"><track kind="captions" srclang="en" label="English" src="console-walkthrough.vtt"></video>
+    <footer>From the <a href="https://youtu.be/DJPIGg-uhsk" target="_blank" rel="noopener">team video</a>. Music: “Wholesome” by Kevin MacLeod, <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>. Excerpt trimmed for the talk.</footer>
+</dialog>
 <div class="notes-panel" id="notesPanel" aria-live="polite">
     <header><b id="notesHead"></b><span id="notesPos"></span><button id="timer" type="button" title="Talk timer. Click to reset.">0:00</button></header>
     <div id="notesText"></div>
@@ -816,10 +775,23 @@ function countUp(slide) {
     requestAnimationFrame(step);
 }
 
+const recording = document.getElementById('recorded-demo');
+const clip = recording.querySelector('video');
+document.getElementById('watch-demo').addEventListener('click', () => {
+    recording.showModal();
+    clip.play().catch(() => { /* Native play controls remain available. */ });
+});
+recording.querySelector('button').addEventListener('click', () => recording.close());
+recording.addEventListener('close', () => clip.pause());
+
+function nextSlide() {
+    if (slides[cur] === demo && !demo.classList.contains('fallback')) location.href = demo.querySelector('.open').href;
+    else show(cur + 1);
+}
+
 function show(i) {
     i = Math.max(0, Math.min(i, slides.length - 1));
     if (i === cur) return;
-    if (i === cur + 1 && slides[cur] === demo && !demo.classList.contains('fallback')) return void (location.href = demo.querySelector('.open').href);
     if (cur >= 0 && !started) started = Date.now();
     cur = i;
     slides.forEach((s, k) => s.classList.toggle('active', k === i));
@@ -840,10 +812,10 @@ setInterval(() => {
 document.getElementById('timer').addEventListener('click', () => { started = 0; });
 
 document.addEventListener('keydown', (e) => {
-    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (recording.open || e.metaKey || e.ctrlKey || e.altKey || e.repeat) return;
     const k = e.key;
     if (k === ' ' && e.target.closest('a, button')) return;
-    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); show(cur + 1); }
+    if (['ArrowRight', 'ArrowDown', 'PageDown', ' '].includes(k)) { e.preventDefault(); nextSlide(); }
     else if (['ArrowLeft', 'ArrowUp', 'PageUp'].includes(k)) { e.preventDefault(); show(cur - 1); }
     else if (k === 'Home') show(0);
     else if (k === 'End') show(slides.length - 1);
@@ -853,7 +825,10 @@ document.addEventListener('keydown', (e) => {
 let x0 = null;
 document.addEventListener('touchstart', (e) => { x0 = e.touches[0].clientX; }, { passive: true });
 document.addEventListener('touchend', (e) => {
-    if (x0 !== null && Math.abs(e.changedTouches[0].clientX - x0) > 50) show(cur + (e.changedTouches[0].clientX < x0 ? 1 : -1));
+    if (!recording.open && x0 !== null && Math.abs(e.changedTouches[0].clientX - x0) > 50) {
+        if (e.changedTouches[0].clientX < x0) nextSlide();
+        else show(cur - 1);
+    }
     x0 = null;
 });
 
@@ -874,7 +849,7 @@ const make = (cls, label, text, fn) => {
 };
 make('arrow', 'Previous slide', '‹', () => show(cur - 1));
 const segs = slides.map((s, i) => make('seg' + (s.hasAttribute('data-backup') ? ' backup' : ''), `Slide ${i + 1}`, '', () => show(i)));
-make('arrow', 'Next slide', '›', () => show(cur + 1));
+make('arrow', 'Next slide', '›', nextSlide);
 document.body.appendChild(hud);
 const mark = () => segs.forEach((b, i) => b.classList.toggle('on', i === cur));
 let idle = 0;

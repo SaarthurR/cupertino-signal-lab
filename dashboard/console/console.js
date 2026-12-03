@@ -807,6 +807,7 @@ async function refreshDecision(focusSel) {
   main.querySelector('.path').outerHTML = stepper(d, route.screen);
   shell(ds);
   main.querySelector(focusSel)?.focus();
+  updateGuide();
 }
 
 function drawMaps() {
@@ -819,8 +820,21 @@ function drawMaps() {
 }
 
 async function render() {
-  player?.destroy(); player = null;
+  stopPointer();
   const next = parseRoute();
+  // Moving between the replay and its decision must keep the same paused frame.
+  if (player && next.road === route.road && next.screen === 'proof' && route.screen === 'proof' &&
+      next.p !== route.p && !next.run && [next.p, route.p].every(p => !p || p === 'decision')) {
+    route = next;
+    if (next.p) main.querySelector('#decision')?.focus();
+    else {
+      main.querySelector('.sim')?.scrollIntoView({ block: 'center' });
+      document.getElementById('play')?.focus({ preventScroll: true });
+    }
+    updateGuide();
+    return;
+  }
+  player?.destroy(); player = null;
   const moved = next.screen !== route.screen || next.road !== route.road || next.i !== route.i;
   if (moved) form = null;
   route = next;
@@ -859,6 +873,7 @@ async function render() {
     if (h1 && document.activeElement !== document.body) { h1.tabIndex = -1; h1.focus({ preventScroll: true }); }
     window.scrollTo(0, 0);
   }
+  updateGuide();
 }
 
 // A drill-down link to the panel already in the URL fires no hashchange; scroll to it again.
@@ -894,7 +909,7 @@ main.addEventListener('click', async event => {
   const button = event.target.closest('[data-action]');
   if (!button) return;
   const action = button.dataset.action;
-  if (action === 'start') { act('wolfe', 'Ran side-by-side simulation'); return player?.start(); }
+  if (action === 'start') { act('wolfe', 'Ran side-by-side simulation'); const run = player?.start(); updateGuide(); return run; }
   if (action === 'toggle') return player?.toggle();
   const d = await data(route.road), note = (drafts[d.road] || '').trim();
   const done = () => { delete drafts[d.road]; form = null; };
@@ -917,13 +932,112 @@ main.addEventListener('click', async event => {
   await redraw('.verdict .row .btn, .actions .btn.primary, .actions .btn.danger');
 });
 
-// Opened from the slides (?from=deck): a chip and a presentation clicker's PageDown go on to the result slide; PageUp goes back.
+// Use the controls already on screen so presenters can switch between the clicker and mouse.
 const FROM_DECK = new URLSearchParams(location.search).get('from') === 'deck';
 const backDeck = document.getElementById('back-deck');
 backDeck.hidden = !FROM_DECK;
+const guide = document.getElementById('deck-guide');
+const guideNext = document.getElementById('guide-next');
+const guideBack = document.getElementById('guide-back');
+const pointer = document.getElementById('guide-pointer');
+// The demo video's click path. Each clicker press is one step: 'point' moves the cursor there, 'click' also clicks.
+const TOUR = [
+  ['#/wolfe/problem', 'point', '.hero', 'Point at the problem'],
+  ['#/wolfe/problem', 'click', '.path-h a', 'See the fix'],
+  ['#/wolfe/fix', 'point', '.hero', 'Point at the longer round'],
+  ['#/wolfe/fix', 'point', '.rounds', 'Point at the green time'],
+  ['#/wolfe/fix', 'click', '.path-h a', 'See the proof'],
+  ['#/wolfe/proof', 'click', '#overlay:not([hidden]) [data-action="start"]', 'Run the simulation'],
+  ['#/wolfe/proof', 'point', '.watch', 'Point at cars waiting'],
+  ['#/wolfe/proof', 'click', '[data-action="approve"]', 'Approve'],
+  ['#/wolfe/proof', 'click', '#nav-roads a[href="#/deanza/problem"]', 'Open De Anza'],
+  ['#/deanza/problem', 'click', '.path-h a', 'See the fix'],
+  ['#/deanza/fix', 'click', '.path-h a', 'See the proof'],
+  ['#/deanza/proof', 'click', '[data-action="acknowledge"]', 'Keep current timing'],
+].map(([from, kind, sel, label]) => ({ from, kind, sel, label }));
+let step = 0, flight = null;
+// Each deck run starts undecided, so Approve and Keep are on screen even after a rehearsal.
+if (FROM_DECK) { state.decisions = {}; save(); }
+
+const here = () => `#/${route.road}/${route.screen}`;
+const targetOf = s => document.querySelector(s.sel);
+const showing = s => s && s.from === here() && targetOf(s)?.getClientRects().length > 0;
+
+// The presenter may have used the mouse: carry on from the first step this screen can still do.
+function sync() {
+  if (showing(TOUR[step])) return;
+  const i = TOUR.findIndex((s, i) => i >= (TOUR[step]?.from === here() ? step : 0) && showing(s));
+  step = i < 0 ? TOUR.length : i;
+}
+
+function updateGuide() {
+  if (!FROM_DECK) return;
+  sync();
+  guideNext.textContent = (TOUR[step]?.label || 'Show results') + ' →';
+  guide.hidden = false;
+}
+
+function stopPointer() { flight?.cancel(); flight = null; }
+
+// The cursor stays where it last clicked, so the next press shows it travel to the next spot.
+async function moveTo(el) {
+  el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  const r = el.getBoundingClientRect(), x = r.left + r.width / 2 + 'px', y = r.top + r.height / 2 + 'px';
+  const from = pointer.hasAttribute('hidden') ? { left: `calc(${x} - 90px)`, top: `calc(${y} + 70px)` } : { left: pointer.style.left, top: pointer.style.top };
+  pointer.removeAttribute('hidden');
+  Object.assign(pointer.style, { left: x, top: y });
+  const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  flight = pointer.animate([from, { left: x, top: y }], { duration: fast ? 0 : 750, easing: 'cubic-bezier(.3, .7, .3, 1)' });
+  await flight.finished;
+}
+
+async function advance() {
+  if (flight) return;
+  sync();
+  const s = TOUR[step];
+  if (!s) { location.href = backDeck.href; return; }
+  const el = targetOf(s);
+  try {
+    await moveTo(el);
+    if (s.kind === 'click') { flight = pointer.animate([{ scale: 1 }, { scale: .78 }, { scale: 1 }], { duration: 220 }); await flight.finished; }
+  } catch { return; } finally { flight = null; }
+  step++;
+  // A click redraws the screen, and the redraw updates the guide once the new screen is there.
+  if (s.kind === 'click') el.click(); else updateGuide();
+}
+
+async function back() {
+  if (flight) return stopPointer();
+  sync();
+  if (step === 0) { location.href = '../#5'; return; }
+  const s = TOUR[--step];
+  if (s.kind === 'point') return updateGuide();
+  if (/approve|acknowledge/.test(s.sel)) {
+    delete state.decisions[route.road]; save();
+    await (route.screen === 'proof' ? refreshDecision() : render());
+  } else if (s.from !== here()) location.hash = s.from;  // hashchange redraws that screen and the guide
+  else await render();  // same screen, e.g. before the run started
+}
+
+guideNext.addEventListener('click', advance);
+guideBack.addEventListener('click', back);
+// A real mouse click means the presenter took over; hide the drawn cursor until the next press.
+document.addEventListener('pointerdown', event => {
+  if (!guide.contains(event.target)) { stopPointer(); pointer.setAttribute('hidden', ''); }
+});
+window.addEventListener('pagehide', stopPointer);
 document.addEventListener('keydown', event => {
-  if (FROM_DECK && event.key === 'PageDown') { event.preventDefault(); location.href = backDeck.href; }
-  else if (FROM_DECK && event.key === 'PageUp') { event.preventDefault(); history.back(); }
+  if (!FROM_DECK || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
+      event.target.closest('input, textarea, select, [contenteditable="true"], [role="slider"]')) return;
+  if (event.key.toLowerCase() === 'p' && player) {
+    event.preventDefault();
+    if (!event.repeat) player.toggle();
+    return;
+  }
+  const forward = ['ArrowRight', 'PageDown'].includes(event.key);
+  if (!forward && !['ArrowLeft', 'PageUp'].includes(event.key)) return;
+  event.preventDefault();
+  if (!event.repeat && !guide.hidden) (forward ? advance : back)();
 });
 
 document.addEventListener('keydown', event => {
