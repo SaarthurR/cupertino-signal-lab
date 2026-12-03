@@ -17,7 +17,7 @@ from tools import live_sim
 ROOT = Path(__file__).resolve().parents[1]
 DECK = Path('dashboard/signal-learner')
 ASSETS = {name: DECK/name for name in (
-    'index.html', 'signal-learner.pdf', 'console-walkthrough.mp4', 'console-walkthrough.vtt', 'wolfe_side_by_side.mp4', 'wolfe_side_by_side_poster.png')}
+    'index.html', 'signal-learner.pdf', 'console-walkthrough.mp4', 'console-walkthrough.vtt', 'wolfe_side_by_side.mp4', 'wolfe_side_by_side_poster.png', 'impact-video.mp4')}
 ASSETS.update({f'img/{name}.png': DECK/f'img/{name}.png' for name in (
     'stevens_creek_map', 'wolfe_map', 'wolfe_backdrop', 'step_cars', 'step_timing', 'step_decide', 'console_proof', 'console_crop', 'console_deanza')})
 ASSETS.update({f'cards/{name}.md': Path(f'reports/learner/{name}/card.md') for name in ('wolfe', 'deanza')})
