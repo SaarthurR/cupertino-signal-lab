@@ -60,6 +60,7 @@ Mac notes: [docs/SETUP-MACOS.md](docs/SETUP-MACOS.md).
 | Slide deck and engineer console | On `main` |
 | One-page report | [docs/report/REPORT.pdf](docs/report/REPORT.pdf) |
 | Demo video | [YouTube (2:37)](https://youtu.be/DJPIGg-uhsk) |
+| Extra video (optional, not part of the submission) | [impact-video.mp4](dashboard/signal-learner/impact-video.mp4), 36 s animated recap of the simulated results |
 
 | Left | Who | By |
 |---|---|---|
