@@ -150,6 +150,17 @@ p { font-size: 26px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 .sysg .sys h3 { font-size: 40px; letter-spacing: -.025em; }
 .sysg .sys p { font-size: 28px; }
 .sysg .sys.hl { border-color: var(--ink); }
+.sysg a.sys { display: block; color: inherit; text-decoration: none; cursor: pointer; transition: transform .25s var(--ease), border-color .25s var(--ease); }
+.sysg a.sys:hover, .sysg a.sys:focus-visible { transform: translateY(-4px); border-color: var(--ink); outline: none; }
+.sysnote { font-size: 24px; color: var(--muted); margin-top: 28px; }
+
+/* B11 */
+.b11 .r-card h3 { font-size: 34px; letter-spacing: -.025em; }
+.b11 .r-card .rows { margin-top: 18px; }
+.b11 .r-card.us { border-color: var(--ink); }
+.b11 .small { font-size: 20px; color: var(--muted); margin-top: 16px; }
+.b11 .back { display: inline-block; margin-top: 26px; font-size: 24px; font-weight: 600; color: var(--ink); text-decoration: none; }
+.b11 .back:hover { text-decoration: underline; }
 
 /* B9 */
 .b9 .who { padding-bottom: 48px; }
@@ -296,6 +307,17 @@ p { font-size: 26px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 .nexts > div { padding: 40px 28px 40px 0; border-top: 2px solid var(--line); display: flex; flex-direction: column; }
 .nexts p { font-size: 32px; margin-top: 24px; }
 .nexts h3 { font-size: 52px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin-top: 46px; }
+
+/* 8 roadmap: four stops on one path */
+.road-sub { font-size: 36px; color: var(--muted); margin-top: 16px; }
+.roadmap { list-style: none; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; align-content: center; margin: 40px 0 0; padding: 0; }
+.roadmap li:not(:last-child)::after { content: ""; position: absolute; left: 36px; width: calc(100% + 40px); top: 84px; height: 4px; background: var(--ink); }
+.roadmap li { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
+.roadmap .when { font-size: 22px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); height: 30px; margin-bottom: 20px; }
+.roadmap .stop { position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; font-weight: 700; background: #fff; color: var(--ink); border: 4px solid var(--ink); }
+.roadmap li:first-child .stop { background: var(--ink); color: #fff; }
+.roadmap h3 { font-size: 44px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin-top: 36px; }
+.roadmap p { font-size: 26px; color: var(--ink-2); margin-top: 14px; }
 
 /* 9 thank you */
 .t-end { align-items: center; justify-content: center; text-align: center; }
@@ -482,12 +504,14 @@ On the evening we showed, stops per trip fell from 11.8 to 9.4. The simulator al
 </section>
 
 <section class="slide t-next" data-label="8">
-    <h2 class="head">What would a Cupertino pilot look like?</h2>
-    <div class="nexts">
-        <div><div class="n">1</div><h3>Start with city records</h3></div>
-        <div><div class="n">2</div><h3>Review one plan</h3></div>
-        <div><div class="n">3</div><h3>Check who waits</h3></div>
-    </div>
+    <h2 class="head">Roadmap</h2>
+    <p class="road-sub">What a Cupertino pilot would look like</p>
+    <ol class="roadmap">
+        <li><span class="when">Now</span><span class="stop">1</span><h3>Start with city records</h3><p>Cupertino's current timing sheets</p></li>
+        <li><span class="when">Next</span><span class="stop">2</span><h3>Review one plan</h3><p>An engineer checks one street</p></li>
+        <li><span class="when">If approved</span><span class="stop">3</span><h3>Pilot one street</h3><p>Old timing stays ready</p></li>
+        <li><span class="when">During the pilot</span><span class="stop">4</span><h3>Check who waits</h3><p>Every approach, not just the average</p></li>
+    </ol>
     <aside class="notes">Prithvi, 20 s
 
 Would we put this straight on a street? No. One starting point on Wolfe actually did worse. We'd ask the city for its current timing sheets, then let an engineer review one street. If they approved a pilot, we'd measure who waited longer as well as who got through faster.
@@ -658,11 +682,12 @@ A better average can hide a longer wait. We looked at the worst starting point i
     <header class="plate"><span class="tag">B8</span><h2>What already exists</h2></header>
     <div class="r-body">
         <div class="grid g2 sysg">
-            <div class="r-card sys "><h3>SCOOT and SCATS</h3></div>
-            <div class="r-card sys "><h3>InSync</h3></div>
-            <div class="r-card sys "><h3>Surtrac</h3></div>
-            <div class="r-card sys hl"><h3>Google Green Light</h3></div>
+            <a class="r-card sys " href="#21"><h3>SCOOT and SCATS</h3></a>
+            <a class="r-card sys " href="#21"><h3>InSync</h3></a>
+            <a class="r-card sys " href="#21"><h3>Surtrac</h3></a>
+            <a class="r-card sys hl" href="#21"><h3>Google Green Light</h3></a>
         </div>
+        <p class="sysnote">Click any card to see how Signal Learner is different.</p>
     </div>
     <div class="lane"></div>
     <aside class="notes">Prithvi, 25 s
@@ -707,6 +732,22 @@ Prithvi: I worked on the console and how this could fit into a city engineer's w
     <aside class="notes">Prithvi, 30 s
 
 The stop count is the easiest thing to see. On this one simulated evening, cars stopped about two fewer times per trip. Fuel and CO₂ also came out about three percent lower in the model. We're not claiming a citywide saving. We'd need before-and-after measurements on a real street to know that.</aside>
+</section>
+
+<section class="slide rm rb b11 " data-backup data-label="Backup B11" id="21">
+    <header class="plate"><span class="tag">B11</span><h2>Where Signal Learner is different</h2></header>
+    <div class="r-body">
+        <div class="grid g3">
+            <div class="r-card"><h3>SCOOT, SCATS, InSync, Surtrac</h3><div class="rows"><span>Many change timing on the go</span><span>Many need a connection to the lights</span><span>Setup takes sensors, money and weeks</span></div></div>
+            <div class="r-card"><h3>Google Green Light</h3><div class="rows"><span>Sends recommendations to city engineers</span><span>Engineers apply them in their own systems</span><span>Google reports early, potential gains of its own</span></div></div>
+            <div class="r-card us"><h3>Signal Learner</h3><div class="rows"><span>Only reads data and suggests</span><span>An engineer decides every change</span><span>Checked on evenings the tool never saw</span><span>Said no on De Anza and kept the old timing</span></div></div>
+        </div>
+        <p class="small">Differences in how each works, not a score. We have not tested ourselves against them. <a class="back" href="#18">Back to what already exists</a></p>
+    </div>
+    <div class="lane"></div>
+    <aside class="notes">Prithvi, 25 s
+
+This is how our approach differs, not a claim that it beats them. Many adaptive systems change timing on the go and need a connection to the lights. Green Light and our tool both send recommendations to an engineer. What we add is a test on evenings the tool never saw, and a road where it said no. We have not run a head-to-head comparison.</aside>
 </section>
 
 <section class="slide rm r60" data-label="">
