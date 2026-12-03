@@ -58,3 +58,4 @@ Fix the shared-lane error, watch for longer, and use real city data if it arrive
 - Slides: `dashboard/signal-learner/index.html` (press N for speaker notes)
 - PDF: `dashboard/signal-learner/signal-learner.pdf`
 - Video: `dashboard/signal-learner/wolfe_side_by_side.mp4`
+- Impact video (36 s, animated, simulated results only): `dashboard/signal-learner/impact-video.mp4`

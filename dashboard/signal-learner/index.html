@@ -309,15 +309,12 @@ p { font-size: 26px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 .nexts h3 { font-size: 52px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin-top: 46px; }
 
 /* 8 roadmap: four stops on one path */
-.road-sub { font-size: 36px; color: var(--muted); margin-top: 16px; }
 .roadmap { list-style: none; flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 40px; align-content: center; margin: 40px 0 0; padding: 0; }
-.roadmap li:not(:last-child)::after { content: ""; position: absolute; left: 36px; width: calc(100% + 40px); top: 84px; height: 4px; background: var(--ink); }
+.roadmap li:not(:last-child)::after { content: ""; position: absolute; left: 36px; width: calc(100% + 40px); top: 34px; height: 4px; background: var(--ink); }
 .roadmap li { position: relative; display: flex; flex-direction: column; align-items: flex-start; }
-.roadmap .when { font-size: 22px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); height: 30px; margin-bottom: 20px; }
 .roadmap .stop { position: relative; z-index: 1; width: 72px; height: 72px; border-radius: 50%; display: grid; place-items: center; font-size: 32px; font-weight: 700; background: #fff; color: var(--ink); border: 4px solid var(--ink); }
 .roadmap li:first-child .stop { background: var(--ink); color: #fff; }
 .roadmap h3 { font-size: 44px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin-top: 36px; }
-.roadmap p { font-size: 26px; color: var(--ink-2); margin-top: 14px; }
 
 /* 9 thank you */
 .t-end { align-items: center; justify-content: center; text-align: center; }
@@ -505,12 +502,11 @@ On the evening we showed, stops per trip fell from 11.8 to 9.4. The simulator al
 
 <section class="slide t-next" data-label="8">
     <h2 class="head">Roadmap</h2>
-    <p class="road-sub">What a Cupertino pilot would look like</p>
     <ol class="roadmap">
-        <li><span class="when">Now</span><span class="stop">1</span><h3>Start with city records</h3><p>Cupertino's current timing sheets</p></li>
-        <li><span class="when">Next</span><span class="stop">2</span><h3>Review one plan</h3><p>An engineer checks one street</p></li>
-        <li><span class="when">If approved</span><span class="stop">3</span><h3>Pilot one street</h3><p>Old timing stays ready</p></li>
-        <li><span class="when">During the pilot</span><span class="stop">4</span><h3>Check who waits</h3><p>Every approach, not just the average</p></li>
+        <li><span class="stop">1</span><h3>Start with city records</h3></li>
+        <li><span class="stop">2</span><h3>Review one plan</h3></li>
+        <li><span class="stop">3</span><h3>Pilot if approved</h3></li>
+        <li><span class="stop">4</span><h3>Check who waits</h3></li>
     </ol>
     <aside class="notes">Prithvi, 20 s
 
