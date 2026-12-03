@@ -807,6 +807,7 @@ async function refreshDecision(focusSel) {
   main.querySelector('.path').outerHTML = stepper(d, route.screen);
   shell(ds);
   main.querySelector(focusSel)?.focus();
+  updateGuide();
 }
 
 function drawMaps() {
@@ -819,7 +820,7 @@ function drawMaps() {
 }
 
 async function render() {
-  cancelPointer();
+  stopPointer();
   const next = parseRoute();
   // Moving between the replay and its decision must keep the same paused frame.
   if (player && next.road === route.road && next.screen === 'proof' && route.screen === 'proof' &&
@@ -939,75 +940,92 @@ const guide = document.getElementById('deck-guide');
 const guideNext = document.getElementById('guide-next');
 const guideBack = document.getElementById('guide-back');
 const pointer = document.getElementById('guide-pointer');
-let flight = null;
+// The demo video's click path. Each clicker press is one step: 'point' moves the cursor there, 'click' also clicks.
+const TOUR = [
+  ['#/wolfe/problem', 'point', '.hero', 'Point at the problem'],
+  ['#/wolfe/problem', 'click', '.path-h a', 'See the fix'],
+  ['#/wolfe/fix', 'point', '.hero', 'Point at the longer round'],
+  ['#/wolfe/fix', 'point', '.rounds', 'Point at the green time'],
+  ['#/wolfe/fix', 'click', '.path-h a', 'See the proof'],
+  ['#/wolfe/proof', 'click', '#overlay:not([hidden]) [data-action="start"]', 'Run the simulation'],
+  ['#/wolfe/proof', 'point', '.watch', 'Point at cars waiting'],
+  ['#/wolfe/proof', 'click', '[data-action="approve"]', 'Approve'],
+  ['#/wolfe/proof', 'click', '#nav-roads a[href="#/deanza/problem"]', 'Open De Anza'],
+  ['#/deanza/problem', 'click', '.path-h a', 'See the fix'],
+  ['#/deanza/fix', 'click', '.path-h a', 'See the proof'],
+  ['#/deanza/proof', 'click', '[data-action="acknowledge"]', 'Keep current timing'],
+].map(([from, kind, sel, label]) => ({ from, kind, sel, label }));
+let step = 0, flight = null;
+// Each deck run starts undecided, so Approve and Keep are on screen even after a rehearsal.
+if (FROM_DECK) { state.decisions = {}; save(); }
 
-function getGuideStep() {
-  const find = selector => main.querySelector(selector);
-  const path = step => find(`.path a[href="#/wolfe/${step}"]`);
-  if (route.road === 'wolfe' && ['problem', 'fix'].includes(route.screen) && find('.path-h a')) {
-    const problem = route.screen === 'problem';
-    return { next: find('.path-h a'), label: problem ? 'See the fix' : 'See the proof',
-      back: problem ? null : path('problem') };
-  }
-  if (route.road === 'wolfe' && route.screen === 'proof' && player) {
-    if (route.p === 'decision') return { next: backDeck, label: 'Show results', back: path('proof') };
-    const start = find('#overlay:not([hidden]) [data-action="start"]');
-    if (start && !player.done) return { next: start, label: start.textContent.trim(), back: path('fix') };
-    return { next: find('.path .end a'), label: 'Review the decision', back: path('proof') };
-  }
-  return { next: backDeck, label: 'Show results', back: null };
+const here = () => `#/${route.road}/${route.screen}`;
+const targetOf = s => document.querySelector(s.sel);
+const showing = s => s && s.from === here() && targetOf(s)?.getClientRects().length > 0;
+
+// The presenter may have used the mouse: carry on from the first step this screen can still do.
+function sync() {
+  if (showing(TOUR[step])) return;
+  const i = TOUR.findIndex((s, i) => i >= (TOUR[step]?.from === here() ? step : 0) && showing(s));
+  step = i < 0 ? TOUR.length : i;
 }
 
 function updateGuide() {
   if (!FROM_DECK) return;
-  const step = getGuideStep();
-  guideNext.textContent = step.label + ' →';
+  sync();
+  guideNext.textContent = (TOUR[step]?.label || 'Show results') + ' →';
   guide.hidden = false;
 }
 
-function cancelPointer() {
-  flight?.cancel();
-  flight = null;
-  pointer.setAttribute('hidden', '');
-}
+function stopPointer() { flight?.cancel(); flight = null; }
 
-async function guidedClick(forward) {
-  if (flight) {
-    if (!forward) cancelPointer();
-    return;
-  }
-  const step = getGuideStep();
-  const target = forward ? step.next : step.back;
-  if (!target) { location.href = '../#5'; return; }
-  target.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
-  const bounds = target.getBoundingClientRect();
-  const x = bounds.left + bounds.width / 2;
-  const y = bounds.top + bounds.height / 2;
+// The cursor stays where it last clicked, so the next press shows it travel to the next spot.
+async function moveTo(el) {
+  el.scrollIntoView({ block: 'nearest', inline: 'nearest', behavior: 'instant' });
+  const r = el.getBoundingClientRect(), x = r.left + r.width / 2 + 'px', y = r.top + r.height / 2 + 'px';
+  const from = pointer.hasAttribute('hidden') ? { left: `calc(${x} - 90px)`, top: `calc(${y} + 70px)` } : { left: pointer.style.left, top: pointer.style.top };
   pointer.removeAttribute('hidden');
-  pointer.style.left = x + 'px';
-  pointer.style.top = y + 'px';
-  const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const animation = pointer.animate(reduced ? [{ opacity: 1 }, { opacity: 1 }] : [
-    { transform: 'translate(-44px, 30px)' }, { transform: 'translate(0, 0)', offset: .68 },
-    { transform: 'scale(.82)', offset: .84 }, { transform: 'scale(1)' }
-  ], { duration: reduced ? 0 : 380, easing: 'ease-out' });
-  flight = animation;
-  try { await animation.finished; } catch { return; }
-  if (flight !== animation) return;
-  cancelPointer();
-  if (!target.isConnected || target !== (forward ? getGuideStep().next : getGuideStep().back)) return;
-  if (target.matches('.path .end a') && player?.playing) player.toggle();
-  target.click();
-  if (target.dataset.action === 'start') document.getElementById('play')?.focus({ preventScroll: true });
-  updateGuide();
+  Object.assign(pointer.style, { left: x, top: y });
+  const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  flight = pointer.animate([from, { left: x, top: y }], { duration: fast ? 0 : 750, easing: 'cubic-bezier(.3, .7, .3, 1)' });
+  await flight.finished;
 }
 
-guideNext.addEventListener('click', () => guidedClick(true));
-guideBack.addEventListener('click', () => guidedClick(false));
+async function advance() {
+  if (flight) return;
+  sync();
+  const s = TOUR[step];
+  if (!s) { location.href = backDeck.href; return; }
+  const el = targetOf(s);
+  try {
+    await moveTo(el);
+    if (s.kind === 'click') { flight = pointer.animate([{ scale: 1 }, { scale: .78 }, { scale: 1 }], { duration: 220 }); await flight.finished; }
+  } catch { return; } finally { flight = null; }
+  step++;
+  // A click redraws the screen, and the redraw updates the guide once the new screen is there.
+  if (s.kind === 'click') el.click(); else updateGuide();
+}
+
+async function back() {
+  if (flight) return stopPointer();
+  sync();
+  if (step === 0) { location.href = '../#5'; return; }
+  const s = TOUR[--step];
+  if (s.kind === 'point') return updateGuide();
+  if (/approve|acknowledge/.test(s.sel)) {
+    delete state.decisions[route.road]; save();
+    await (route.screen === 'proof' ? refreshDecision() : render());
+  } else if (s.from !== here()) location.hash = s.from;  // hashchange redraws that screen and the guide
+  else await render();  // same screen, e.g. before the run started
+}
+
+guideNext.addEventListener('click', advance);
+guideBack.addEventListener('click', back);
+// A real mouse click means the presenter took over; hide the drawn cursor until the next press.
 document.addEventListener('pointerdown', event => {
-  if (!guide.contains(event.target)) cancelPointer();
+  if (!guide.contains(event.target)) { stopPointer(); pointer.setAttribute('hidden', ''); }
 });
-window.addEventListener('pagehide', cancelPointer);
+window.addEventListener('pagehide', stopPointer);
 document.addEventListener('keydown', event => {
   if (!FROM_DECK || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey ||
       event.target.closest('input, textarea, select, [contenteditable="true"], [role="slider"]')) return;
@@ -1019,7 +1037,7 @@ document.addEventListener('keydown', event => {
   const forward = ['ArrowRight', 'PageDown'].includes(event.key);
   if (!forward && !['ArrowLeft', 'PageUp'].includes(event.key)) return;
   event.preventDefault();
-  if (!event.repeat && !guide.hidden) guidedClick(forward);
+  if (!event.repeat && !guide.hidden) (forward ? advance : back)();
 });
 
 document.addEventListener('keydown', event => {

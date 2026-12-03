@@ -206,17 +206,13 @@ p { font-size: 26px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 
 /* The map and queue counts show the same instant under each timing plan. */
 .t-problem .pic { margin: 32px -64px 18px; border: 0; }
-.t-problem .source-line { font-size: 25px; line-height: 1.35; }
-.t-problem .source-line small { display: block; font-size: 20px; color: var(--muted); }
 .t-solution .head { max-width: none; }
 .comparison { display: grid; flex: 1; min-height: 0; grid-template-columns: .85fr 1.25fr; align-items: center; gap: 70px; margin: 32px 0; }
-.comparison .context { font-size: 29px; color: var(--muted); }
 .comparison h3 { margin: 12px 0 36px; font-size: 50px; line-height: 1.1; }
 .queue-pair { display: flex; gap: 62px; }
 .queue-pair dt { font-size: 30px; }
 .queue-pair dd { font-size: 116px; line-height: 1.05; font-weight: 700; letter-spacing: -.06em; }
 .comparison svg { display: block; width: 100%; }
-.decision-line { border-top: 2px solid var(--line); padding-top: 24px; color: var(--ink); font-size: 40px; font-weight: 600; }
 /* 4 how it works: three steps, left to right */
 .steps { flex: 1; min-height: 0; display: grid; grid-template-columns: repeat(3, 1fr); align-items: start; gap: 72px; margin-top: 56px; }
 .step { position: relative; display: flex; flex-direction: column; min-height: 0; }
@@ -240,7 +236,7 @@ p { font-size: 26px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 .window > header::before { content: ""; position: absolute; left: 18px; top: 14px; width: 12px; height: 12px; border-radius: 50%; background: #dcdee2; box-shadow: 20px 0 #dcdee2, 40px 0 #dcdee2; }
 .window img { display: block; width: 100%; height: auto; max-width: none; max-height: none; }
 
-/* 5 the engineer console: the callouts come in one after another */
+/* 5 the engineer console */
 .demo-actions { display: flex; align-items: center; gap: 28px; }
 .demo-actions button, .demo-actions .skip-result { font: inherit; font-size: 24px; color: var(--ink); background: none; border: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 5px; }
 #recorded-demo { margin: auto; width: min(92vw, 1150px); max-height: 94vh; padding: 16px; border: 0; border-radius: 12px; }
@@ -256,18 +252,12 @@ p { font-size: 26px; line-height: 1.4; color: var(--ink-2); text-wrap: pretty; }
 .open:focus-visible { outline: 3px solid var(--ink); outline-offset: 4px; }
 .fallback .open { display: none; }
 .s4 .panel { position: relative; }
-.s4 .window { position: absolute; left: 304px; top: 0; width: 1176px; max-height: 100%; transform: translateY(16px) scale(.98); transition: transform 1s cubic-bezier(.16, 1, .3, 1) .05s; }
-.slide.active .window { transform: none; }
+.s4 .window { position: absolute; left: 304px; top: 0; width: 1176px; max-height: 100%; }
 .leads { position: absolute; left: 0; top: 0; width: 1680px; height: 770px; max-width: none; max-height: none; pointer-events: none; overflow: visible; }
 .leads path { stroke: var(--ink); stroke-width: 1.5; fill: none; }
 .leads circle { fill: var(--ink); stroke: #fff; stroke-width: 3; }
 .co { position: absolute; width: 248px; transform: translateY(-100%); padding-bottom: 14px; }
 .co b { display: block; font-size: 30px; font-weight: 600; letter-spacing: -.015em; color: var(--ink); }
-@keyframes show { from { opacity: 0; } }
-.slide.active.s4 :is(.leads > *, .co) { animation: show .5s var(--ease) backwards; }
-.slide.active.s4 :is(.leads > :nth-child(-n+2), .co:nth-of-type(1)) { animation-delay: .8s; }
-.slide.active.s4 :is(.leads > :nth-child(3), .leads > :nth-child(4), .co:nth-of-type(2)) { animation-delay: 1.8s; }
-.slide.active.s4 :is(.leads > :nth-child(n+5), .co:nth-of-type(3)) { animation-delay: 2.8s; }
 
 /* 6 result: the one standout moment */
 .r5-body { display: flex; flex-direction: column; justify-content: center; }
@@ -384,8 +374,6 @@ If you could change a traffic light near school, how would you know the new timi
 <section class="slide t-problem" data-label="2">
     <h2 class="head">Evening traffic backs up toward Glenbrook</h2>
     <figure class="pic"><img src="img/stevens_creek_map.png" alt="Stevens Creek Boulevard, with an arrow from De Anza Boulevard toward Glenbrook Apartments."><p class="credit">© OpenStreetMap contributors</p></figure>
-    <p class="source-line">Cupertino confirmed it uses time-of-day plans. VTA shared traffic counts at De Anza and Stelling.
-        <small>City of Cupertino, Nov. 1, 2026 · VTA, 2024 CMP Monitoring and Conformance Report</small></p>
     <aside class="notes">Advaita, 19 s
 
 Look at the arrow. At rush hour, traffic on Stevens Creek backs up toward Glenbrook. We emailed Cupertino. Their traffic manager told us the clock picks which timing plan runs. We emailed VTA too. They sent counts for De Anza and Stelling, two intersections right here.
@@ -397,7 +385,6 @@ Look at the arrow. At rush hour, traffic on Stevens Creek backs up toward Glenbr
     <h2 class="head">The engineer compares two timings</h2>
     <div class="comparison">
         <div>
-            <p class="context">Wolfe Road · One simulated evening, 5:20 p.m.</p>
             <h3>Cars waiting to get onto the road</h3>
             <dl class="queue-pair"><div><dt>Current timing</dt><dd>574</dd></div><div><dt>Our timing</dt><dd class="green">344</dd></div></dl>
         </div>
@@ -405,7 +392,6 @@ Look at the arrow. At rush hour, traffic on Stevens Creek backs up toward Glenbr
             <image href="img/console_crop.png" width="2500" height="1530"/>
         </svg>
     </div>
-    <p class="decision-line">The engineer can approve the new timing or keep the old plan</p>
     <aside class="notes">Advaita, 15 s
 
 Here's what the engineer sees. It's the same moment on Wolfe Road, simulated twice. With the old timing, 574 cars are waiting to get onto the road. With ours, 344. The engineer can see the difference and decide whether to approve the plan.</aside>
@@ -443,21 +429,24 @@ How did we pick that timing? We used sensor counts to build a practice copy of t
         <p class="co" style="left: 0; top: 710px"><b>The proof</b></p>
         <p class="co" style="left: 1504px; top: 704px; width: 176px"><b>The engineer decides</b></p>
     </div>
-    <aside class="notes">Saarth, 45 s
+    <aside class="notes">Saarth, about 60 s. Each Right press moves the cursor to the next spot. P pauses the run. Left goes back one step.
 
-[Press Right to open Wolfe Road.]
-Here's the old timing. Watch what happens when more cars arrive than the road can take.
+[Right: opens Wolfe Road. Right: cursor points at the delay.]
+Here's Wolfe Road, at evening rush, in simulation. With the current timing, 968 cars never get through.
 
-[Press Right for the fix.]
-This plan gives the busiest directions more green time.
+[Right: See the fix. Right: points at the longer round. Right: points at the green bars.]
+Here's the fix. Every light gets a longer round, and the busy directions get more green.
 
-[Right opens the proof. Right again starts the run. Hold here about 20 seconds. P pauses or resumes.]
-Same cars, same evening. The top map uses the old timing. The bottom one uses ours. Watch the waiting counts on the left.
+[Right: See the proof. Right: Run the simulation. Let it play about 20 s, then Right: points at cars waiting.]
+Now the proof. Same cars, same evening. On top is the current timing, and below is ours. Watch the cars waiting to get on the road. With our timing, fewer are left waiting.
 
-[If the badge says Recording, say “This is a saved run of that evening.”]
-An engineer can approve or reject this. But would you trust it after seeing just one evening?
+[Right: Approve.]
+The engineer approves it. Nothing changes until they do.
 
-[Right brings up the engineer’s decision. Right again returns to slide 6. If the console fails, use Back to slides. On the preview you can play the recording or skip to results.]</aside>
+[Right: Open De Anza. Right: See the fix. Right: See the proof. Right: Keep current timing.]
+On De Anza Boulevard, the best new plan jammed in practice. So it says: keep the old timing.
+
+[Right: back to slide 6. If the badge says Recording, say "This is a saved run of that evening." If the console fails, click Back to slides.]</aside>
 </section>
 
 <section class="slide r5" data-label="6" data-countup>
@@ -467,7 +456,7 @@ An engineer can approve or reject this. But would you trust it after seeing just
             <div class="r"><div class="name">Current timing</div><div class="track"><div class="bar" style="width: 62%"></div><span class="v">870<small>s</small></span></div></div>
             <div class="r new"><div class="name">Signal Learner</div><div class="track"><div class="bar" style="width: 46%"></div><span class="v">643<small>s</small></span><span class="delta" data-count="26">−26%</span></div></div>
         </div>
-        <p class="note">Average delay score per trip (seconds) · Lower on all 20 simulated evenings</p>
+        <p class="note">All 20 test evenings.</p>
     </div>
     <aside class="notes">Saarth, 18 s
 
@@ -495,9 +484,9 @@ On the evening we showed, stops per trip fell from 11.8 to 9.4. The simulator al
 <section class="slide t-next" data-label="8">
     <h2 class="head">What would a Cupertino pilot look like?</h2>
     <div class="nexts">
-        <div><div class="n">1</div><h3>Start with city records</h3><p>Request current timing sheets and traffic counts for one street.</p></div>
-        <div><div class="n">2</div><h3>Review one plan</h3><p>A city engineer decides whether to try the proposed timing.</p></div>
-        <div><div class="n">3</div><h3>Check who waits</h3><p>Compare each approach before and after, at the same hours.</p></div>
+        <div><div class="n">1</div><h3>Start with city records</h3></div>
+        <div><div class="n">2</div><h3>Review one plan</h3></div>
+        <div><div class="n">3</div><h3>Check who waits</h3></div>
     </div>
     <aside class="notes">Prithvi, 20 s
 
