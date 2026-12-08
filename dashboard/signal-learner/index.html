@@ -224,7 +224,7 @@ html.render .sysg .sys dd { font-size: 23px; margin-top: 2px; }
 
 /* The map and queue counts show the same instant under each timing plan. */
 .t-problem .pic { margin: 32px -64px 18px; border: 0; }
-.t-solution .head { max-width: none; }
+.t-solution { justify-content: center; }
 .comparison { display: grid; flex: 1; min-height: 0; grid-template-columns: .85fr 1.25fr; align-items: center; gap: 70px; margin: 32px 0; }
 .comparison h3 { margin: 12px 0 36px; font-size: 50px; line-height: 1.1; }
 .queue-pair { display: flex; gap: 62px; }
@@ -397,7 +397,7 @@ If you could change a traffic light near school, how would you know the new timi
 </section>
 
 <section class="slide t-problem" data-label="2">
-    <h2 class="head">Evening traffic backs up toward Glenbrook</h2>
+    <h2 class="head">The Glenbrook backup</h2>
     <figure class="pic"><img src="img/stevens_creek_map.png" alt="Stevens Creek Boulevard, with an arrow from De Anza Boulevard toward Glenbrook Apartments."><p class="credit">© OpenStreetMap contributors</p></figure>
     <aside class="notes">Advaita, 19 s
 
@@ -407,7 +407,6 @@ Look at the arrow. At rush hour, traffic on Stevens Creek backs up toward Glenbr
 </section>
 
 <section class="slide t-solution" data-label="3">
-    <h2 class="head">The engineer compares two timings</h2>
     <div class="comparison">
         <div>
             <h3>Cars waiting to get onto the road</h3>
@@ -423,7 +422,7 @@ Here's what the engineer sees. It's the same moment on Wolfe Road, simulated twi
 </section>
 
 <section class="slide t-how" data-label="4">
-    <h2 class="head">How Optuna helps pick a timing plan</h2>
+    <h2 class="head">How it works</h2>
     <div class="steps">
         <article class="step"><div class="n">1</div><h3>Count the cars</h3><figure class="frame"><img src="img/step_cars.png" alt="Simulated cars on Wolfe Road, queued at Apple Park Way and Pruneridge Ave."></figure></article>
         <article class="step"><div class="n">2</div><h3>Try 150 timings</h3><figure class="frame"><img class="timing" src="img/step_timing.png" alt="Green time at three lights, now and with the new timing."></figure></article>
@@ -436,7 +435,7 @@ How did we pick that timing? We used sensor counts to build a practice copy of t
 
 <section class="slide t s4" data-label="5" data-console>
     <div class="top">
-        <h2>The engineer console</h2>
+        <h2>Engineer console</h2>
         <div class="demo-actions">
         <a class="skip-result" href="#6">Skip to results</a>
         <button id="watch-demo" type="button">Watch recording</button>
@@ -475,7 +474,7 @@ On De Anza Boulevard, the best new plan jammed in practice. So it says: keep the
 </section>
 
 <section class="slide r5" data-label="6" data-countup>
-    <h2 class="head">Wolfe Road’s delay score fell 26%</h2>
+    <h2 class="head">Wolfe Road results</h2>
     <div class="r5-body">
         <div class="r-chart">
             <div class="r"><div class="name">Current timing</div><div class="track"><div class="bar" style="width: 62%"></div><span class="v">870<small>s</small></span></div></div>
@@ -491,7 +490,7 @@ We checked twenty simulated evenings the tool hadn't seen. On Wolfe Road the del
 </section>
 
 <section class="slide r-env" data-label="7">
-    <h2 class="head">Cars stopped less often in the simulation</h2>
+    <h2 class="head">Fewer stops</h2>
     <div class="r-body">
         <div class="stops">
             <p class="stops-h">Stops per trip <b>11.8 → 9.4</b></p>
