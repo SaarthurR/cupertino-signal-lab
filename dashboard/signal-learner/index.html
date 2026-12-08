@@ -314,6 +314,14 @@ html.render .sysg .sys dd { font-size: 23px; margin-top: 2px; }
 .nexts > div { padding: 40px 28px 40px 0; border-top: 2px solid var(--line); display: flex; flex-direction: column; }
 .nexts p { font-size: 32px; margin-top: 24px; }
 .nexts h3 { font-size: 52px; line-height: 1.1; letter-spacing: -.03em; font-weight: 700; margin-top: 46px; }
+/* Roadmap: a dashed road joins the three stops; the last stop is the goal. */
+.nexts.path { position: relative; gap: 0; }
+.nexts.path::before { content: ""; position: absolute; left: 16.7%; right: 16.7%; top: 50%; margin-top: -51px; border-top: 6px dashed var(--faint); transform-origin: left; }
+.slide.active .nexts.path::before { animation: grow 1.2s var(--ease) .2s backwards; }
+.nexts.path > div { border-top: 0; padding: 0 24px; align-items: center; text-align: center; position: relative; }
+.nexts.path .n { width: 112px; height: 112px; font-size: 48px; box-shadow: 0 0 0 16px var(--bg, #fff); }
+.nexts.path > div:last-child .n { background: var(--green); }
+.nexts.path h3 { margin-top: 40px; }
 
 /* 9 thank you */
 .t-end { align-items: center; justify-content: center; text-align: center; }
@@ -499,8 +507,8 @@ On the evening we showed, stops per trip fell from 11.8 to 9.4. The simulator al
 </section>
 
 <section class="slide t-next" data-label="8">
-    <h2 class="head">What would a Cupertino pilot look like?</h2>
-    <div class="nexts">
+    <h2 class="head">Roadmap</h2>
+    <div class="nexts path">
         <div><div class="n">1</div><h3>Start with city records</h3></div>
         <div><div class="n">2</div><h3>Review one plan</h3></div>
         <div><div class="n">3</div><h3>Check who waits</h3></div>
