@@ -523,7 +523,7 @@ That's what we'd put in a Cupertino engineer's hands. Thanks for listening. What
 <section class="slide t-questions" data-label="">
     <h2 class="head">Questions?</h2>
     <nav class="index" aria-label="Backup slides">
-        <a class="exit" href="#11"><span>B1</span>Where each number comes from</a><a class="exit" href="#12"><span>B2</span>Real counts for practice, made-up traffic for the test</a><a class="exit" href="#13"><span>B3</span>What learns and what searches</a><a class="exit" href="#14"><span>B4</span>Practice and test are kept apart</a><a class="exit" href="#15"><span>B5</span>Cars that never finish still count</a><a class="exit" href="#16"><span>B6</span>Why De Anza kept its old timing</a><a class="exit" href="#17"><span>B7</span>Who could lose?</a><a class="exit" href="#18"><span>B8</span>What already exists</a><a class="exit" href="#19"><span>B9</span>Who did what</a><a class="exit" href="#20"><span>B10</span>What about the environment?</a>
+        <a class="exit" href="#11"><span>B1</span>Where each number comes from</a><a class="exit" href="#12"><span>B2</span>Real counts for practice, made-up traffic for the test</a><a class="exit" href="#13"><span>B3</span>What learns and what searches</a><a class="exit" href="#14"><span>B4</span>Practice and test are kept apart</a><a class="exit" href="#15"><span>B5</span>Cars that never finish still count</a><a class="exit" href="#16"><span>B6</span>Why De Anza kept its old timing</a><a class="exit" href="#17"><span>B7</span>Who could lose?</a><a class="exit" href="#18"><span>B8</span>What already exists</a><a class="exit" href="#19"><span>B9</span>Who did what</a><a class="exit" href="#20"><span>B10</span>What about the environment?</a><a class="exit" href="#21"><span>B11</span>How Optuna picks the next try</a><a class="exit" href="#22"><span>B12</span>What the search can change</a><a class="exit" href="#23"><span>B13</span>What is SUMO?</a><a class="exit" href="#24"><span>B14</span>Getting data from real roads</a>
     </nav>
     <aside class="notes">Prithvi, Q&amp;A
 
@@ -728,6 +728,70 @@ Prithvi: I worked on the engineer console you saw and got the project ready to s
     <aside class="notes">Prithvi, 30 s
 
 The stop count is the easiest thing to see. On this one simulated evening, cars stopped about two fewer times per trip. Fuel and CO₂ also came out about three percent lower in the model. We're not claiming a citywide saving. We'd need before-and-after measurements on a real street to know that.</aside>
+</section>
+
+<section class="slide rm rb b11 " data-backup data-label="Backup B11" id="21">
+    <header class="plate"><span class="tag">B11</span><h2>How Optuna picks the next try</h2></header>
+    <div class="r-body">
+        <div class="grid g4 chain">
+            <div class="r-card st "><div class="shield">1</div><h3>Try a few plans at random</h3></div>
+            <div class="r-card st "><div class="shield">2</div><h3>Split them into best and rest</h3></div>
+            <div class="r-card st hl"><div class="shield">3</div><h3>Try what the best ones share</h3></div>
+            <div class="r-card st "><div class="shield">4</div><h3>Score it and repeat, 150 times</h3></div>
+        </div>
+        <p class="note">Optuna's TPE search. Not a neural network.</p>
+    </div>
+    <div class="lane"></div>
+    <aside class="notes">Saarth, 25 s
+
+Optuna uses a method called TPE. It starts with a few plans close to random. Then it splits every plan it has tried into the best few and the rest, and asks which settings show up a lot in the best group. It tries a plan with those settings, scores it in the simulator, and repeats. So every try teaches it something. It's a kind of Bayesian optimization, not a neural network.</aside>
+</section>
+
+<section class="slide rm rb b12 " data-backup data-label="Backup B12" id="22">
+    <header class="plate"><span class="tag">B12</span><h2>What the search can change</h2></header>
+    <div class="r-body">
+        <div class="grid g2 duo">
+            <div class="r-card good"><h3>It can change</h3><div class="rows"><span>Cycle length: one full round of every direction</span><span>Green share: how much of the round each direction gets</span><span>Offsets: when each light starts compared to its neighbor</span></div></div>
+            <div class="r-card"><h3>It can never change</h3><div class="rows"><span>The order directions go in</span><span>Yellow and all-red times</span><span>Minimum green times</span></div></div>
+        </div>
+        <p class="note">A plan is thrown out if side streets wait over 5% longer or more cars get stuck.</p>
+    </div>
+    <div class="lane"></div>
+    <aside class="notes">Saarth, 25 s
+
+The search turns three knobs: how long one full round of the lights takes, how much green each direction gets, and the offsets, which line up neighboring lights so cars hit a chain of greens. Safety timing is locked: the order, the yellows and all-reds, and the minimum greens. Its first try is always the old timing, so it can never pick something worse than changing nothing.</aside>
+</section>
+
+<section class="slide rm rb b13 " data-backup data-label="Backup B13" id="23">
+    <header class="plate"><span class="tag">B13</span><h2>What is SUMO?</h2></header>
+    <div class="r-body">
+        <div class="grid g3">
+            <div class="r-card"><h3>Simulation of Urban MObility</h3><div class="rows"><span>Free and open source</span><span>Built by the German Aerospace Center since 2001</span></div></div>
+            <div class="r-card"><h3>Every car, one by one</h3><div class="rows"><span>Each car has a route</span><span>It speeds up, brakes and changes lanes</span></div></div>
+            <div class="r-card"><h3>A real Cupertino road</h3><div class="rows"><span>Streets and lanes from OpenStreetMap</span><span>Lights run real timing plans</span></div></div>
+        </div>
+    </div>
+    <div class="lane"></div>
+    <aside class="notes">Saarth, 20 s
+
+SUMO stands for Simulation of Urban MObility. It's a free traffic simulator from the German Aerospace Center that universities and cities use. It simulates every car one at a time. We built the road from OpenStreetMap, and the lights run timing plans just like real controllers. Using the same random seed gives the exact same cars, so both plans face the same evening.</aside>
+</section>
+
+<section class="slide rm rb b14 " data-backup data-label="Backup B14" id="24">
+    <header class="plate"><span class="tag">B14</span><h2>Getting data from real roads</h2></header>
+    <div class="r-body">
+        <div class="grid g4 chain">
+            <div class="r-card st "><div class="shield">1</div><h3>Sensors already in the road</h3></div>
+            <div class="r-card st "><div class="shield">2</div><h3>The controller logs every car</h3></div>
+            <div class="r-card st hl"><div class="shield">3</div><h3>We read counts every 5 minutes</h3></div>
+            <div class="r-card st "><div class="shield">4</div><h3>The engineer enters the change</h3></div>
+        </div>
+        <p class="note">Read-only. Nothing is written to a real light.</p>
+    </div>
+    <div class="lane"></div>
+    <aside class="notes">Saarth, 25 s
+
+Most lights already have detectors: loops in the pavement, cameras or radar. Modern controllers log every detector hit and every light change, and many cities collect those logs with a free tool called ATSPM. We'd read a copy, turn it into five-minute counts, and run the same steps you saw. An engineer types any approved change into the city's own system. We don't know yet which system Cupertino runs. That's our first question for the City.</aside>
 </section>
 
 <section class="slide rm r60" data-label="">

@@ -28,17 +28,17 @@ class LearnerDeckTests(unittest.TestCase):
         self.facts = {(f["road"], f["name"]): f["value"] for f in facts}
 
     def test_talk_end_backup_and_notes(self):
-        self.assertEqual(len(self.slides), 21)
+        self.assertEqual(len(self.slides), 25)
         for slide in self.slides:
             self.assertRegex(slide, r'<aside class="notes">[^<]+</aside>')
-        self.assertEqual([("data-backup" in s) for s in self.slides], [False] * 10 + [True] * 10 + [False])
+        self.assertEqual([("data-backup" in s) for s in self.slides], [False] * 10 + [True] * 14 + [False])
         self.assertIn("Signal Learner", visible(self.slides[0]))
         self.assertIn("Questions", visible(self.slides[9]))
-        self.assertEqual(re.findall(r'href="#(\d+)"', self.slides[9]), list(map(str, range(11, 21))))
-        self.assertEqual(re.findall(r'data-label="Backup (B\d+)"', "".join(self.slides[10:20])), [f"B{i}" for i in range(1, 11)])
-        for i, slide in enumerate(self.slides[10:20], start=11):
+        self.assertEqual(re.findall(r'href="#(\d+)"', self.slides[9]), list(map(str, range(11, 25))))
+        self.assertEqual(re.findall(r'data-label="Backup (B\d+)"', "".join(self.slides[10:24])), [f"B{i}" for i in range(1, 15)])
+        for i, slide in enumerate(self.slides[10:24], start=11):
             self.assertIn(f'id="{i}"', slide.partition(">")[0])
-        self.assertIn("60 seconds", visible(self.slides[20]))
+        self.assertIn("60 seconds", visible(self.slides[24]))
 
     def test_console_slide_opens_the_served_console(self):
         self.assertNotIn("<iframe", self.deck)
