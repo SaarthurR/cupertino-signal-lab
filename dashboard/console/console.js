@@ -987,7 +987,7 @@ async function moveTo(el) {
   pointer.removeAttribute('hidden');
   Object.assign(pointer.style, { left: x, top: y });
   const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  flight = pointer.animate([from, { left: x, top: y }], { duration: fast ? 0 : 750, easing: 'cubic-bezier(.3, .7, .3, 1)' });
+  flight = pointer.animate([from, { left: x, top: y }], { duration: fast ? 0 : 520, easing: 'cubic-bezier(.3, .7, .3, 1)' });
   await flight.finished;
 }
 
@@ -999,7 +999,7 @@ async function advance() {
   const el = targetOf(s);
   try {
     await moveTo(el);
-    if (s.kind === 'click') { flight = pointer.animate([{ scale: 1 }, { scale: .78 }, { scale: 1 }], { duration: 220 }); await flight.finished; }
+    if (s.kind === 'click') { flight = pointer.animate([{ scale: 1 }, { scale: .78 }, { scale: 1 }], { duration: 150 }); await flight.finished; }
   } catch { return; } finally { flight = null; }
   step++;
   // A click redraws the screen, and the redraw updates the guide once the new screen is there.

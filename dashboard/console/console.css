@@ -81,7 +81,7 @@ html { scrollbar-color: #c3c9d2 transparent; }
 .sim-tag { color: #92400e; background: #fffbeb; border: 1px solid #fde68a; }
 .sim-tag i { width: 6px; height: 6px; border-radius: 50%; background: #d97706; }
 .fixture { color: #fff; background: #b42318; letter-spacing: .02em; }
-.fixture[hidden], .back-deck[hidden] { display: none; }
+.fixture[hidden], .back-deck[hidden], #back-deck:not([hidden]) ~ .sim-tag { display: none; }
 .back-deck { display: inline-flex; align-items: center; min-height: 28px; padding: 0 12px; border-radius: 14px; font-size: 13px; font-weight: 600; color: var(--accent); background: var(--accent-weak); text-decoration: none; }
 .back-deck:hover { color: var(--accent-hover); background: #e2eafd; }
 .app { display: grid; grid-template-columns: 208px minmax(0, 1fr); min-height: calc(100vh - 48px); background: linear-gradient(90deg, var(--surface) 207px, var(--line) 207px 208px, transparent 208px); }
