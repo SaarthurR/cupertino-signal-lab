@@ -956,6 +956,8 @@ const TOUR = [
   ['#/deanza/proof', 'click', '[data-action="acknowledge"]', 'Keep current timing'],
 ].map(([from, kind, sel, label]) => ({ from, kind, sel, label }));
 let step = 0, flight = null;
+// A press during a step's animation finishes it at once and queues the next step, so fast presses skip ahead.
+let busy = false, queued = 0;
 // Each deck run starts undecided, so Approve and Keep are on screen even after a rehearsal.
 if (FROM_DECK) { state.decisions = {}; save(); }
 
@@ -975,6 +977,13 @@ function updateGuide() {
   sync();
   guideNext.textContent = (TOUR[step]?.label || 'Show results') + ' →';
   guide.hidden = false;
+  release();
+}
+
+function release() {
+  if (!busy) return;
+  busy = false;
+  if (queued) { queued--; advance(); }
 }
 
 function stopPointer() { flight?.cancel(); flight = null; }
@@ -987,26 +996,28 @@ async function moveTo(el) {
   pointer.removeAttribute('hidden');
   Object.assign(pointer.style, { left: x, top: y });
   const fast = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  flight = pointer.animate([from, { left: x, top: y }], { duration: fast ? 0 : 750, easing: 'cubic-bezier(.3, .7, .3, 1)' });
+  flight = pointer.animate([from, { left: x, top: y }], { duration: fast || queued ? 0 : 750, easing: 'cubic-bezier(.3, .7, .3, 1)' });
   await flight.finished;
 }
 
 async function advance() {
-  if (flight) return;
+  if (busy) { queued++; flight?.finish(); return; }
   sync();
   const s = TOUR[step];
   if (!s) { location.href = backDeck.href; return; }
   const el = targetOf(s);
+  busy = true;
   try {
     await moveTo(el);
-    if (s.kind === 'click') { flight = pointer.animate([{ scale: 1 }, { scale: .78 }, { scale: 1 }], { duration: 220 }); await flight.finished; }
-  } catch { return; } finally { flight = null; }
+    if (s.kind === 'click') { flight = pointer.animate([{ scale: 1 }, { scale: .78 }, { scale: 1 }], { duration: queued ? 0 : 220 }); await flight.finished; }
+  } catch { busy = false; queued = 0; return; } finally { flight = null; }
   step++;
-  // A click redraws the screen, and the redraw updates the guide once the new screen is there.
-  if (s.kind === 'click') el.click(); else updateGuide();
+  // A click redraws the screen, and the redraw updates the guide (and runs a queued press) once the new screen is there.
+  if (s.kind === 'click') { el.click(); setTimeout(release, 1500); } else updateGuide();
 }
 
 async function back() {
+  queued = 0;
   if (flight) return stopPointer();
   sync();
   if (step === 0) { location.href = '../#5'; return; }

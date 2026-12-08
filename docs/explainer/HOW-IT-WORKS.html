@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Signal Learner: how it works, for the team</title>
+<style>
+  @page { size: Letter; margin: 0.55in 0.65in; }
+  body { font: 10.5pt/1.45 -apple-system, "Helvetica Neue", Arial, sans-serif; color: #15181c; margin: 0; }
+  h1 { font-size: 22pt; letter-spacing: -.02em; margin: 0 0 2px; }
+  .sub { color: #5b616a; margin: 0 0 14px; }
+  h2 { font-size: 13.5pt; margin: 18px 0 6px; padding-top: 8px; border-top: 1px solid #dcdfe3; break-after: avoid; }
+  h3 { font-size: 11pt; margin: 10px 0 3px; break-after: avoid; }
+  p, ul, ol { margin: 3px 0 7px; }
+  ul, ol { padding-left: 18px; }
+  li { margin: 2px 0; }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0 8px; font-size: 9.8pt; break-inside: avoid; }
+  th, td { border: 1px solid #dcdfe3; padding: 4px 7px; text-align: left; vertical-align: top; }
+  th { background: #f3f4f6; }
+  .box { background: #f1f8f4; border-left: 4px solid #0a7a43; padding: 8px 12px; margin: 8px 0; break-inside: avoid; }
+  .no { background: #fdf3f2; border-left-color: #b3261e; }
+  b.g { color: #0a7a43; }
+  .note { color: #5b616a; font-size: 9.2pt; }
+  section { break-inside: avoid-page; }
+</style>
+</head>
+<body>
+<h1>Signal Learner: how it works</h1>
+<p class="sub">For Saarth, Advaita and Prithvi before judging on Dec 9. Read it once and you can answer any judge question.</p>
+
+<div class="box"><b>The whole project in 4 lines.</b> We built a practice copy of a Cupertino road in a traffic simulator (SUMO).
+A search tool (Optuna) tried 150 timing plans on that copy and kept the best one. We then tested that plan on 20 new
+simulated evenings it had never seen. On Wolfe Road the delay score fell 26%. The engineer still decides: the tool only suggests.</div>
+
+<div class="box no"><b>Is there a neural network? No.</b> Nothing in this project is a neural network, and we never say it is.
+The "AI" is Optuna's search, a kind of <i>Bayesian optimization</i>: it learns from its own past tries which timings look
+promising and tries those next. The name "Signal Learner" means it <i>learns the traffic pattern</i> of a road from sensor counts.
+If a judge asks why not a neural network: reinforcement learning (the neural-network way to control lights) needs huge numbers of
+simulated runs, its decisions are hard for an engineer to read, and we found no city using it on live lights.</div>
+
+<h2>1. Optuna: what it is and how it works</h2>
+<p><b>Optuna</b> is a free, open-source Python library made by Preferred Networks (Japan), released in 2018. People normally use it to
+tune settings for machine-learning models. We use it to tune traffic lights instead. You give it three things:</p>
+<ol>
+  <li><b>The knobs</b> it may turn, each with a safe range.</li>
+  <li><b>A score</b> to make as low as possible.</li>
+  <li><b>How many tries</b> it gets (we gave it 150).</li>
+</ol>
+<h3>How it picks the next try (TPE)</h3>
+<p>Optuna's default method is called <b>TPE</b>, the Tree-structured Parzen Estimator. In plain words:</p>
+<ol>
+  <li>The first tries are close to random, so it gets a feel for the space.</li>
+  <li>After that, it sorts all past tries into "good" (the best-scoring few) and "the rest".</li>
+  <li>For every knob it asks: which values show up a lot in the good group and rarely in the rest?</li>
+  <li>It picks the next try from those values, runs it, adds the score, and repeats.</li>
+</ol>
+<p>So each try teaches it something, which is why it beats trying 150 random plans. A good comparison: guessing a number with
+"warmer / colder" hints instead of guessing blind.</p>
+
+<h3>How we use it</h3>
+<table>
+  <tr><th>Part</th><th>What we did</th></tr>
+  <tr><td>Knobs it may turn</td><td>The <b>cycle length</b> (how long one full round of all directions takes), the <b>share of green</b> each direction gets, and the <b>offsets</b> (when each light starts its round compared to its neighbor, so cars hit a chain of greens).</td></tr>
+  <tr><td>Never changed</td><td>The order directions go in, yellow and all-red times, minimum green times. Those are safety rules, so the search cannot touch them.</td></tr>
+  <tr><td>The score</td><td>The <b>delay score</b>: average delay per requested trip over 3 practice evenings. Each trip that never finishes adds 900 s (15 min), so a plan can't win by leaving cars stuck.</td></tr>
+  <tr><td>Hard rules</td><td>A plan is thrown out if side streets wait more than 5% longer, or if it causes more than 2 extra stuck cars per evening.</td></tr>
+  <tr><td>Starting point</td><td>Try #1 is always the old timing, so the search can never do worse than "change nothing".</td></tr>
+  <tr><td>Second check</td><td>The winner is re-run on 10 more practice evenings. It is only recommended if it saves at least 2% and passes a statistics test (Wilcoxon, p &lt; 0.05). Otherwise the card says: keep the current timing. That is what happened on De Anza.</td></tr>
+</table>
+
+<h2>2. SUMO: the traffic simulator</h2>
+<p><b>SUMO</b> stands for <b>Simulation of Urban MObility</b>. It is free and open source, built by the German Aerospace Center (DLR)
+since 2001, and used by universities and cities around the world.</p>
+<ul>
+  <li><b>Every car is simulated one by one.</b> Each car has a route, speeds up, brakes, keeps a gap from the car ahead (a "car-following model") and changes lanes.</li>
+  <li><b>The road comes from a map.</b> We took Cupertino's real streets, lanes and intersections from OpenStreetMap.</li>
+  <li><b>Traffic lights run timing plans</b> just like real controllers: greens, yellows, all-reds, and actuated lights that react to waiting cars.</li>
+  <li><b>Sensors:</b> SUMO can place fake road sensors ("induction loops", the wire loops cut into real roads). Our tool only reads those counts every 5 minutes, the same thing a city would have.</li>
+  <li><b>routeSampler</b> (a SUMO tool) turns sensor counts into routes: it picks which cars go which way so the simulated counts match the measured ones.</li>
+  <li><b>Seeds:</b> a seed is a dice roll for the evening. Same seed = the exact same cars. That is how we run the old plan and our plan on the <i>same</i> evening, so the comparison is fair.</li>
+  <li><b>"Teleport" / stuck car:</b> if a car is stuck too long, SUMO removes it to keep going. We count every one as a penalty.</li>
+</ul>
+
+<h2>3. Our data: how we got it from Cupertino</h2>
+<table>
+  <tr><th>Data</th><th>Where it came from</th><th>What we used it for</th></tr>
+  <tr><td>The road map</td><td>OpenStreetMap (free, public)</td><td>The streets, lanes and signals in SUMO</td></tr>
+  <tr><td>How Cupertino times its lights</td><td>We emailed the City. Its transportation manager wrote back (Nov 1): Stevens Creek runs <b>time-of-day plans</b>, meaning the clock picks the plan.</td><td>The problem: plans stay the same while traffic changes</td></tr>
+  <tr><td>Real traffic counts</td><td>We emailed VTA (the county transit and congestion agency). A VTA traffic engineer sent 2024 counts: cars per turn, every 15 minutes, 4:30–6:30 PM on Oct 9, 2024, at <b>Stevens Creek &amp; De Anza</b> and <b>Stevens Creek &amp; Stelling</b>. They said yes to using it with credit.</td><td>Building and checking the Stevens Creek practice road</td></tr>
+  <tr><td>Real timing from VTA's model</td><td>Same VTA email: timing reports for those two intersections (e.g. De Anza runs a 180 s cycle)</td><td>Checking our old-timing stand-in</td></tr>
+  <tr><td>Older counts</td><td>Vallco project environmental report (2018)</td><td>Our first version, before VTA's data arrived</td></tr>
+  <tr><td>Test traffic on Wolfe and De Anza</td><td><b>Generated by us</b>, from fixed seeds, and hidden from the tool</td><td>The final test</td></tr>
+</table>
+<p><b>Not used:</b> Google Maps traffic (its terms forbid using it this way), cameras, or anything from a real light.
+<b>Be honest about this:</b> the test traffic is simulated, and our "old timing" is a textbook stand-in, not Cupertino's real timing sheets.</p>
+
+<h3>Why the test is fair</h3>
+<p>Each test road has a hidden "world" with traffic the tool cannot read. The tool only sees 5-minute sensor counts from 3 evenings,
+builds its own practice copy from them, practices there, and locks its plan. Then we run the old plan and the locked plan on 20 new
+evenings in the hidden world. We wrote the test rules down before running it (a "preregistration"), and ran it once.</p>
+
+<h2>4. Numbers to know</h2>
+<table>
+  <tr><th>Fact</th><th>Number</th></tr>
+  <tr><td>Wolfe Road delay score, 20 test evenings</td><td><b class="g">870 → 643 s per trip, −26%</b>, lower on all 20</td></tr>
+  <tr><td>Trips that never finished, Wolfe, per evening</td><td>about 968 → 217</td></tr>
+  <tr><td>Stops per trip, one evening on Wolfe</td><td>11.8 → 9.4</td></tr>
+  <tr><td>Fuel and CO₂, same evening</td><td>about 3% lower (SUMO's estimate)</td></tr>
+  <tr><td>De Anza Blvd</td><td>Kept the old timing: the best plan failed the jam check 4 of 10 times. Later check: that plan would have been 6.4% worse.</td></tr>
+  <tr><td>The catch</td><td>The worst-off starting point on Wolfe waited about 203 s longer. That's why an engineer checks every approach.</td></tr>
+  <tr><td>The other percentages</td><td>−42% = the search's guess on the practice copy. −24% = one demo evening. −26% = the real test. Only quote −26%.</td></tr>
+  <tr><td>Tries</td><td>150 plans per road</td></tr>
+</table>
+
+<h2>5. Fast answers for judges</h2>
+<ul>
+  <li><b>"Is this AI?"</b> Yes: model-based search that learns from its own tries (Bayesian optimization). Not a neural network.</li>
+  <li><b>"Was this tested on a real street?"</b> No. Everything is simulated. The next step is the City's real timing sheets and one street, with an engineer.</li>
+  <li><b>"Doesn't this already exist?"</b> Yes, adaptive systems like SCOOT, SCATS, InSync and Surtrac, and Google's Green Light. Most need new hardware and control lights live. Ours is cheap, uses counts a city already has, and only suggests. Backup slide B8.</li>
+  <li><b>"Why trust 26%?"</b> 20 evenings the tool never saw, same cars for both plans, stuck cars counted, rules written first. And it said "don't change" on De Anza.</li>
+</ul>
+<p class="note">VTA counts courtesy of the Santa Clara Valley Transportation Authority (VTA, 2024 CMP Monitoring and Conformance Report). Sources: repo docs/WHAT-WE-BUILT.md, docs/PREREGISTRATION-LEARNER.md, src/learner/practice.py, reports/. Optuna: optuna.org. SUMO: eclipse.dev/sumo.</p>
+</body>
+</html>
