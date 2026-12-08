@@ -859,6 +859,20 @@ document.addEventListener('touchend', (e) => {
 
 // The console needs the launcher; opened as a file (or rendered for the PDF), slide 5 stays a screenshot and Right goes on to slide 6.
 if (location.protocol === 'file:' || still) demo.classList.add('fallback');
+// Opened as a file while the launcher runs: move to the launcher's copy, where the live console works.
+if (location.protocol === 'file:' && !still) {
+    const live = 'http://127.0.0.1:8769/';
+    // Probe with an image only the deck server has, so another app on that port is not mistaken for it.
+    const probe = new Image();
+    probe.onload = () => location.replace(live + location.hash);
+    probe.onerror = () => {
+        const open = demo.querySelector('.open');
+        open.href = live + 'console/?from=deck#/wolfe/problem';
+        open.title = 'Start the console first: python3 -m tools.demo';
+        demo.classList.remove('fallback');
+    };
+    probe.src = live + 'img/stevens_creek_map.png?' + Date.now();
+}
 
 
 if (still) slides.forEach((s) => s.hasAttribute('data-countup') && s.classList.add('played'));

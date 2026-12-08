@@ -217,14 +217,19 @@ def server(folder, port=0):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--port', type=int, default=0, help='localhost port; default: an available port')
+    # A fixed port lets the deck, opened as a file, find the running console.
+    parser.add_argument('--port', type=int, default=8769, help='localhost port; default 8769, or any free port if taken')
     args = parser.parse_args()
     if not 0 <= args.port <= 65535:
         parser.error('--port must be between 0 and 65535')
     try:
         with tempfile.TemporaryDirectory(prefix='signal-learner-demo-') as folder:
             prepare(folder)
-            with server(folder, args.port) as httpd:
+            try:
+                httpd = server(folder, args.port)
+            except OSError:
+                httpd = server(folder, 0)
+            with httpd:
                 url = f'http://127.0.0.1:{httpd.server_port}'
                 print('Simulation only. VTA data: cite "VTA, 2024 CMP Monitoring and Conformance Report".', flush=True)
                 print(f'Slides: {url}/\nEngineer console: {url}/console/', flush=True)

@@ -4,7 +4,7 @@ VTA approved use in the hackathon presentation with the citation *VTA, 2024 CMP 
 
 ## Start the presentation
 
-From the repository root, run `python3 -m tools.demo` with the supported Python 3.12 environment. Open the printed Slides URL. The command serves a temporary copy on `127.0.0.1`; it runs a fixed simulation only when requested in the console and does not rewrite reports. Use `python3 -m tools.demo --port 8769` for a fixed port. Ctrl-C stops the server and removes the temporary copy. No network connection is needed after cloning.
+From the repository root, run `python3 -m tools.demo` with the supported Python 3.12 environment. Open the printed Slides URL. The command serves a temporary copy on `127.0.0.1`; it runs a fixed simulation only when requested in the console and does not rewrite reports. It uses port 8769 (any free port if that one is taken). If you open `dashboard/signal-learner/index.html` as a file while the launcher runs, the deck moves to the launcher copy so the console works. Ctrl-C stops the server and removes the temporary copy. No network connection is needed after cloning.
 
 Open the printed Engineer console URL in a second tab. It opens on Wolfe Road, step 1 of 3 (The problem, The fix, The proof). Step 3 compares modeled old timing with the proposed plan on the same held-out Wolfe Road run (seed 200). It starts SUMO when the generated inputs and simulator are available. Otherwise it plays the saved run and shows **Recording**.
 
