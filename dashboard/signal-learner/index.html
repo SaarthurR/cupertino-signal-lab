@@ -399,11 +399,12 @@ If you could change a traffic light near school, how would you know the new timi
 <section class="slide t-problem" data-label="2">
     <h2 class="head">The Glenbrook backup</h2>
     <figure class="pic"><img src="img/stevens_creek_map.png" alt="Stevens Creek Boulevard, with an arrow from De Anza Boulevard toward Glenbrook Apartments."><p class="credit">© OpenStreetMap contributors</p></figure>
-    <aside class="notes">Advaita, 19 s
+    <p class="note">US DOT: poor signal timing causes about 5–10% of traffic delay on major roads.</p>
+    <aside class="notes">Advaita, 28 s
 
-Look at the arrow. At rush hour, traffic on Stevens Creek backs up toward Glenbrook. We emailed Cupertino. Their traffic manager told us the clock picks which timing plan runs. We emailed VTA too. They sent counts for De Anza and Stelling, two intersections right here.
+Here's the problem. At rush hour, traffic on Stevens Creek backs up toward Glenbrook. Every car stuck there sits idling, burning gas and putting out CO₂, and people lose time getting home. The US Department of Transportation estimates poor signal timing causes about 5 to 10 percent of all traffic delay on major roads. People here care: in August 2024, 449 people signed a petition asking Cupertino for a traffic study before De Anza Boulevard went from 4 lanes to 3. So we went to the city first. Cupertino's Transportation Manager, David Stillman, wrote back that Stevens Creek runs time-of-day plans: the clock picks the timing, not the traffic. VTA sent us real 2024 car counts for De Anza and Stelling, two intersections right here.
 
-[Point to Glenbrook, then Stelling and De Anza. The counts were for practice. Sensors can still adjust the lights within a plan.]</aside>
+[Point to Glenbrook, then Stelling and De Anza. Petition: change.org "Postpone Lane Reductions on De Anza Blvd", started Aug 15, 2024, 449 verified signatures. City reply: Nov 1, 2026. The counts were for practice. Sensors can still adjust the lights within a plan.]</aside>
 </section>
 
 <section class="slide t-solution" data-label="3">
@@ -411,14 +412,15 @@ Look at the arrow. At rush hour, traffic on Stevens Creek backs up toward Glenbr
         <div>
             <h3>Cars waiting to get onto the road</h3>
             <dl class="queue-pair"><div><dt>Current timing</dt><dd>574</dd></div><div><dt>Our timing</dt><dd class="green">344</dd></div></dl>
+            <p class="note" style="white-space:nowrap">20 test evenings, cars never through: 866–1,056 → 171–278</p>
         </div>
         <svg viewBox="566 0 1932 1270" role="img" aria-label="Wolfe Road at the same moment. Current timing above, proposed timing below. Red dots are stopped cars and green dots are moving cars.">
             <image href="img/console_crop.png" width="2500" height="1530"/>
         </svg>
     </div>
-    <aside class="notes">Advaita, 15 s
+    <aside class="notes">Advaita, 22 s
 
-Here's what the engineer sees. It's the same moment on Wolfe Road, simulated twice. With the old timing, 574 cars are waiting to get onto the road. With ours, 344. The engineer can see the difference and decide whether to approve the plan.</aside>
+Here's what the engineer sees. It's the same moment on Wolfe Road, simulated twice. With the old timing, 574 cars are waiting to get onto the road. With ours, 344. That's one moment, so we tested 20 evenings the tool had never seen. Old timing: 866 to 1,056 cars never got through each evening. Ours: 171 to 278. Our worst evening beat the old timing's best, every time.</aside>
 </section>
 
 <section class="slide t-how" data-label="4">
@@ -428,9 +430,9 @@ Here's what the engineer sees. It's the same moment on Wolfe Road, simulated twi
         <article class="step"><div class="n">2</div><h3>Try 150 timings</h3><figure class="frame"><img class="timing" src="img/step_timing.png" alt="Green time at three lights, now and with the new timing."></figure></article>
         <article class="step"><div class="n">3</div><h3>Engineer decides</h3><figure class="frame"><div class="choose"><span class="yes">Approve new timing</span><span class="no">Reject</span></div></figure></article>
     </div>
-    <aside class="notes">Advaita, 16 s
+    <aside class="notes">Advaita, 22 s
 
-How did we pick that timing? We used sensor counts to build a practice copy of the road. Optuna tried 150 timing plans. It used the scores from its earlier tries to pick what to try next. Saarth, can you show the one it picked?</aside>
+How did we pick that timing? We used sensor counts to build a practice copy of the road. Optuna tried 150 timing plans. It used the scores from its earlier tries to pick what to try next. This doesn't replace Cupertino's traffic engineers. It does the trial and error for them, and they make the call. Saarth, can you show the one it picked?</aside>
 </section>
 
 <section class="slide t s4" data-label="5" data-console>
@@ -480,7 +482,7 @@ On De Anza Boulevard, the best new plan jammed in practice. So it says: keep the
             <div class="r"><div class="name">Current timing</div><div class="track"><div class="bar" style="width: 62%"></div><span class="v">870<small>s</small></span></div></div>
             <div class="r new"><div class="name">Signal Learner</div><div class="track"><div class="bar" style="width: 46%"></div><span class="v">643<small>s</small></span><span class="delta" data-count="26">−26%</span></div></div>
         </div>
-        <p class="note">All 20 test evenings.</p>
+        <p class="note">All 20 test evenings. Our worst evening (674 s) beat the old timing's best (849 s).</p>
     </div>
     <aside class="notes">Saarth, 18 s
 
@@ -502,7 +504,7 @@ We checked twenty simulated evenings the tool hadn't seen. On Wolfe Road the del
     </div>
     <aside class="notes">Prithvi, 10 s
 
-On the evening we showed, stops per trip fell from 11.8 to 9.4. The simulator also estimated about three percent less fuel and CO₂.</aside>
+Back to the problem: fewer stops means less idling. On the evening we showed, stops per trip fell from 11.8 to 9.4. The simulator also estimated about three percent less fuel and CO₂.</aside>
 </section>
 
 <section class="slide t-next" data-label="8">
