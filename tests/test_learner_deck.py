@@ -32,7 +32,7 @@ class LearnerDeckTests(unittest.TestCase):
         for slide in self.slides:
             self.assertRegex(slide, r'<aside class="notes">[^<]+</aside>')
         self.assertEqual([("data-backup" in s) for s in self.slides], [False] * 10 + [True] * 14 + [False])
-        self.assertIn("Signal Learner", visible(self.slides[0]))
+        self.assertIn("Signal Lab", visible(self.slides[0]))
         self.assertIn("Questions", visible(self.slides[9]))
         self.assertEqual(re.findall(r'href="#(\d+)"', self.slides[9]), list(map(str, range(11, 25))))
         self.assertEqual(re.findall(r'data-label="Backup (B\d+)"', "".join(self.slides[10:24])), [f"B{i}" for i in range(1, 15)])
